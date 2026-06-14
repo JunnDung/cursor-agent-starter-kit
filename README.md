@@ -42,9 +42,10 @@ Done. The AI assistant understands your workspace immediately.
 | **Agents** | `agents/*.md` (6 roles) | Reusable role definitions |
 | **Workflows** | `workflows/*.md` (9 workflows) | Repeatable procedures |
 | **Memory** | `memory/*.md` (4 files) | Decisions, preferences, learnings |
-| **Docs** | `docs/*.md` (9 files) | Setup guides & references |
+| **Hooks** | `.cursor/hooks/` (5 scripts) | Auto-block dangerous commands |
+| **Docs** | `docs/*.md` (15 files) | Setup guides & references |
 | **Scripts** | `scripts/*.mjs` (4 files) | Automation & scaffolding |
-| **CI** | `.github/workflows/*.yml` (3 workflows) | GitHub Actions pipelines |
+| **CI** | `.github/workflows/*.yml` (2 workflows) | GitHub Actions pipelines |
 
 ---
 
@@ -210,6 +211,25 @@ npm run generate:agent
 # Validate
 npm run validate
 ```
+
+### New to this kit? Read these in order:
+
+1. **`docs/tutorial.md`** — 15-minute step-by-step build
+2. **`docs/decision-trees.md`** — "When to use what" with diagrams
+3. **`docs/workflows-visual.md`** — Visual flowcharts of every workflow
+4. **`docs/examples-cookbook.md`** — 10 real examples with copy-paste prompts
+5. **`docs/faq.md`** — Common questions + glossary
+
+### Optional features (read when needed):
+
+- **`docs/hooks-guide.md`** — Auto-block dangerous commands
+- **`docs/agentmemory-setup.md`** — Persist memory across sessions
+- **`docs/mcp-setup.md`** — Connect external tools (DB, GitHub, etc.)
+- **`docs/crag-integration.md`** — Sync rules to Claude/Codex/Copilot
+
+### Vietnamese guide:
+
+- **`docs/vietnamese-guide.md`** — Toàn bộ hướng dẫn bằng tiếng Việt
 
 ### npm Scripts
 

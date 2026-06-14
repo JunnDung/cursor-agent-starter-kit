@@ -34,6 +34,18 @@
 - [x] CURSOR.md rewritten as comprehensive reference
 - [x] AGENTS.md updated with extended docs section
 - [x] Vietnamese guide updated with new docs list
+## v0.5 (2026-06-14)
+
+- [x] FAQ + glossary (`docs/faq.md`) — 14 Q&A + 16 term definitions
+- [x] Step-by-step tutorial (`docs/tutorial.md`) — 12-step Note Taker build
+- [x] Visual workflow diagrams (`docs/workflows-visual.md`) — 9 ASCII flowcharts
+- [x] Decision trees (`docs/decision-trees.md`) — 8 "when to use what" trees
+- [x] Examples cookbook (`docs/examples-cookbook.md`) — 10 real copy-paste examples
+- [x] Vietnamese guide fully updated with new docs list + 30-second quick start
+- [x] README updated with reading order for new users
+- [x] AGENTS.md updated with new-user reading path
+- [x] CURSOR.md updated with full docs table
+- [x] Troubleshooting updated with "Need More Help" pointing to all new docs
 - [ ] GitHub issue triage agent
 - [ ] Multi-agent skeleton
 - [ ] Docs website

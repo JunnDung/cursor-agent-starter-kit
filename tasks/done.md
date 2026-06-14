@@ -26,6 +26,19 @@ Completed tasks are moved here.
 - [x] Updated memory with research findings
 - [x] Updated backlog with prioritized roadmap
 
+## v0.4 (2026-06-13)
+
+- [x] FAQ + glossary (`docs/faq.md`) — 14 Q&A + 16 term definitions
+- [x] Step-by-step tutorial (`docs/tutorial.md`) — 12-step Note Taker build
+- [x] Visual workflow diagrams (`docs/workflows-visual.md`) — 9 ASCII flowcharts
+- [x] Decision trees (`docs/decision-trees.md`) — 8 "when to use what" trees
+- [x] Examples cookbook (`docs/examples-cookbook.md`) — 10 real copy-paste examples
+- [x] Vietnamese guide fully updated with new docs list + 30-second quick start
+- [x] README updated with reading order for new users
+- [x] AGENTS.md updated with new-user reading path
+- [x] CURSOR.md updated with full docs table
+- [x] Troubleshooting updated with "Need More Help" pointing to all new docs
+
 ## v0.3 (2026-06-13)
 
 - [x] MCP setup guide (`docs/mcp-setup.md`)

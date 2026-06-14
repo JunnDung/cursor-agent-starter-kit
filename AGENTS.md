@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This repository is a Cursor-first AI agent starter kit.
+This repository is a Cursor-first AI agent starter kit. Copy these files into any project and the AI agent works immediately.
 
 It provides:
 - Cursor project rules
@@ -9,6 +9,19 @@ It provides:
 - workflows
 - project memory
 - task conventions
+- safety hooks
+- optional crag / agentmemory / MCP integration
+
+## New to this kit?
+
+Read in this order:
+1. `docs/tutorial.md` — 15-minute step-by-step build
+2. `docs/decision-trees.md` — "When to use what" with diagrams
+3. `docs/workflows-visual.md` — Visual flowcharts of every workflow
+4. `docs/examples-cookbook.md` — 10 real examples with copy-paste prompts
+5. `docs/faq.md` — Common questions + glossary
+
+Or in Vietnamese: `docs/vietnamese-guide.md`.
 
 ## Setup commands
 

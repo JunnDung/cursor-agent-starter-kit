@@ -109,13 +109,21 @@ Two-layer pattern:
 
 | File | What it covers |
 |---|---|
-| `docs/vietnamese-guide.md` | Vietnamese language guide |
+| `docs/vietnamese-guide.md` | Vietnamese language guide (full) |
+| `docs/tutorial.md` | 15-minute step-by-step build (start here) |
+| `docs/decision-trees.md` | "When to use what" with diagrams |
+| `docs/workflows-visual.md` | Visual flowcharts of every workflow |
+| `docs/examples-cookbook.md` | 10 real examples with copy-paste prompts |
+| `docs/faq.md` | Common questions + glossary |
 | `docs/mcp-setup.md` | MCP server configuration |
 | `docs/agentmemory-setup.md` | Persistent cross-session memory |
 | `docs/hooks-guide.md` | Cursor hooks system |
 | `docs/crag-integration.md` | Cross-tool rule compiler |
 | `docs/troubleshooting.md` | Common issues and fixes |
 | `docs/cli-reference.md` | All CLI commands and prompts |
+| `docs/creating-skills.md` | How to create a skill |
+| `docs/creating-agents.md` | How to create an agent |
+| `docs/cursor-workflow.md` | Workflow in Cursor |
 
 ## MCP
 

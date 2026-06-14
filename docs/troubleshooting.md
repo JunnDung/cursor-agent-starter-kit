@@ -146,7 +146,11 @@ Common issues and their solutions for this starter kit.
 
 ## Need More Help
 
-1. Check `docs/vietnamese-guide.md` for Vietnamese-language guidance.
-2. Review `memory/learnings.md` for lessons from past sessions.
-3. Check the backlog at `tasks/backlog.md` for known gaps.
-4. Search the [awesome-agent-skills](https://github.com/heilcheng/awesome-agent-skills) repo for related skills.
+1. **New to the kit?** Read `docs/tutorial.md` for a 15-minute step-by-step build.
+2. **Don't know which skill to use?** Read `docs/decision-trees.md`.
+3. **Want a real example?** Read `docs/examples-cookbook.md` (10 copy-paste examples).
+4. **Confused by terminology?** Read `docs/faq.md` (glossary included).
+5. **Prefer Vietnamese?** Read `docs/vietnamese-guide.md` for full Vietnamese-language guidance.
+6. **Want visual diagrams?** Read `docs/workflows-visual.md` for flowcharts.
+7. **Review past lessons?** Read `memory/learnings.md`.
+8. **Check known gaps?** Read `tasks/backlog.md`.
