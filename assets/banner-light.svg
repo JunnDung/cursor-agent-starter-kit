@@ -1,0 +1,88 @@
+<svg width="1200" height="340" viewBox="0 0 1200 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cursor Agent Starter Kit — One-command setup for Cursor, Claude Code, Codex, Copilot and Windsurf">
+  <defs>
+    <filter id="cardShadow" x="668" y="34" width="496" height="284" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#141413" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <!-- Warm Alabaster Paper Canvas -->
+  <rect width="1200" height="340" rx="16" fill="#F7F6F2"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="338.5" rx="15.25" stroke="#DFDCD3" stroke-width="1.5"/>
+
+  <!-- Subtle architectural vertical frame lines -->
+  <line x1="36" y1="0" x2="36" y2="340" stroke="#E7E4DC" stroke-width="1"/>
+  <line x1="1164" y1="0" x2="1164" y2="340" stroke="#E7E4DC" stroke-width="1"/>
+  <line x1="0" y1="308" x2="1200" y2="308" stroke="#E7E4DC" stroke-width="1"/>
+
+  <!-- Swiss crosshairs -->
+  <g stroke="#B8B3A6" stroke-width="1.2">
+    <path d="M36 303V313M31 308H41"/>
+    <path d="M1164 303V313M1159 308H1169"/>
+  </g>
+
+  <!-- Kicker -->
+  <rect x="64" y="46" width="8" height="8" fill="#D94E28"/>
+  <text x="82" y="54" fill="#6E6B64" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1.1">OPEN SOURCE · ZERO DEPENDENCIES · v1.0.0</text>
+
+  <!-- Editorial Headline -->
+  <text x="64" y="114" fill="#141413" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="-1.6">Cursor Agent</text>
+  <text x="64" y="164" fill="#141413" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="-1.6">Starter Kit<tspan fill="#D94E28">.</tspan></text>
+
+  <!-- Concise 2-line Subhead -->
+  <text x="64" y="198" fill="#52504B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="400">Structured rules, 9 slash commands, 6 subagents &amp; safety hooks</text>
+  <text x="64" y="220" fill="#52504B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="400">for Cursor, Claude Code, Codex, GitHub Copilot, and Windsurf.</text>
+
+  <!-- Matte Ink CLI Bar -->
+  <rect x="64" y="242" width="540" height="46" rx="8" fill="#141413"/>
+  <text x="84" y="270" fill="#EF643C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15.5" font-weight="700">$</text>
+  <text x="104" y="270" fill="#F4F4F2" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15.5" font-weight="500">npx cursor-agent-starter-kit init</text>
+  <rect x="518" y="253" width="72" height="24" rx="4" fill="#232326"/>
+  <text x="554" y="269" text-anchor="middle" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">0 DEPS</text>
+
+  <!-- Bottom Tool Strip Metadata -->
+  <text x="64" y="328" fill="#78756E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="500">CURSOR  ·  CLAUDE CODE  ·  OPENAI CODEX  ·  GITHUB COPILOT  ·  WINDSURF</text>
+  <text x="1136" y="328" text-anchor="end" fill="#78756E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="500">junndung.github.io/cursor-agent-starter-kit</text>
+
+  <!-- Right Matte-Ink Console Card -->
+  <g filter="url(#cardShadow)">
+    <rect x="688" y="42" width="448" height="246" rx="10" fill="#111112"/>
+    <rect x="688.5" y="42.5" width="447" height="245" rx="9.5" stroke="#27272A"/>
+  </g>
+
+  <!-- Console Header -->
+  <path d="M689 52C689 46.9 693.1 43 698 43H1126C1130.9 43 1135 46.9 1135 52V78H689V52Z" fill="#18181B"/>
+  <line x1="689" y1="78" x2="1135" y2="78" stroke="#27272A"/>
+  <circle cx="708" cy="60.5" r="4.5" fill="#3F3F46"/>
+  <circle cx="723" cy="60.5" r="4.5" fill="#3F3F46"/>
+  <circle cx="738" cy="60.5" r="4.5" fill="#3F3F46"/>
+  <text x="756" y="64.5" fill="#8A8A93" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">cursor-agent-kit doctor</text>
+  <text x="1116" y="64.5" text-anchor="end" fill="#EF643C" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">MIT</text>
+
+  <!-- Console Body -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.8">
+    <text x="710" y="108" fill="#4ADE80">✓</text>
+    <text x="729" y="108" fill="#E4E4E7">12 Cursor rules</text>
+    <text x="862" y="108" fill="#71717A">(4 always-on · ~1.1k tok)</text>
+
+    <text x="710" y="134" fill="#4ADE80">✓</text>
+    <text x="729" y="134" fill="#E4E4E7">10 Open-Standard skills</text>
+    <text x="918" y="134" fill="#71717A">(SKILL.md)</text>
+
+    <text x="710" y="160" fill="#4ADE80">✓</text>
+    <text x="729" y="160" fill="#E4E4E7">9 Slash commands</text>
+    <text x="870" y="160" fill="#71717A">(/plan /fix /pr ...)</text>
+
+    <text x="710" y="186" fill="#4ADE80">✓</text>
+    <text x="729" y="186" fill="#E4E4E7">6 Subagents · 5 Stack presets</text>
+
+    <text x="710" y="212" fill="#4ADE80">✓</text>
+    <text x="729" y="212" fill="#E4E4E7">Pre-tool safety guard</text>
+    <text x="902" y="212" fill="#71717A">(Win/Mac/Linux)</text>
+
+    <line x1="710" y1="234" x2="1114" y2="234" stroke="#27272A"/>
+
+    <text x="710" y="264" fill="#8A8A93">Health Score:</text>
+    <text x="820" y="264" fill="#4ADE80" font-weight="700">100/100</text>
+    <text x="1114" y="264" text-anchor="end" fill="#EF643C" font-weight="600">5 AI TOOL BRIDGES</text>
+  </g>
+</svg>
