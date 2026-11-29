@@ -38,10 +38,10 @@ async function main() {
     name = await ask("Skill name (kebab-case): ");
   }
 
-  const purpose = await ask("Purpose (one sentence): ");
+  let purpose = await ask("Purpose (one sentence): ");
   while (!purpose || purpose.length < 10) {
     console.log("Purpose must be at least 10 characters.");
-    const purpose = await ask("Purpose (one sentence): ");
+    purpose = await ask("Purpose (one sentence): ");
   }
 
   let triggers = await ask(
@@ -71,7 +71,12 @@ async function main() {
     .map((t) => `- "${t}"`)
     .join("\n");
 
-  const skillMd = `# ${name.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())}
+  const skillMd = `---
+name: ${name}
+description: ${purpose}
+---
+
+# ${name.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())}
 
 ## Purpose
 

@@ -1,3 +1,8 @@
+---
+name: refactor-safely
+description: Improve code readability and structure through small mechanical steps while strictly preserving existing behavior and tests. Use only when refactoring is explicitly requested.
+---
+
 # Refactor Safely Skill
 
 ## Purpose

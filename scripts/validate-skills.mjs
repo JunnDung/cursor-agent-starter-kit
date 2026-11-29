@@ -1,75 +1,129 @@
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "url";
+import { fileURLToPath } from "node:url";
+import { parseFrontmatter } from "./lib/kit-metadata.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BASE = path.resolve(__dirname, "..");
 
 const SKILLS_DIR = path.join(BASE, ".cursor", "skills");
 const RULES_DIR = path.join(BASE, ".cursor", "rules");
+const COMMANDS_DIR = path.join(BASE, ".cursor", "commands");
+const SUBAGENTS_DIR = path.join(BASE, ".cursor", "agents");
+const PRESETS_DIR = path.join(BASE, "presets");
 
 const errors = [];
 const warnings = [];
 
-function checkFrontmatter(filePath, isRule = false) {
+function checkRuleFile(filePath) {
+  const rel = path.relative(BASE, filePath);
   const content = fs.readFileSync(filePath, "utf-8");
-  const frontmatterMatch = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  const fm = parseFrontmatter(content);
 
-  if (!frontmatterMatch) {
-    errors.push(`${filePath}: missing frontmatter (--- ... ---)`);
+  if (!fm) {
+    errors.push(`${rel}: missing frontmatter (--- ... ---)`);
     return;
   }
 
-  const fm = frontmatterMatch[1];
-  const lines = fm.split(/\r?\n/);
-  const hasDescription = lines.some((l) => l.trim().startsWith("description:"));
-  const hasAlwaysApply = lines.some((l) => l.trim().startsWith("alwaysApply:"));
-  const hasPriority = lines.some((l) => l.trim().startsWith("priority:"));
-  const hasTags = lines.some((l) => l.trim().startsWith("tags:"));
+  if (!fm.description) {
+    errors.push(`${rel}: missing description in frontmatter`);
+  }
+  if (typeof fm.alwaysApply !== "boolean") {
+    errors.push(`${rel}: missing boolean alwaysApply in frontmatter`);
+  }
+  if (!fm.priority) {
+    warnings.push(`${rel}: missing priority in frontmatter`);
+  }
+  if (!fm.tags) {
+    warnings.push(`${rel}: missing tags in frontmatter`);
+  }
 
-  if (!hasDescription) {
-    errors.push(`${filePath}: missing description in frontmatter`);
-  }
-  if (!hasAlwaysApply) {
-    errors.push(`${filePath}: missing alwaysApply in frontmatter`);
-  }
-  if (isRule) {
-    if (!hasPriority) {
-      warnings.push(`${filePath}: missing priority in frontmatter`);
-    }
-    if (!hasTags) {
-      warnings.push(`${filePath}: missing tags in frontmatter`);
-    }
+  const lineCount = content.split(/\r?\n/).length;
+  if (lineCount > 150) {
+    warnings.push(`${rel}: ${lineCount} lines (consider condensing under 150 lines)`);
   }
 }
 
-function checkSkillFiles(skillDir) {
+function checkSkillDir(skillDir) {
+  const folderName = path.basename(skillDir);
   const skillMd = path.join(skillDir, "SKILL.md");
+  const rel = path.relative(BASE, skillMd);
+
   if (!fs.existsSync(skillMd)) {
-    errors.push(`${skillDir}: missing SKILL.md`);
+    errors.push(`${path.relative(BASE, skillDir)}: missing SKILL.md`);
     return;
   }
 
-  const skillContent = fs.readFileSync(skillMd, "utf-8");
-  const hasPurpose = /##\s+Purpose/.test(skillContent);
+  const content = fs.readFileSync(skillMd, "utf-8");
+  const fm = parseFrontmatter(content);
+
+  if (!fm) {
+    errors.push(`${rel}: missing Open Agent Skills YAML frontmatter (name, description)`);
+  } else {
+    if (!fm.name) {
+      errors.push(`${rel}: missing name in frontmatter`);
+    } else if (fm.name !== folderName) {
+      errors.push(`${rel}: frontmatter name "${fm.name}" must match folder "${folderName}"`);
+    }
+    if (!fm.description) {
+      errors.push(`${rel}: missing description in frontmatter`);
+    }
+  }
+
+  const hasPurpose = /##\s+Purpose/.test(content);
   const hasWhenToUse =
-    /##\s+When/.test(skillContent) ||
-    skillContent.includes("## When to use") ||
-    skillContent.includes("## Precondition") ||
-    skillContent.includes("## Avoid");
-  const hasSteps = /##\s+Steps/.test(skillContent);
-  const hasOutput = /##\s+Output/.test(skillContent) || skillContent.includes("## Output format");
+    /##\s+When/.test(content) ||
+    content.includes("## When to use") ||
+    content.includes("## Precondition") ||
+    content.includes("## Avoid");
+  const hasSteps = /##\s+Steps/.test(content);
+  const hasOutput = /##\s+Output/.test(content) || content.includes("## Output format");
 
-  if (!hasPurpose) errors.push(`${skillMd}: missing "## Purpose" section`);
-  if (!hasWhenToUse) errors.push(`${skillMd}: missing "## When to use" section`);
-  if (!hasSteps) errors.push(`${skillMd}: missing "## Steps" section`);
-  if (!hasOutput) warnings.push(`${skillMd}: missing "## Output" section`);
+  if (!hasPurpose) errors.push(`${rel}: missing "## Purpose" section`);
+  if (!hasWhenToUse) errors.push(`${rel}: missing "## When to use" section`);
+  if (!hasSteps) errors.push(`${rel}: missing "## Steps" section`);
+  if (!hasOutput) warnings.push(`${rel}: missing "## Output" section`);
 
-  const lineCount = skillContent.split(/\r?\n/).length;
+  const lineCount = content.split(/\r?\n/).length;
   if (lineCount > 120) {
     warnings.push(
-      `${skillMd}: ${lineCount} lines (consider splitting into SKILL.md + GUIDE.md)`
+      `${rel}: ${lineCount} lines (consider splitting into SKILL.md + GUIDE.md)`
     );
+  }
+}
+
+function checkSubagentFile(filePath) {
+  const rel = path.relative(BASE, filePath);
+  const content = fs.readFileSync(filePath, "utf-8");
+  const fm = parseFrontmatter(content);
+
+  if (!fm) {
+    errors.push(`${rel}: missing YAML frontmatter (name, description)`);
+    return;
+  }
+  if (!fm.name) errors.push(`${rel}: missing name in frontmatter`);
+  if (!fm.description) errors.push(`${rel}: missing description in frontmatter`);
+}
+
+function checkCommandFile(filePath) {
+  const rel = path.relative(BASE, filePath);
+  const content = fs.readFileSync(filePath, "utf-8").trim();
+  if (!content) {
+    errors.push(`${rel}: command file is empty`);
+    return;
+  }
+  if (!/^#\s+/.test(content)) {
+    warnings.push(`${rel}: command should start with a top-level heading (# /command)`);
+  }
+}
+
+function checkJsonFile(filePath) {
+  if (!fs.existsSync(filePath)) return;
+  const rel = path.relative(BASE, filePath);
+  try {
+    JSON.parse(fs.readFileSync(filePath, "utf-8"));
+  } catch (err) {
+    errors.push(`${rel}: invalid JSON (${err.message})`);
   }
 }
 
@@ -78,7 +132,6 @@ function walkDir(dir, onFile) {
 
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const fullPath = path.join(dir, entry.name);
-
     if (entry.isDirectory()) {
       if (entry.name !== "node_modules") {
         walkDir(fullPath, onFile);
@@ -89,25 +142,47 @@ function walkDir(dir, onFile) {
   }
 }
 
-// Check skills
-walkDir(SKILLS_DIR, (filePath) => {
-  if (filePath.endsWith("SKILL.md")) {
-    checkSkillFiles(path.dirname(filePath));
-  }
-});
-
-// Check rules
-walkDir(RULES_DIR, (filePath) => {
-  if (filePath.endsWith(".mdc")) {
-    checkFrontmatter(filePath, true);
-
-    const content = fs.readFileSync(filePath, "utf-8");
-    const lineCount = content.split(/\r?\n/).length;
-    if (lineCount > 150) {
-      warnings.push(`${filePath}: ${lineCount} lines (consider condensing)`);
+// 1. Check skills
+if (fs.existsSync(SKILLS_DIR)) {
+  for (const entry of fs.readdirSync(SKILLS_DIR, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      checkSkillDir(path.join(SKILLS_DIR, entry.name));
     }
   }
+}
+
+// 2. Check rules
+walkDir(RULES_DIR, (filePath) => {
+  if (filePath.endsWith(".mdc")) {
+    checkRuleFile(filePath);
+  }
 });
+
+// 3. Check native slash commands
+walkDir(COMMANDS_DIR, (filePath) => {
+  if (filePath.endsWith(".md")) {
+    checkCommandFile(filePath);
+  }
+});
+
+// 4. Check native subagents
+walkDir(SUBAGENTS_DIR, (filePath) => {
+  if (filePath.endsWith(".md")) {
+    checkSubagentFile(filePath);
+  }
+});
+
+// 5. Check stack presets
+walkDir(PRESETS_DIR, (filePath) => {
+  if (filePath.endsWith(".mdc")) {
+    checkRuleFile(filePath);
+  }
+});
+
+// 6. Check JSON configs
+checkJsonFile(path.join(BASE, ".cursor", "hooks.json"));
+checkJsonFile(path.join(BASE, ".cursor", "mcp.json.example"));
+checkJsonFile(path.join(BASE, ".cursor-plugin", "plugin.json"));
 
 if (warnings.length > 0) {
   console.log("\nWarnings:");
@@ -125,7 +200,7 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`\nValidation PASSED.`);
+console.log("\nValidation PASSED.");
 if (warnings.length === 0) {
-  console.log("All skills and rules are well-structured.");
+  console.log("All rules, skills, commands, subagents, presets, and JSON configs are valid.");
 }

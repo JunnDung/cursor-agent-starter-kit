@@ -1,3 +1,8 @@
+---
+name: aar
+description: Extract reusable session learnings, architecture decisions, and user preferences into persistent memory files. Use when the user asks to reflect, run an after-action review, or summarize lessons learned.
+---
+
 # After-Action Review (AAR) Skill
 
 ## Purpose

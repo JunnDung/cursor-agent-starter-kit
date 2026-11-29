@@ -1,0 +1,32 @@
+---
+description: Full-stack SaaS guardrails for authentication, multi-tenant isolation, database migrations, billing webhooks, and env safety.
+globs: "**/*.ts, **/*.tsx, **/*.py, **/*.sql, prisma/**, drizzle/**"
+alwaysApply: false
+priority: high
+tags: [stack, saas, auth, database, billing, security]
+---
+
+# Full-Stack SaaS Guardrails
+
+## Auth & Multi-Tenant Isolation
+
+- Enforce **both** authentication (who is calling?) and authorization (do they own or have role access to this tenant/resource?) on every server mutation and private read.
+- Scope tenant queries explicitly by `organizationId` / `workspaceId` / `userId`—never trust a tenant ID supplied solely by the client without verifying membership.
+- Return `404` or `403` consistently without leaking whether another tenant's resource ID exists.
+
+## Database & Migrations
+
+- Keep migrations additive and backward-compatible when possible (expand -> backfill -> contract); never drop columns or tables destructively without an explicit migration plan and approval.
+- Wrap multi-step state transitions (e.g., credit deduction + order creation) in a database transaction.
+- Index foreign keys and frequent filter columns (`tenant_id`, `created_at`, `status`).
+
+## Billing, Webhooks & Idempotency
+
+- Verify webhook cryptographic signatures (e.g., Stripe `constructEvent`) against the raw request body before processing.
+- Make webhook handlers and payment mutations **idempotent** using event IDs or idempotency keys so retries never double-charge or double-provision.
+- Never trust client-supplied prices, plan tiers, or entitlement flags; derive them from server-side records.
+
+## Environment & Auditability
+
+- Validate required environment variables at startup and fail fast with clear error messages.
+- Record audit logs for sensitive admin/billing/role changes without storing secrets or PII unnecessarily.

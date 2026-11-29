@@ -1,3 +1,8 @@
+---
+name: skill-name
+description: Describe what this skill does and when an AI agent should invoke it.
+---
+
 # Skill Name
 
 ## Purpose

@@ -1,3 +1,8 @@
+---
+name: code-review
+description: Review code changes, pull requests, and git diffs for correctness, security, maintainability, and test coverage with prioritized severity findings. Use when reviewing code or preparing a PR.
+---
+
 # Code Review Skill
 
 ## Purpose

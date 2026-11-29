@@ -1,339 +1,252 @@
-# Cursor Agent Starter Kit
+<div align="center">
 
-> **Copy into any project. Zero config. AI coding agent works immediately.**
+<img src="assets/banner.svg" alt="Cursor Agent Starter Kit Banner" width="100%" />
 
-A Cursor-first workspace template that gives your AI assistant rules, skills, workflows, memory, and safer behavior — out of the box.
+<br />
 
-**Language:** [English](README.md) · [Tiếng Việt](docs/vietnamese-guide.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+[![Node.js >= 18](https://img.shields.io/badge/Node.js-%3E%3D18-339933?style=flat-square&logo=node.js&logoColor=white)](package.json)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen?style=flat-square)](package.json)
+[![Validate & Test](https://img.shields.io/github/actions/workflow/status/JunnDung/cursor-agent-starter-kit/validate.yml?style=flat-square&label=CI)](.github/workflows/validate.yml)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-ff69b4.svg?style=flat-square)](CONTRIBUTING.md)
+
+**One command to give Cursor, Claude Code, OpenAI Codex, GitHub Copilot & Windsurf battle-tested rules, slash commands, isolated subagents, Open-Standard skills, stack presets, and cross-platform safety hooks.**
+
+[Quick Start](#-quick-start-10-seconds) · [Slash Commands](#-daily-slash-commands) · [Stack Presets](#-built-in-stack-presets) · [Multi-Tool Support](#-works-across-your-entire-ai-coding-stack) · [CLI & Doctor](#-cli--workspace-doctor) · [Tiếng Việt](docs/vietnamese-guide.md)
+
+</div>
 
 ---
 
-## Copy & Go (30 seconds)
+## ⚡ Quick Start (10 Seconds)
+
+Run **one command** inside any existing or new project (works on **Windows, macOS & Linux** — **0 runtime dependencies**):
 
 ```bash
-# Option 1: Clone as a new project
-git clone https://github.com/yourname/cursor-agent-starter-kit my-project
+# Interactive setup (auto-detects your stack & lets you pick tools/presets)
+npx github:JunnDung/cursor-agent-starter-kit init
+
+# Or non-interactive fast install with auto-detected stack presets
+npx github:JunnDung/cursor-agent-starter-kit init --yes
+```
+
+<details>
+<summary><strong>Preview terminal output & alternative install options</strong></summary>
+
+```txt
+$ npx github:JunnDung/cursor-agent-starter-kit init --yes
+
+Cursor Agent Starter Kit v1.0.0
+Target workspace: /path/to/my-saas-app
+
+Auto-detected stack:
+  • nextjs-typescript (Found `next` in package.json)
+  • fullstack-saas (Found database/auth/billing packages)
+
+Done! Created 64 files.
+Presets applied: nextjs-typescript, fullstack-saas
+Tools configured: cursor, claude, codex, copilot, windsurf
+
+Next Steps:
+  1. Open this project in Cursor, Claude Code, Copilot, or Windsurf.
+  2. Type /onboard in chat to orient your AI agent immediately.
+  3. Use /plan, /fix, /review, /test, or /pr for daily workflows.
+  4. Run npx github:JunnDung/cursor-agent-starter-kit doctor anytime.
+```
+
+**Lightweight minimal install** (only rules, slash commands, skills & bridges — zero extra docs):
+```bash
+npx github:JunnDung/cursor-agent-starter-kit init --yes --minimal
+```
+
+**Or clone as a standalone template:**
+```bash
+git clone https://github.com/JunnDung/cursor-agent-starter-kit my-project
 cd my-project
-npm install
-
-# Option 2: Copy into existing project
-git clone https://github.com/yourname/cursor-agent-starter-kit /tmp/starter
-cp -r /tmp/starter/.cursor /tmp/starter/.github /tmp/starter/agents /tmp/starter/workflows /tmp/starter/memory /tmp/starter/docs /tmp/starter/scripts /tmp/starter/templates /tmp/starter/examples /tmp/starter/AGENTS.md /tmp/starter/CLAUDE.md .
-npm install
+npm run validate:all && npm test
 ```
 
-Open in Cursor and ask:
+</details>
 
-```txt
-Read AGENTS.md and workflows/onboard.md.
-Summarize this project and recommend the next step.
-```
-
-Done. The AI assistant understands your workspace immediately.
+Then open your editor and type **`/onboard`** in Agent chat. Done.
 
 ---
 
-## What You Get
+## 🎯 Why Developers Star This Kit (Before vs. After)
 
-| Component | Files | Purpose |
+AI coding agents are powerful, yet fail in predictable ways when dropped into a repo without guardrails:
+
+| Common AI Coding Pain | Without Starter Kit | With Cursor Agent Starter Kit |
 |---|---|---|
-| **Rules** | `.cursor/rules/*.mdc` (11 files) | Persistent behavior instructions |
-| **Skills** | `.cursor/skills/*/SKILL.md` (7 skills) | Reusable task procedures |
-| **Agents** | `agents/*.md` (6 roles) | Reusable role definitions |
-| **Workflows** | `workflows/*.md` (9 workflows) | Repeatable procedures |
-| **Memory** | `memory/*.md` (4 files) | Decisions, preferences, learnings |
-| **Hooks** | `.cursor/hooks/` (5 scripts) | Auto-block dangerous commands |
-| **Docs** | `docs/*.md` (15 files) | Setup guides & references |
-| **Scripts** | `scripts/*.mjs` (4 files) | Automation & scaffolding |
-| **CI** | `.github/workflows/*.yml` (2 workflows) | GitHub Actions pipelines |
+| **Scope creep & messy diffs** | Agent refactors 12 unrelated files for a 5-line bug | Enforced surgical edits (`03-surgical-changes.mdc`) + `/fix` |
+| **Vibe-coding drift** | Jumps straight into code with hidden assumptions | Spec-driven `/plan` gate before touching files |
+| **Dangerous terminal commands** | Runs `rm -rf`, `git push --force`, or prints `.env` | Auto-blocked on Win/Mac/Linux by `pre-tool-guard.mjs` |
+| **Context bloat & slow chats** | Giant monolithic `.cursorrules` burns tokens every turn | Progressive-disclosure `SKILL.md` + `doctor` token budget audit |
+| **Re-explaining your stack** | Repeating Next.js / FastAPI / Go conventions every chat | Auto-detected `globs`-scoped stack presets + `memory/` |
+| **Team uses mixed AI tools** | Cursor rules don't transfer to Claude Code or Copilot | Unified bridges for **Cursor, Claude Code, Codex, Copilot & Windsurf** |
 
 ---
 
-## Core Features
+## 🌐 Works Across Your Entire AI Coding Stack
 
-### Rules (Always-On Behavior)
-- **00-core** — core expectations and success criteria
-- **01-karpathy-behavior** — reduce common AI mistakes
-- **03-surgical-changes** — minimal edit discipline
-- **05-security** — secrets, shell safety, dependencies
+Write conventions once — every teammate gets consistent behavior regardless of which AI IDE or terminal agent they prefer:
 
-### Skills (7 Reusable Procedures)
-| Skill | Use when |
+| AI Coding Tool | Config File(s) Installed | Auto-Loaded |
+|---|---|---|
+| **Cursor** | `.cursor/rules/*.mdc`, `.cursor/commands/`, `.cursor/agents/`, `.cursor/skills/`, `.cursor/hooks.json`, `AGENTS.md` | ✅ Native |
+| **Claude Code** | `CLAUDE.md`, Open-Standard `SKILL.md` skills, subagent conventions | ✅ Native |
+| **OpenAI Codex** | `AGENTS.md`, Open-Standard `SKILL.md` skills | ✅ Native |
+| **GitHub Copilot** | `.github/copilot-instructions.md` | ✅ Native |
+| **Windsurf** | `.windsurf/rules/core.md` | ✅ Native |
+
+---
+
+## ⌨️ Daily Slash Commands
+
+Stop memorizing and copy-pasting long prompts. Type a slash command right in Cursor chat (`.cursor/commands/`):
+
+| Command | What It Does | Mode |
+|---|---|---|
+| `/onboard` | Reads repo structure, stack, memory & suggests the best next step | Read-only |
+| `/plan` | Runs Spec-Driven Planning (spec, non-goals, file plan, acceptance criteria) | Read-only gate |
+| `/fix` | Traces root cause, applies smallest surgical fix, adds regression test | Edit + Verify |
+| `/review` | Senior code review of current git diff with prioritized severity findings | Read-only |
+| `/test` | Writes happy-path, edge-case & failure tests using your test runner | Edit + Verify |
+| `/pr` | Self-reviews diff, runs checks, generates Conventional Commit & PR description | Read-only |
+| `/security-audit` | Audits diff for OWASP Top 10, secret leaks, IDOR, XSS, SQLi & slopsquatting | Read-only |
+| `/refactor` | Mechanical structure cleanup while strictly preserving behavior & tests | Edit + Verify |
+| `/reflect` | Runs After-Action Review (AAR) and distills lasting lessons into `memory/` | Memory update |
+
+---
+
+## 🧩 Built-In Stack Presets
+
+Add stack-specific `.mdc` rules scoped with `globs` so they only load when editing matching files (zero wasted tokens):
+
+| Preset ID | Covers | Install Command |
+|---|---|---|
+| `nextjs-typescript` | Next.js App Router, RSC vs Client boundaries, strict TS, Server Actions, Tailwind | `add preset nextjs-typescript` |
+| `node-typescript` | Express/Fastify/Hono APIs, Zod validation, structured errors, async hygiene | `add preset node-typescript` |
+| `python-fastapi` | Python 3.12+, FastAPI, Pydantic v2, async/blocking safety, ruff, mypy, pytest | `add preset python-fastapi` |
+| `fullstack-saas` | Auth + multi-tenant isolation, safe DB migrations, idempotent Stripe webhooks | `add preset fullstack-saas` |
+| `go-backend` | Idiomatic Go, `context.Context`, `%w` error wrapping, goroutine safety, `go test -race` | `add preset go-backend` |
+
+```bash
+# Add any stack preset to an existing workspace
+npx github:JunnDung/cursor-agent-starter-kit add preset python-fastapi
+```
+
+> Want Rust, Vue/Nuxt, Flutter, Laravel, or Spring Boot? [Request or contribute a preset](.github/ISSUE_TEMPLATE/new_preset.md) — it's a single `.mdc` file!
+
+---
+
+## 🧠 Architecture: Progressive Disclosure
+
+Instead of stuffing 10,000 tokens into one giant prompt, the kit keeps always-on context lean (~1,088 tokens across 4 core rules) and loads deep capabilities only on demand:
+
+```mermaid
+flowchart LR
+  U[User Prompt / Slash Command] --> C{Context Router}
+  C -->|Always-On ~1k tokens| R[4 Core Rules<br/>core · karpathy · surgical · security]
+  C -->|File Globs Match| P[Stack Presets<br/>Next.js · FastAPI · Node · SaaS · Go]
+  C -->|Progressive Discovery| S[10 Agent Skills<br/>SKILL.md -> GUIDE.md]
+  C -->|Isolated Context| A[6 Native Subagents<br/>reviewer · security · bug-hunter · ...]
+  R & P & S & A --> H[Pre-Tool Safety Hook<br/>Blocks rm -rf / force-push / .env]
+  H --> V[Verify & /reflect -> memory/]
+```
+
+---
+
+## 📦 What's Inside
+
+| Component | Count | Highlights |
+|---|---|---|
+| **Cursor Rules** (`.cursor/rules/`) | **12 `.mdc` files** | 4 lean always-on rules (`core`, `karpathy-behavior`, `surgical-changes`, `security`) + 8 task-scoped rules |
+| **Open-Standard Skills** (`.cursor/skills/`) | **10 skills** | `spec-driven-dev`, `pr-prepare`, `security-audit`, `debug-bug`, `code-review`, `write-tests`, `refactor-safely`, `aar`, `create-agent`, `create-tool` — all with YAML `name` + `description` frontmatter & two-layer `SKILL.md` + `GUIDE.md` |
+| **Slash Commands** (`.cursor/commands/`) | **9 commands** | `/onboard`, `/plan`, `/fix`, `/review`, `/test`, `/pr`, `/security-audit`, `/refactor`, `/reflect` |
+| **Isolated Subagents** (`.cursor/agents/`) | **6 subagents** | `code-reviewer`, `security-auditor`, `bug-hunter`, `test-engineer`, `codebase-researcher`, `architect-planner` (with `readonly: true` on auditors/researchers) |
+| **Stack Presets** (`presets/`) | **5 presets** | Auto-detected by CLI or added individually with `add preset` |
+| **Safety Hooks** (`.cursor/hooks/`) | **Cross-platform** | Node.js `pre-tool-guard.mjs` (Win/Mac/Linux) + optional Unix shell hooks |
+| **Modern MCP Config** (`.cursor/mcp.json.example`) | **4 servers** | Ready-to-copy templates for **Context7** (live docs), **GitHub**, **Playwright**, and **Memory** |
+| **Workflows & Memory** (`workflows/`, `memory/`) | **9 + 4 files** | Plan, Implement, Review, Debug, Reflect, Evaluator-Optimizer, Human-Gate + persistent decisions/learnings |
+| **Zero-Dep CLI & Tests** (`bin/`, `scripts/`, `tests/`) | **100% tested** | `init`, `doctor`, `add`, `list`, `validate`, plus `node:test` test suite |
+
+---
+
+## 🩺 CLI & Workspace Doctor
+
+Audit any project's AI agent setup—validates frontmatter schemas, catches missing bridges, checks `.gitignore` safety, and reports your **always-on token budget** with a 0–100 Health Score:
+
+```bash
+# Audit your current project
+npx github:JunnDung/cursor-agent-starter-kit doctor
+
+# Machine-readable JSON output for CI pipelines
+npx github:JunnDung/cursor-agent-starter-kit doctor --json --strict
+
+# Browse all presets, commands, skills & subagents
+npx github:JunnDung/cursor-agent-starter-kit list
+```
+
+### Local npm Scripts (when cloned)
+
+| Command | Purpose |
 |---|---|
-| `aar` | Reflect after a session |
-| `code-review` | Review code changes |
-| `debug-bug` | Find and fix bugs minimally |
-| `create-agent` | Create new agent roles |
-| `create-tool` | Add MCP tools |
-| `refactor-safely` | Safe refactoring |
-| `write-tests` | Write regression tests |
-
-Each skill has two layers:
-- **SKILL.md** — purpose, triggers, quick steps (< 120 lines)
-- **GUIDE.md** — deep patterns, examples, edge cases (on demand)
-
-### Zero-Config Tools
-```bash
-npm run init          # Initialize workspace
-npm run validate      # Check skill & rule structure
-npm run generate:skill # Scaffold a new skill (interactive)
-npm run generate:agent # Scaffold a new agent (interactive)
-npm run crag:analyze  # Generate governance.md (if crag installed)
-npm run crag:compile  # Compile rules to all agent formats
-```
+| `npm run doctor` | Run workspace health check & token budget analyzer |
+| `npm run validate:all` | Validate rules, skills, commands, subagents, presets, JSON & workspace check |
+| `npm test` | Run automated zero-dependency test suite (`node:test`) |
+| `npm run list` | List all available presets, slash commands, skills & subagents |
+| `npm run generate:skill` | Interactively scaffold a new Open-Standard `SKILL.md` + `GUIDE.md` |
+| `npm run generate:agent` | Interactively scaffold a new agent role |
+| `npm run crag:compile` | Compile rules across tools via `crag` (optional) |
 
 ---
 
-## Project Structure
+## 🛡️ Cross-Platform Pre-Tool Safety Hook
 
-```
-.cursor/
-  rules/              11 .mdc files (always-on + task-specific)
-  rules/routing.yaml  Thin-shell skill index
-  skills/             7 skills (SKILL.md + GUIDE.md each)
-  hooks/              5 shell hooks (session, pre-tool, post-tool, stop)
-  hooks.json          Hook configuration
-  mcp.json.example    Example MCP server config
-.cursor-plugin/
-  plugin.json          Cursor plugin manifest
-.github/
-  workflows/
-    validate.yml     # Skill/rule validation CI
-    agent-workflow.yml # Agent workspace CI
-    .github/         # Copied into user projects
-agents/               6 agent role definitions
-workflows/            9 workflow procedures (plan, implement, review, debug, reflect...)
-memory/               4 memory files (project, decisions, preferences, learnings)
-tasks/                Backlog, active, done tracking
-templates/            4 copyable templates
-examples/              3 example agent ideas
-docs/
-  vietnamese-guide.md  Vietnamese language guide
-  mcp-setup.md        MCP server configuration guide
-  agentmemory-setup.md Persistent cross-session memory setup
-  hooks-guide.md       Cursor hooks system guide
-  crag-integration.md  Cross-tool rule compiler guide
-  troubleshooting.md    Common issues and solutions
-  cli-reference.md     All CLI commands and prompts
-scripts/
-  init-workspace.mjs  Workspace initialization
-  validate-skills.mjs Skill & rule structure validator
-  generate-skill.mjs Interactive skill scaffolder
-  generate-agent.mjs  Interactive agent scaffolder
-AGENTS.md             Main instruction file (Cursor + Codex)
-CLAUDE.md             Cross-tool bridge (Claude Code)
-```
+`.cursor/hooks/pre-tool-guard.mjs` runs natively on **Windows, macOS, and Linux** via Node.js (zero bash/jq issues) and automatically intercepts destructive shell commands before execution:
+
+- Blocks `rm -rf /`, `rm -rf ~`, `rm -rf *`, and drive-root `Remove-Item -Recurse`
+- Blocks `git push --force` / `-f` *(allows safer `--force-with-lease`)*
+- Blocks `git reset --hard` and `git clean -fdx`
+- Blocks `DROP TABLE`, `DROP DATABASE`, `TRUNCATE TABLE`
+- Blocks `chmod 777` and `curl ... | bash` / `iwr ... | iex`
+- Blocks dumping `.env` secrets via shell *(allows `.env.example`)*
 
 ---
 
-## How It Works
+## 📚 Documentation & Learning Path
 
-### Copy Into Any Project
-
-1. Copy these folders/files into your project root:
-   ```
-   .cursor/  agents/  workflows/  memory/  scripts/
-   AGENTS.md  CLAUDE.md
-   ```
-
-2. Run `npm install` (or just `npm run init` — no deps needed)
-
-3. Open in Cursor. Done.
-
-### Agent Workflow
-
-```
-User prompt
-    │
-    ▼
-Read AGENTS.md + relevant rules
-    │
-    ▼
-Pick skill from routing.yaml
-    │
-    ▼
-Read SKILL.md (fast path)
-    │
-    ├─ Simple task? → Execute
-    │
-    └─ Complex task? → Read GUIDE.md → Execute
-    │
-    ▼
-Reflect (workflows/reflect.md)
-    │
-    ▼
-Update memory files if needed
-```
-
-### Skill Trigger Flow
-
-Skills activate when the prompt matches trigger phrases in `routing.yaml`:
-
-```
-"debug" or "find the bug" → debug-bug/
-"review code" → code-review/
-"reflect" or "after-action review" → aar/
-```
+- 🇻🇳 **[Hướng dẫn tiếng Việt](docs/vietnamese-guide.md)** — Full guide in Vietnamese
+- 🚀 **[15-Minute Tutorial](docs/tutorial.md)** — Build your first feature step by step
+- 🧭 **[Decision Trees](docs/decision-trees.md)** — Rules vs. Skills vs. Commands vs. Subagents
+- 🗺️ **[Visual Workflows](docs/workflows-visual.md)** — Flowcharts for every workflow
+- 📖 **[Examples Cookbook](docs/examples-cookbook.md)** — 10 copy-paste real-world prompts
+- 🔌 **[MCP Setup Guide](docs/mcp-setup.md)** — Configure Context7, GitHub, Playwright & Memory
+- 🛡️ **[Hooks Guide](docs/hooks-guide.md)** — Customize pre/post-tool lifecycle hooks
+- ❓ **[FAQ & Glossary](docs/faq.md)** · **[Troubleshooting](docs/troubleshooting.md)** · **[Changelog](CHANGELOG.md)**
 
 ---
 
-## Quick Reference
+## 🤝 Contributing
 
-### Common Prompts
+Contributions are warmly welcomed—especially new **Stack Presets** (`presets/`), **Slash Commands**, **Skills**, and **translations**!
 
-```txt
-# Onboard
-Read AGENTS.md and workflows/onboard.md. Summarize this project.
+1. Fork the repo and create a feature branch.
+2. Add your rule, skill, preset, or improvement.
+3. Run `npm run validate:all && npm test` to verify everything passes.
+4. Open a Pull Request using the [PR template](.github/PULL_REQUEST_TEMPLATE.md).
 
-# Plan a feature
-Use workflows/plan.md to plan a new [feature].
-Do not edit files yet.
-
-# Implement
-Use agents/implementer.md to implement the approved plan.
-Follow .cursor/rules/03-surgical-changes.mdc.
-
-# Review
-Use agents/code-reviewer.md and .cursor/skills/code-review/SKILL.md to review.
-
-# Debug
-Use agents/bug-fixer.md and .cursor/skills/debug-bug/SKILL.md to find and fix.
-
-# Reflect
-Use .cursor/skills/aar/SKILL.md for after-action review.
-
-# Create skill
-npm run generate:skill
-
-# Create agent
-npm run generate:agent
-
-# Validate
-npm run validate
-```
-
-### New to this kit? Read these in order:
-
-1. **`docs/tutorial.md`** — 15-minute step-by-step build
-2. **`docs/decision-trees.md`** — "When to use what" with diagrams
-3. **`docs/workflows-visual.md`** — Visual flowcharts of every workflow
-4. **`docs/examples-cookbook.md`** — 10 real examples with copy-paste prompts
-5. **`docs/faq.md`** — Common questions + glossary
-
-### Optional features (read when needed):
-
-- **`docs/hooks-guide.md`** — Auto-block dangerous commands
-- **`docs/agentmemory-setup.md`** — Persist memory across sessions
-- **`docs/mcp-setup.md`** — Connect external tools (DB, GitHub, etc.)
-- **`docs/crag-integration.md`** — Sync rules to Claude/Codex/Copilot
-
-### Vietnamese guide:
-
-- **`docs/vietnamese-guide.md`** — Toàn bộ hướng dẫn bằng tiếng Việt
-
-### npm Scripts
-
-| Command | What it does |
-|---|---|
-| `npm run init` | Initialize workspace directories |
-| `npm run check` | Check workspace structure |
-| `npm run validate` | Validate skill & rule structure |
-| `npm run generate:skill` | Scaffold a new skill (interactive) |
-| `npm run generate:agent` | Scaffold a new agent (interactive) |
-| `npm run crag:analyze` | Generate governance.md |
-| `npm run crag:compile` | Compile to all agent formats |
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 ---
 
-## Extending the Kit
+<div align="center">
 
-### Add a New Skill
+### ⭐ If this starter kit saved you hours of prompt wrangling, give it a Star!
 
-```bash
-npm run generate:skill
-# Follow prompts → creates SKILL.md + GUIDE.md + routing entry
-```
+Starring helps other developers discover battle-tested AI agent setups.
 
-### Add a New Agent
+**[MIT License](LICENSE)** · Made for modern agentic coders
 
-```bash
-npm run generate:agent
-# Follow prompts → creates agents/<name>.md + optional skill
-```
-
-### Add Persistent Memory
-
-```bash
-# Install agentmemory (see docs/agentmemory-setup.md)
-npx @agentmemory/agentmemory
-# Then add .cursor/mcp.json to your project
-```
-
-### Add Cross-Tool Rules Sync
-
-```bash
-# Install crag (see docs/crag-integration.md)
-npx @whitehatd/crag analyze
-npx @whitehatd/crag compile --target all
-```
-
-### Configure Hooks
-
-Edit `.cursor/hooks.json` and add scripts to `.cursor/hooks/`.
-See `docs/hooks-guide.md` for patterns.
-
----
-
-## Roadmap
-
-### Completed
-- [x] Cursor rules (11 files)
-- [x] AGENTS.md + CLAUDE.md (cross-tool)
-- [x] Skills (7 skills, two-layer structure)
-- [x] Agents (6 roles)
-- [x] Workflows (9 workflows)
-- [x] Memory (4 files)
-- [x] GitHub Actions CI (validation + linting + audit)
-- [x] MCP setup guide
-- [x] After-Action Review skill
-- [x] Cursor hooks system
-- [x] agentmemory integration guide
-- [x] crag integration guide
-- [x] Interactive skill & agent generators
-- [x] Troubleshooting guide + CLI reference
-- [x] Cursor plugin template
-
-### In Progress
-- [ ] GitHub issue triage agent
-- [ ] Multi-agent skeleton (per-agent CLAUDE.md + MEMORY.md)
-
-### Planned
-- [ ] Docs website (GitHub Pages)
-- [ ] CLI generator for new agents
-- [ ] Cross-tool template installer
-
----
-
-## Philosophy
-
-> **Better context creates better AI coding behavior.**
-
-AI coding agents fail predictably:
-- they assume too much
-- they overcomplicate code
-- they edit unrelated files
-- they skip verification
-- they forget project preferences
-
-This starter kit gives Cursor a structured workspace so it knows:
-- what rules to follow
-- what skills to use
-- what workflows to follow
-- what decisions to remember
-- what success looks like
-
----
-
-## License
-
-MIT
+</div>

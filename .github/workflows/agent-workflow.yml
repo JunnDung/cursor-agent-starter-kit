@@ -5,8 +5,11 @@ on:
       - main
   pull_request:
     paths:
-      - '.cursor/rules/**'
-      - '.cursor/skills/**'
+      - '.cursor/**'
+      - 'presets/**'
+      - 'bin/**'
+      - 'scripts/**'
+      - 'tests/**'
       - 'agents/**'
       - 'workflows/**'
       - 'AGENTS.md'
@@ -14,7 +17,7 @@ on:
 
 jobs:
   validate:
-    name: Validate agent workspace
+    name: Validate & test agent workspace
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,14 +27,11 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install
-        run: npm install
+      - name: Run validation & doctor
+        run: npm run validate:all
 
-      - name: Check workspace
-        run: npm run check
-
-      - name: Validate skills
-        run: npm run validate
+      - name: Run tests
+        run: npm test
 
   lint-context:
     name: Lint AI context files
@@ -86,7 +86,6 @@ jobs:
           echo "## After-Action Review Reminder" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "After merging, remember to:" >> $GITHUB_STEP_SUMMARY
-          echo "1. Run \`npm run generate:skill\` to create new skills" >> $GITHUB_STEP_SUMMARY
-          echo "2. Run \`npm run generate:agent\` to create new agents" >> $GITHUB_STEP_SUMMARY
-          echo "3. Use \`.cursor/skills/aar/SKILL.md\` for session reflection" >> $GITHUB_STEP_SUMMARY
-          echo "4. Update \`memory/decisions.md\` with any new architecture decisions" >> $GITHUB_STEP_SUMMARY
+          echo "1. Type \`/reflect\` or run \`.cursor/skills/aar/SKILL.md\` for session reflection" >> $GITHUB_STEP_SUMMARY
+          echo "2. Run \`npm run doctor\` to check token budgets & workspace health" >> $GITHUB_STEP_SUMMARY
+          echo "3. Update \`memory/decisions.md\` with any new architecture decisions" >> $GITHUB_STEP_SUMMARY

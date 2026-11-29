@@ -23,7 +23,7 @@ You don't need to install anything else. We'll use only what's already in the ki
 
 ---
 
-## Step 1: Copy the kit into a fresh project
+## Step 1: Install the kit into a fresh project
 
 ```bash
 # Create a new project
@@ -31,19 +31,14 @@ mkdir my-note-taker-project
 cd my-note-taker-project
 git init
 
-# Copy the kit
-git clone https://github.com/yourname/cursor-agent-starter-kit /tmp/starter
-cp -r /tmp/starter/.cursor /tmp/starter/.github /tmp/starter/agents /tmp/starter/workflows /tmp/starter/memory /tmp/starter/tasks /tmp/starter/templates /tmp/starter/examples /tmp/starter/docs /tmp/starter/scripts /tmp/starter/AGENTS.md /tmp/starter/CLAUDE.md /tmp/starter/package.json .
-
-# Install
-npm install
+# Install with one command (works on Windows, macOS & Linux)
+npx github:JunnDung/cursor-agent-starter-kit init --yes
 ```
 
-Verify the structure:
+Verify workspace health:
 
 ```bash
-ls -la
-# You should see: .cursor/  .github/  agents/  workflows/  memory/  tasks/  templates/  examples/  docs/  scripts/  AGENTS.md  CLAUDE.md  package.json
+npx github:JunnDung/cursor-agent-starter-kit doctor
 ```
 
 ---

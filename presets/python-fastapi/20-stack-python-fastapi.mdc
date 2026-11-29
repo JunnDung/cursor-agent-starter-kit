@@ -1,0 +1,32 @@
+---
+description: Modern Python 3.12+, FastAPI, Pydantic v2, async hygiene, ruff, mypy, and pytest conventions.
+globs: "**/*.py, pyproject.toml"
+alwaysApply: false
+priority: high
+tags: [stack, python, fastapi, pydantic, pytest]
+---
+
+# Python + FastAPI Stack Rules
+
+## Typing & Schemas
+
+- Use modern Python 3.12+ type annotations (`list[str]`, `dict[str, Any]`, `X | None`) across function signatures and return values.
+- Use **Pydantic v2** (`BaseModel`, `Field`, `model_validate`, `ConfigDict`) for request/response DTOs and settings (`pydantic-settings`).
+- Never return raw ORM models directly without an explicit `response_model` to prevent accidental field leaks.
+
+## FastAPI & Async Hygiene
+
+- Keep route handlers thin; delegate business logic to service functions and inject dependencies with `Depends(...)`.
+- Never run blocking I/O (`requests`, synchronous DB calls, heavy file I/O) inside `async def` endpoints—use async clients or standard `def` endpoints so FastAPI runs them in a threadpool.
+- Use explicit HTTP status codes (`status.HTTP_201_CREATED`, etc.) and raise structured `HTTPException` or custom domain exceptions mapped via exception handlers.
+
+## Security & Reliability
+
+- Parameterize all SQL queries; never format user input into raw SQL or `subprocess(..., shell=True)`.
+- Keep secrets in environment variables loaded via typed Settings, never hardcoded.
+- Use context managers (`with` / `async with`) for DB sessions, HTTP clients, and file handles.
+
+## Verification
+
+- Write `pytest` tests covering happy paths, validation errors (`422`), and auth/permission failures (`401`/`403`).
+- Run `ruff check`, `mypy` (if configured), and `pytest` before claiming done.

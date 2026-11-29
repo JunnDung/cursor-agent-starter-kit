@@ -1,0 +1,32 @@
+---
+description: Modern Node.js and TypeScript backend API conventions, validation, error handling, and testing.
+globs: "**/*.ts, **/*.mts, **/*.mjs"
+alwaysApply: false
+priority: high
+tags: [stack, nodejs, typescript, backend, api]
+---
+
+# Node.js + TypeScript API Stack Rules
+
+## Architecture & Boundaries
+
+- Keep HTTP routing/controllers thin; place business logic in pure, testable service modules and data access in repository/query modules.
+- Validate all external inputs (`params`, `query`, `body`, headers, webhooks, env vars) at the boundary with a schema validator (e.g. Zod).
+- Use explicit dependency injection or factory functions so services can be unit-tested without starting an HTTP server.
+
+## TypeScript & Async Hygiene
+
+- Avoid `any` and unsafe `as` casts; narrow `unknown` errors properly before reading `.message` or `.code`.
+- Always handle rejected promises; never leave fire-and-forget async calls without `.catch()` and structured logging.
+- Prefer `AbortSignal` / timeouts for external HTTP calls and DB operations.
+
+## Error Handling & Observability
+
+- Map internal errors to consistent, typed HTTP responses (RFC 7807 Problem Details or existing project envelope).
+- Never leak stack traces, SQL queries, or internal hostnames in production API responses.
+- Log structured context (`requestId`, `operation`, `durationMs`) and never log secrets, passwords, or raw JWTs.
+
+## Verification
+
+- Add unit tests for domain logic and integration tests for status codes, validation failures, and auth checks.
+- Run typecheck, linter, and test suite before completing the task.

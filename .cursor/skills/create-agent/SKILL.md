@@ -1,3 +1,8 @@
+---
+name: create-agent
+description: Scaffold a new specialized AI agent role with clear purpose, required context, boundaries, and output format. Use when creating a new agent persona or subagent.
+---
+
 # Create Agent Skill
 
 ## Purpose
