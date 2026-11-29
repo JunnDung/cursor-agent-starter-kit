@@ -32,13 +32,13 @@ cd my-note-taker-project
 git init
 
 # Install with one command (works on Windows, macOS & Linux)
-npx github:JunnDung/cursor-agent-starter-kit init --yes
+npx cursor-agent-starter-kit init --yes
 ```
 
 Verify workspace health:
 
 ```bash
-npx github:JunnDung/cursor-agent-starter-kit doctor
+npx cursor-agent-starter-kit doctor
 ```
 
 ---

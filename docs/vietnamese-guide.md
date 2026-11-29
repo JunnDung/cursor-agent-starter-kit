@@ -12,13 +12,13 @@ Không cần copy tay từng thư mục, **0 dependencies**, chạy mượt trê
 
 ```bash
 # Chế độ tương tác — tự động nhận diện tech stack (Next.js, FastAPI, Node TS, Go, SaaS...)
-npx github:JunnDung/cursor-agent-starter-kit init
+npx cursor-agent-starter-kit init
 
 # Hoặc cài nhanh tự động (không hỏi lại)
-npx github:JunnDung/cursor-agent-starter-kit init --yes
+npx cursor-agent-starter-kit init --yes
 
 # Hoặc bản gọn nhẹ (chỉ rules, slash commands, skills & bridges)
-npx github:JunnDung/cursor-agent-starter-kit init --yes --minimal
+npx cursor-agent-starter-kit init --yes --minimal
 ```
 
 Mở dự án trong Cursor (hoặc Claude Code / Windsurf / Copilot) và gõ **`/onboard`**. Xong!
@@ -57,7 +57,7 @@ Cài thêm rule chuyên biệt cho stack của bạn (tự gắn `globs:` nên c
 
 ```bash
 # Cài thêm bất kỳ preset nào vào dự án hiện có
-npx github:JunnDung/cursor-agent-starter-kit add preset nextjs-typescript
+npx cursor-agent-starter-kit add preset nextjs-typescript
 ```
 
 ---
@@ -79,7 +79,7 @@ Cả team dùng nhiều tool khác nhau vẫn chung một chuẩn:
 Công cụ `doctor` tự động kiểm tra YAML frontmatter, tính ngân sách token always-on (tránh phình context gây chậm/tốn tiền), kiểm tra hooks và `.gitignore`:
 
 ```bash
-npx github:JunnDung/cursor-agent-starter-kit doctor
+npx cursor-agent-starter-kit doctor
 ```
 
 ---
@@ -133,6 +133,6 @@ npm run generate:agent # Tạo nhanh agent role mới
 
 ## Bước tiếp theo
 
-- Thử chạy `npx github:JunnDung/cursor-agent-starter-kit init --dry-run` để xem trước file sẽ cài
+- Thử chạy `npx cursor-agent-starter-kit init --dry-run` để xem trước file sẽ cài
 - Xem `docs/tutorial.md` để thực hành xây dựng 1 feature hoàn chỉnh bằng `/plan` → `/fix` → `/review` → `/pr`
 - Nếu kit hữu ích, hãy tặng repo 1 ⭐ Star trên GitHub để nhiều coder Việt Nam biết đến hơn!

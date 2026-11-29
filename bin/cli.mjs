@@ -570,10 +570,10 @@ ${c.bold}OPTIONS (doctor)${c.reset}
   --strict                   Exit with code 1 on warnings as well as errors
 
 ${c.bold}EXAMPLES${c.reset}
-  npx github:JunnDung/cursor-agent-starter-kit init
-  npx github:JunnDung/cursor-agent-starter-kit init --yes --preset nextjs-typescript
-  npx github:JunnDung/cursor-agent-starter-kit doctor
-  npx github:JunnDung/cursor-agent-starter-kit add preset python-fastapi
+  npx cursor-agent-starter-kit init
+  npx cursor-agent-starter-kit init --yes --preset nextjs-typescript
+  npx cursor-agent-starter-kit doctor
+  npx cursor-agent-starter-kit add preset python-fastapi
 `);
 }
 

@@ -5,13 +5,13 @@ This starter kit gives Cursor structured rules, slash commands, isolated subagen
 ## Install Into Any Project (One Command)
 
 ```bash
-npx github:JunnDung/cursor-agent-starter-kit init
+npx cursor-agent-starter-kit init
 ```
 
 Or non-interactive with auto-detected stack presets:
 
 ```bash
-npx github:JunnDung/cursor-agent-starter-kit init --yes
+npx cursor-agent-starter-kit init --yes
 ```
 
 ## What Cursor Loads Automatically
@@ -34,7 +34,7 @@ npx github:JunnDung/cursor-agent-starter-kit init --yes
 ## Add a Stack Preset
 
 ```bash
-npx github:JunnDung/cursor-agent-starter-kit add preset nextjs-typescript
+npx cursor-agent-starter-kit add preset nextjs-typescript
 # Available: nextjs-typescript, node-typescript, python-fastapi, fullstack-saas, go-backend
 ```
 
