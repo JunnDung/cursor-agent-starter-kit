@@ -4,6 +4,9 @@
 
 <br />
 
+[![npm version](https://img.shields.io/npm/v/cursor-agent-starter-kit?style=flat-square&color=cb3837&logo=npm)](https://www.npmjs.com/package/cursor-agent-starter-kit)
+[![npm downloads](https://img.shields.io/npm/dm/cursor-agent-starter-kit?style=flat-square&color=38bdf8)](https://www.npmjs.com/package/cursor-agent-starter-kit)
+[![Docs Website](https://img.shields.io/badge/Docs-Live%20Website-6366f1?style=flat-square&logo=githubpages&logoColor=white)](https://junndung.github.io/cursor-agent-starter-kit/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Node.js >= 18](https://img.shields.io/badge/Node.js-%3E%3D18-339933?style=flat-square&logo=node.js&logoColor=white)](package.json)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen?style=flat-square)](package.json)
@@ -12,7 +15,7 @@
 
 **One command to give Cursor, Claude Code, OpenAI Codex, GitHub Copilot & Windsurf battle-tested rules, slash commands, isolated subagents, Open-Standard skills, stack presets, and cross-platform safety hooks.**
 
-[Quick Start](#-quick-start-10-seconds) · [Slash Commands](#-daily-slash-commands) · [Stack Presets](#-built-in-stack-presets) · [Multi-Tool Support](#-works-across-your-entire-ai-coding-stack) · [CLI & Doctor](#-cli--workspace-doctor) · [Tiếng Việt](docs/vietnamese-guide.md)
+[🌐 Interactive Docs](https://junndung.github.io/cursor-agent-starter-kit/) · [Quick Start](#-quick-start-10-seconds) · [Slash Commands](#-daily-slash-commands) · [Stack Presets](#-built-in-stack-presets) · [CLI & Doctor](#-cli--workspace-doctor) · [Tiếng Việt](docs/vietnamese-guide.md)
 
 </div>
 
@@ -24,17 +27,17 @@ Run **one command** inside any existing or new project (works on **Windows, macO
 
 ```bash
 # Interactive setup (auto-detects your stack & lets you pick tools/presets)
-npx github:JunnDung/cursor-agent-starter-kit init
+npx cursor-agent-starter-kit init
 
 # Or non-interactive fast install with auto-detected stack presets
-npx github:JunnDung/cursor-agent-starter-kit init --yes
+npx cursor-agent-starter-kit init --yes
 ```
 
 <details>
 <summary><strong>Preview terminal output & alternative install options</strong></summary>
 
 ```txt
-$ npx github:JunnDung/cursor-agent-starter-kit init --yes
+$ npx cursor-agent-starter-kit init --yes
 
 Cursor Agent Starter Kit v1.0.0
 Target workspace: /path/to/my-saas-app
@@ -51,12 +54,17 @@ Next Steps:
   1. Open this project in Cursor, Claude Code, Copilot, or Windsurf.
   2. Type /onboard in chat to orient your AI agent immediately.
   3. Use /plan, /fix, /review, /test, or /pr for daily workflows.
-  4. Run npx github:JunnDung/cursor-agent-starter-kit doctor anytime.
+  4. Run npx cursor-agent-starter-kit doctor anytime.
 ```
 
 **Lightweight minimal install** (only rules, slash commands, skills & bridges — zero extra docs):
 ```bash
-npx github:JunnDung/cursor-agent-starter-kit init --yes --minimal
+npx cursor-agent-starter-kit init --yes --minimal
+```
+
+**Or install directly from GitHub:**
+```bash
+npx github:JunnDung/cursor-agent-starter-kit init
 ```
 
 **Or clone as a standalone template:**
@@ -133,7 +141,7 @@ Add stack-specific `.mdc` rules scoped with `globs` so they only load when editi
 
 ```bash
 # Add any stack preset to an existing workspace
-npx github:JunnDung/cursor-agent-starter-kit add preset python-fastapi
+npx cursor-agent-starter-kit add preset python-fastapi
 ```
 
 > Want Rust, Vue/Nuxt, Flutter, Laravel, or Spring Boot? [Request or contribute a preset](.github/ISSUE_TEMPLATE/new_preset.md) — it's a single `.mdc` file!
@@ -179,13 +187,13 @@ Audit any project's AI agent setup—validates frontmatter schemas, catches miss
 
 ```bash
 # Audit your current project
-npx github:JunnDung/cursor-agent-starter-kit doctor
+npx cursor-agent-starter-kit doctor
 
 # Machine-readable JSON output for CI pipelines
-npx github:JunnDung/cursor-agent-starter-kit doctor --json --strict
+npx cursor-agent-starter-kit doctor --json --strict
 
 # Browse all presets, commands, skills & subagents
-npx github:JunnDung/cursor-agent-starter-kit list
+npx cursor-agent-starter-kit list
 ```
 
 ### Local npm Scripts (when cloned)

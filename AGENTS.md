@@ -26,7 +26,7 @@ npm run generate:agent  # scaffold a new agent (interactive)
 Install into another project with one command:
 
 ```bash
-npx github:JunnDung/cursor-agent-starter-kit init
+npx cursor-agent-starter-kit init
 ```
 
 ## Slash Commands (`.cursor/commands/`)
