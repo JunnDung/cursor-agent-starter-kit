@@ -1,8 +1,8 @@
 # Hướng dẫn tiếng Việt — Cursor Agent Starter Kit v1.0
 
-> **Một lệnh duy nhất** để trang bị cho **Cursor, Claude Code, OpenAI Codex, GitHub Copilot & Windsurf** bộ rules, slash commands, subagents, skills chuẩn mở, stack presets và safety hooks chạy trên cả Windows, macOS & Linux.
+> **Một lệnh duy nhất** để trang bị cho **Cursor, Claude Code, OpenAI Codex, GitHub Copilot & Windsurf** bộ rules, 9 slash commands, 6 subagents độc lập, 10 skills chuẩn mở, stack presets và safety hooks chạy trên cả Windows, macOS & Linux.
 
-[English README](../README.md) · [Tutorial 15 phút](tutorial.md) · [Examples Cookbook](examples-cookbook.md)
+[Website tương tác](https://junndung.github.io/cursor-agent-starter-kit/) · [English README](../README.md) · [Tutorial 15 phút](tutorial.md) · [Examples Cookbook](examples-cookbook.md)
 
 ---
 
