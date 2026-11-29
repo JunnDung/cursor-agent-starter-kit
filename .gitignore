@@ -7,3 +7,4 @@ dist
 build
 coverage
 .cache
+.cursor/hooks/audit.log

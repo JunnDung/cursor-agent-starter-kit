@@ -1,24 +1,24 @@
 {
   "manifestVersion": "1.0.0",
   "name": "cursor-agent-starter-kit",
-  "version": "0.3.0",
-  "description": "A Cursor-first AI agent workspace template with rules, skills, workflows, memory, and zero-config setup.",
-  "author": "",
+  "version": "1.0.0",
+  "description": "One-command AI coding agent starter kit with rules, slash commands, subagents, skills, stack presets, doctor CLI, and safety hooks.",
+  "author": "JunnDung",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "https://github.com/JunnDung/cursor-agent-starter-kit.git"
   },
   "rules": {
-    "description": "Auto-generated rules for this plugin"
+    "description": "12 always-on and task-specific Cursor .mdc rules plus stack presets"
   },
   "skills": {
-    "description": "Auto-generated skills for this plugin"
+    "description": "10 two-layer Agent Skills with Open Agent Skills YAML frontmatter"
   },
   "agents": {
-    "description": "Auto-generated agents for this plugin"
+    "description": "6 isolated native Cursor subagents and reusable agent role definitions"
   },
   "commands": {
-    "description": "Auto-generated commands for this plugin"
+    "description": "9 native slash commands (/onboard, /plan, /fix, /review, /test, /pr, /security-audit, /refactor, /reflect)"
   }
 }

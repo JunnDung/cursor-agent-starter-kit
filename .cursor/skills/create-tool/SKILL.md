@@ -1,3 +1,8 @@
+---
+name: create-tool
+description: Design and implement a new safe, typed tool or MCP server handler with schema validation, error handling, and tests. Use when adding custom tools or MCP integrations.
+---
+
 # Create Tool Skill
 
 ## Purpose

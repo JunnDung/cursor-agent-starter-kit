@@ -1,3 +1,8 @@
+---
+name: debug-bug
+description: Reproduce, trace root cause, and apply the minimal surgical fix for a bug with a regression test. Use when debugging errors, failing tests, or unexpected runtime behavior.
+---
+
 # Debug Bug Skill
 
 ## Purpose

@@ -1,25 +1,73 @@
 {
   "name": "cursor-agent-starter-kit",
-  "version": "0.3.0",
-  "description": "A Cursor-first AI agent workspace template with rules, skills, workflows, memory, and zero-config setup.",
+  "version": "1.0.0",
+  "description": "One-command AI coding agent starter kit for Cursor, Claude Code, Codex, GitHub Copilot & Windsurf — with rules, slash commands, subagents, skills, stack presets, doctor CLI, and safety hooks.",
   "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "cursor-agent-starter-kit": "./bin/cli.mjs",
+    "cursor-agent-kit": "./bin/cli.mjs"
+  },
+  "files": [
+    "assets/",
+    "bin/",
+    "scripts/",
+    "presets/",
+    ".cursor/",
+    ".cursor-plugin/",
+    ".windsurf/",
+    ".github/copilot-instructions.md",
+    "agents/",
+    "workflows/",
+    "memory/",
+    "tasks/",
+    "templates/",
+    "examples/",
+    "docs/",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "CURSOR.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JunnDung/cursor-agent-starter-kit.git"
+  },
+  "homepage": "https://github.com/JunnDung/cursor-agent-starter-kit#readme",
+  "bugs": {
+    "url": "https://github.com/JunnDung/cursor-agent-starter-kit/issues"
+  },
   "scripts": {
     "init": "node scripts/init-workspace.mjs",
     "check": "node scripts/init-workspace.mjs --check",
+    "doctor": "node scripts/doctor.mjs",
     "validate": "node scripts/validate-skills.mjs",
+    "validate:all": "npm run validate && npm run check && npm run doctor",
+    "test": "node --test tests/*.test.mjs",
+    "list": "node bin/cli.mjs list",
     "generate:skill": "node scripts/generate-skill.mjs",
     "generate:agent": "node scripts/generate-agent.mjs",
-    "validate:all": "npm run validate && npm run check",
     "crag:analyze": "npx @whitehatd/crag analyze",
     "crag:compile": "npx @whitehatd/crag compile --target all",
     "crag:audit": "npx @whitehatd/crag audit"
   },
   "keywords": [
     "cursor",
-    "ai-agent",
-    "agents",
     "cursor-rules",
+    "cursor-skills",
+    "cursor-commands",
+    "cursor-subagents",
+    "claude-code",
+    "agents-md",
+    "copilot-instructions",
+    "windsurf",
+    "codex",
+    "ai-agent",
     "agentic-coding",
+    "mcp",
     "starter-kit",
     "ai-coding"
   ],

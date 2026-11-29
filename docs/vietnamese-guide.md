@@ -1,199 +1,138 @@
-# Hướng dẫn tiếng Việt
+# Hướng dẫn tiếng Việt — Cursor Agent Starter Kit v1.0
 
-> **Mục tiêu:** Copy vào dự án là AI agent chạy được ngay. Không cần config gì thêm.
+> **Một lệnh duy nhất** để trang bị cho **Cursor, Claude Code, OpenAI Codex, GitHub Copilot & Windsurf** bộ rules, slash commands, subagents, skills chuẩn mở, stack presets và safety hooks chạy trên cả Windows, macOS & Linux.
 
-## Đây là repo gì?
+[English README](../README.md) · [Tutorial 15 phút](tutorial.md) · [Examples Cookbook](examples-cookbook.md)
 
-`cursor-agent-starter-kit` là một **template** (bộ khởi đầu) giúp bạn dùng Cursor hiệu quả hơn. Nó cho AI agent của bạn:
+---
 
-- **rules** — hành vi cố định (luôn luôn theo)
-- **skills** — quy trình làm việc có thể tái sử dụng
-- **agents** — các role chuyên biệt (reviewer, debugger,...)
-- **workflows** — quy trình từng bước
-- **memory** — lưu quyết định và preference
-- **hooks** — chặn lệnh nguy hiểm tự động
+## ⚡ Cài đặt trong 10 giây (1 lệnh duy nhất)
 
-## 30 giây copy-paste
+Không cần copy tay từng thư mục, **0 dependencies**, chạy mượt trên **Windows / macOS / Linux**:
 
 ```bash
-# Bước 1: Tạo project mới
-mkdir du-an-cua-toi
-cd du-an-cua-toi
-git init
+# Chế độ tương tác — tự động nhận diện tech stack (Next.js, FastAPI, Node TS, Go, SaaS...)
+npx github:JunnDung/cursor-agent-starter-kit init
 
-# Bước 2: Copy kit vào
-git clone https://github.com/yourname/cursor-agent-starter-kit /tmp/starter
-cp -r /tmp/starter/.cursor /tmp/starter/.github /tmp/starter/agents /tmp/starter/workflows /tmp/starter/memory /tmp/starter/tasks /tmp/starter/templates /tmp/starter/examples /tmp/starter/docs /tmp/starter/scripts /tmp/starter/AGENTS.md /tmp/starter/CLAUDE.md /tmp/starter/package.json .
+# Hoặc cài nhanh tự động (không hỏi lại)
+npx github:JunnDung/cursor-agent-starter-kit init --yes
 
-# Bước 3: Cài đặt
-npm install
+# Hoặc bản gọn nhẹ (chỉ rules, slash commands, skills & bridges)
+npx github:JunnDung/cursor-agent-starter-kit init --yes --minimal
 ```
 
-Mở folder trong Cursor. **Xong.** AI agent đã hiểu workspace của bạn.
+Mở dự án trong Cursor (hoặc Claude Code / Windsurf / Copilot) và gõ **`/onboard`**. Xong!
 
-## Bước đầu tiên trong Cursor
+---
 
-Mở `Cmd+L` (Mac) hoặc `Ctrl+L` (Windows), paste prompt này:
+## ⌨️ Bộ Slash Commands dùng hàng ngày
 
-```
-Read AGENTS.md and workflows/onboard.md.
-Tóm tắt project này và gợi ý bước tiếp theo.
-```
+Không cần nhớ hay copy-paste prompt dài — chỉ cần gõ thẳng lệnh `/` trong khung chat Cursor:
 
-Sau đó nói cho Cursor biết mục tiêu dự án của bạn.
-
-## Các prompt hay dùng
-
-### Lên kế hoạch feature mới
-
-```
-Use workflows/plan.md to plan [tên feature].
-Đừng sửa file nào, chỉ cần lên kế hoạch.
-```
-
-### Triển khai feature
-
-```
-Use agents/implementer.md to implement [kế hoạch đã duyệt].
-Theo .cursor/rules/03-surgical-changes.mdc.
-```
-
-### Review code
-
-```
-Use .cursor/skills/code-review/SKILL.md to review [file hoặc PR].
-```
-
-### Debug bug
-
-```
-Use .cursor/skills/debug-bug/SKILL.md to find and fix this bug.
-```
-
-### Tạo skill mới
-
-```
-Use .cursor/skills/create-agent/SKILL.md to create a new skill.
-```
-
-Hoặc dùng CLI:
-
-```bash
-npm run generate:skill
-```
-
-### Tạo agent mới
-
-```
-Use .cursor/skills/create-agent/SKILL.md to create a new agent.
-```
-
-Hoặc dùng CLI:
-
-```bash
-npm run generate:agent
-```
-
-### Phản ánh sau session (AAR)
-
-```
-Use .cursor/skills/aar/SKILL.md to reflect on this session.
-```
-
-## Khái niệm quan trọng (đọc 5 phút)
-
-| Thuật ngữ | Nghĩa |
+| Lệnh | Tác dụng |
 |---|---|
-| **Rule** | Quy tắc hành vi trong `.cursor/rules/*.mdc`. Luôn theo hoặc theo context. |
-| **Skill** | Quy trình làm việc trong `.cursor/skills/*/SKILL.md`. Có thể tái sử dụng. |
-| **Agent** | Role chuyên biệt trong `agents/*.md`. Có persona + boundaries. |
-| **Workflow** | Quy trình từng bước trong `workflows/*.md`. |
-| **Memory** | File lưu quyết định/learning trong `memory/*.md`. |
-| **Hook** | Script tự động chạy khi có event (session start, pre-tool,...). |
-| **MCP** | Kết nối AI với tool bên ngoài (DB, GitHub, file system). |
+| `/onboard` | Đọc cấu trúc dự án, stack, memory và gợi ý bước tiếp theo (chỉ đọc) |
+| `/plan` | Lập spec + kế hoạch chi tiết & dừng chờ bạn duyệt trước khi sửa code |
+| `/fix` | Tìm đúng root cause, sửa tối thiểu (surgical diff) và thêm regression test |
+| `/review` | Review code như senior, phân loại lỗi theo mức độ `critical/high/medium/low` |
+| `/test` | Viết unit/integration test cho happy path, edge cases & lỗi, rồi chạy kiểm tra |
+| `/pr` | Tự kiểm tra diff, chạy test và tạo Conventional Commit + mô tả PR sẵn dùng |
+| `/security-audit` | Quét lỗ hổng OWASP Top 10, lộ secret `.env`, IDOR, XSS, SQLi |
+| `/refactor` | Tái cấu trúc code an toàn, giữ nguyên hành vi và test |
+| `/reflect` | Tổng kết bài học sau phiên làm việc (AAR) và lưu vào `memory/` |
 
-**Rule = "luôn làm thế này"** | **Skill = "cách làm việc X"** | **Agent = "ai đó chuyên làm X"**
+---
 
-Đọc chi tiết trong `docs/decision-trees.md` (có sơ đồ quyết định).
+## 🧩 Stack Presets có sẵn
 
-## Cấu trúc repo
+Cài thêm rule chuyên biệt cho stack của bạn (tự gắn `globs:` nên chỉ load khi sửa đúng loại file, không tốn token):
 
-```
-.cursor/
-  rules/        11 Cursor rules (.mdc)
-  skills/       7 skills (SKILL.md + GUIDE.md)
-  hooks/        5 hook scripts
-  hooks.json    Hook config
-.github/workflows/  2 CI workflows
-agents/         6 agent roles
-workflows/      9 workflow procedures
-memory/         4 memory files
-tasks/          Backlog, active, done
-templates/      4 templates
-examples/       3 examples
-docs/
-  vietnamese-guide.md     File này
-  faq.md                  Hỏi đáp + thuật ngữ
-  tutorial.md             Bài thực hành step-by-step
-  workflows-visual.md     Sơ đồ workflow
-  decision-trees.md       Sơ đồ quyết định "dùng gì khi nào"
-  examples-cookbook.md    Ví dụ copy-paste
-  mcp-setup.md            Cài MCP server
-  agentmemory-setup.md    Persistent memory
-  hooks-guide.md          Cursor hooks
-  crag-integration.md     Cross-tool rule sync
-  troubleshooting.md      Lỗi thường gặp
-  cli-reference.md        Tham chiếu CLI
-  cursor-workflow.md      Workflow trong Cursor
-  creating-skills.md      Cách tạo skill
-  creating-agents.md      Cách tạo agent
-scripts/
-  init-workspace.mjs
-  validate-skills.mjs
-  generate-skill.mjs
-  generate-agent.mjs
-AGENTS.md       File chính (Cursor, Codex)
-CLAUDE.md       File cross-tool (Claude Code)
-```
-
-## Setup
+| Preset | Dành cho |
+|---|---|
+| `nextjs-typescript` | Next.js App Router, RSC vs Client Component, strict TypeScript, Tailwind |
+| `node-typescript` | Node.js API (Express/Fastify/Hono), Zod validation, xử lý lỗi chuẩn |
+| `python-fastapi` | Python 3.12+, FastAPI, Pydantic v2, async an toàn, ruff/mypy/pytest |
+| `fullstack-saas` | Auth/RBAC, multi-tenant isolation, DB migration an toàn, Stripe webhook idempotent |
+| `go-backend` | Idiomatic Go, `context.Context`, error wrapping `%w`, `go test -race` |
 
 ```bash
-npm install                  # Cài scripts
-npm run init                 # Khởi tạo workspace
-npm run validate             # Kiểm tra cấu trúc
-npm run generate:skill       # Tạo skill mới (interactive)
-npm run generate:agent       # Tạo agent mới (interactive)
+# Cài thêm bất kỳ preset nào vào dự án hiện có
+npx github:JunnDung/cursor-agent-starter-kit add preset nextjs-typescript
 ```
 
-## Bài học thực hành (15-20 phút)
+---
 
-Xem `docs/tutorial.md` — hướng dẫn từng bước xây dựng một feature thật.
+## 🌐 Hỗ trợ đa công cụ AI Coding
 
-## Vì sao repo này hữu ích?
+Cả team dùng nhiều tool khác nhau vẫn chung một chuẩn:
 
-AI coding agents thường mắc lỗi:
-- đoán sai yêu cầu
-- sửa quá nhiều file
-- over-engineer
-- bỏ qua test
-- không nhớ quyết định cũ
-- không verify trước khi nói xong
+- **Cursor**: `.cursor/rules/`, `.cursor/commands/`, `.cursor/agents/`, `.cursor/skills/`, `.cursor/hooks.json`, `AGENTS.md`
+- **Claude Code**: `CLAUDE.md` + bộ Skills chuẩn mở (`SKILL.md`)
+- **OpenAI Codex**: `AGENTS.md` + bộ Skills chuẩn mở
+- **GitHub Copilot**: `.github/copilot-instructions.md`
+- **Windsurf**: `.windsurf/rules/core.md`
 
-Repo này giúp Cursor làm việc có quy trình hơn.
+---
 
-## 5 nguyên tắc cốt lõi
+## 🩺 Kiểm tra sức khỏe workspace (`doctor`)
 
-1. **Đọc trước khi sửa** — inspect existing files trước khi edit
-2. **Simplicity first** — viết code tối thiểu giải quyết được vấn đề
-3. **Surgical changes** — chỉ sửa những file cần thiết
-4. **Verify trước khi done** — chạy test, liệt kê check cần chạy
-5. **Cập nhật memory** — ghi lại quyết định để lần sau nhớ
+Công cụ `doctor` tự động kiểm tra YAML frontmatter, tính ngân sách token always-on (tránh phình context gây chậm/tốn tiền), kiểm tra hooks và `.gitignore`:
+
+```bash
+npx github:JunnDung/cursor-agent-starter-kit doctor
+```
+
+---
+
+## 🛡️ Safety Hooks đa nền tảng
+
+`.cursor/hooks/pre-tool-guard.mjs` viết bằng Node.js thuần (chạy chuẩn trên cả Windows PowerShell, macOS và Linux), tự động chặn:
+- `rm -rf /`, `rm -rf ~`, `rm -rf *`, `Remove-Item -Recurse C:\`
+- `git push --force` / `-f` *(vẫn cho phép `--force-with-lease`)*
+- `git reset --hard`, `git clean -fdx`
+- `DROP TABLE`, `DROP DATABASE`, `TRUNCATE TABLE`
+- `chmod 777`, `curl ... | bash`
+- Lệnh đọc trực tiếp file `.env` *(vẫn cho phép `.env.example`)*
+
+---
+
+## 📦 Cấu trúc kit (v1.0)
+
+```txt
+bin/cli.mjs                  CLI cài đặt, doctor, add preset, list (0 deps)
+.cursor/
+  rules/                     12 Cursor rules (.mdc) — 4 always-on (~1k tokens) + 8 theo ngữ cảnh
+  commands/                  9 Slash Commands (/onboard, /plan, /fix, /review, /test, /pr, ...)
+  skills/                    10 Agent Skills chuẩn mở (YAML frontmatter + SKILL.md & GUIDE.md)
+  agents/                    6 Subagents độc lập (code-reviewer, security-auditor, bug-hunter, ...)
+  hooks/                     pre-tool-guard.mjs (Win/Mac/Linux) + bash hooks
+  mcp.json.example           Mẫu MCP sẵn dùng: Context7, GitHub, Playwright, Memory
+presets/                     5 Stack Presets (Next.js, Node TS, Python FastAPI, SaaS, Go)
+.github/copilot-instructions.md  Bridge cho GitHub Copilot
+.windsurf/rules/core.md      Bridge cho Windsurf Cascade
+AGENTS.md                    File hướng dẫn chuẩn chung (Cursor, Codex)
+CLAUDE.md                    Bridge cho Claude Code
+workflows/                   9 quy trình làm việc chi tiết
+memory/                      4 file bộ nhớ dự án (project, decisions, preferences, learnings)
+tests/                       Bộ test tự động bằng node:test (0 deps)
+```
+
+---
+
+## 🛠️ Lệnh cho người phát triển / đóng góp
+
+```bash
+npm run validate:all   # Kiểm tra toàn bộ rules, skills, commands, subagents, presets & doctor
+npm test               # Chạy bộ test tự động
+npm run list           # Xem danh sách presets, slash commands, skills & subagents
+npm run generate:skill # Tạo nhanh skill mới chuẩn frontmatter
+npm run generate:agent # Tạo nhanh agent role mới
+```
+
+---
 
 ## Bước tiếp theo
 
-- Đọc `docs/tutorial.md` để thực hành xây feature đầu tiên
-- Đọc `docs/decision-trees.md` để biết khi nào dùng gì
-- Đọc `docs/examples-cookbook.md` để xem ví dụ thực tế
-- Đọc `docs/hooks-guide.md` nếu muốn chặn lệnh nguy hiểm
-- Đọc `docs/agentmemory-setup.md` nếu muốn memory persist qua sessions
+- Thử chạy `npx github:JunnDung/cursor-agent-starter-kit init --dry-run` để xem trước file sẽ cài
+- Xem `docs/tutorial.md` để thực hành xây dựng 1 feature hoàn chỉnh bằng `/plan` → `/fix` → `/review` → `/pr`
+- Nếu kit hữu ích, hãy tặng repo 1 ⭐ Star trên GitHub để nhiều coder Việt Nam biết đến hơn!

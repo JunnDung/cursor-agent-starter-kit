@@ -1,0 +1,97 @@
+<svg width="1200" height="320" viewBox="0 0 1200 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cursor Agent Starter Kit — One-command AI coding agent setup for Cursor, Claude Code, Codex, Copilot and Windsurf">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1020"/>
+      <stop offset="55%" stop-color="#111834"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 60) rotate(30) scale(420 220)">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 260) rotate(-20) scale(420 220)">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="480" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94A3B8" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#grid)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glow1)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glow2)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="19" stroke="#334155" stroke-opacity="0.7" stroke-width="2"/>
+
+  <!-- Top pill -->
+  <rect x="64" y="42" width="248" height="30" rx="15" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <circle cx="82" cy="57" r="4.5" fill="#22C55E"/>
+  <text x="96" y="61" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="0.4">v1.0 · ZERO-DEPENDENCY CLI</text>
+
+  <!-- Title -->
+  <text x="64" y="128" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="-1">Cursor Agent Starter Kit</text>
+  <rect x="64" y="142" width="180" height="4" rx="2" fill="url(#accent)"/>
+
+  <!-- Subtitle (two clean lines well clear of right card) -->
+  <text x="64" y="172" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="400">Rules, slash commands, subagents, skills &amp; safety hooks.</text>
+  <text x="64" y="195" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400">Auto-detected stack presets &amp; health doctor — in one command.</text>
+
+  <!-- Command bar -->
+  <rect x="64" y="214" width="600" height="44" rx="10" fill="#020617" stroke="#334155"/>
+  <text x="84" y="241" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15.5" font-weight="700">$</text>
+  <text x="104" y="241" fill="#F1F5F9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15">npx github:JunnDung/cursor-agent-starter-kit init</text>
+
+  <!-- Multi-tool chips -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">
+    <rect x="64" y="272" width="76" height="26" rx="6" fill="#1E293B" stroke="#475569"/>
+    <text x="102" y="289" text-anchor="middle" fill="#E2E8F0">Cursor</text>
+
+    <rect x="150" y="272" width="104" height="26" rx="6" fill="#1E293B" stroke="#475569"/>
+    <text x="202" y="289" text-anchor="middle" fill="#E2E8F0">Claude Code</text>
+
+    <rect x="264" y="272" width="108" height="26" rx="6" fill="#1E293B" stroke="#475569"/>
+    <text x="318" y="289" text-anchor="middle" fill="#E2E8F0">OpenAI Codex</text>
+
+    <rect x="382" y="272" width="124" height="26" rx="6" fill="#1E293B" stroke="#475569"/>
+    <text x="444" y="289" text-anchor="middle" fill="#E2E8F0">GitHub Copilot</text>
+
+    <rect x="516" y="272" width="88" height="26" rx="6" fill="#1E293B" stroke="#475569"/>
+    <text x="560" y="289" text-anchor="middle" fill="#E2E8F0">Windsurf</text>
+  </g>
+
+  <!-- Right-side mini terminal preview card -->
+  <rect x="720" y="42" width="424" height="240" rx="14" fill="#020617" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="744" cy="64" r="5" fill="#EF4444"/>
+  <circle cx="762" cy="64" r="5" fill="#F59E0B"/>
+  <circle cx="780" cy="64" r="5" fill="#22C55E"/>
+  <text x="802" y="68" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">cursor-agent-kit doctor</text>
+  <line x1="720" y1="84" x2="1144" y2="84" stroke="#1E293B"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">
+    <text x="742" y="112" fill="#4ADE80">✓</text>
+    <text x="760" y="112" fill="#E2E8F0">12 Cursor rules (4 always-on)</text>
+
+    <text x="742" y="136" fill="#4ADE80">✓</text>
+    <text x="760" y="136" fill="#E2E8F0">10 Open-standard Agent Skills</text>
+
+    <text x="742" y="160" fill="#4ADE80">✓</text>
+    <text x="760" y="160" fill="#E2E8F0">9 Slash Commands (/plan /fix /pr)</text>
+
+    <text x="742" y="184" fill="#4ADE80">✓</text>
+    <text x="760" y="184" fill="#E2E8F0">6 Isolated Subagents + 5 Presets</text>
+
+    <text x="742" y="208" fill="#4ADE80">✓</text>
+    <text x="760" y="208" fill="#E2E8F0">Cross-platform Safety Hooks active</text>
+
+    <line x1="742" y1="226" x2="1122" y2="226" stroke="#1E293B"/>
+    <text x="742" y="256" fill="#94A3B8">Health Score:</text>
+    <text x="854" y="256" fill="#4ADE80" font-weight="700">100/100</text>
+    <text x="928" y="256" fill="#38BDF8">READY TO SHIP</text>
+  </g>
+</svg>

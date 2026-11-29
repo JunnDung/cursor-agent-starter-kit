@@ -1,0 +1,32 @@
+---
+description: Idiomatic Go backend conventions: error wrapping, context propagation, clean packages, and table-driven tests.
+globs: "**/*.go, go.mod"
+alwaysApply: false
+priority: high
+tags: [stack, go, golang, backend]
+---
+
+# Go Backend Stack Rules
+
+## Idiomatic Go & Structure
+
+- Favor simple, explicit code over premature abstractions; keep interfaces small and define them on the **consumer** side.
+- Avoid package-level mutable globals; pass dependencies explicitly via structs/constructors.
+- Keep package names short, singular, and descriptive (`auth`, `billing`, `store`)—avoid `util`, `common`, or `helpers`.
+
+## Context & Concurrency
+
+- Pass `context.Context` as the first parameter (`ctx context.Context`) for all I/O, DB, and RPC operations; never store `context.Context` inside structs.
+- Ensure every spawned goroutine has a clear cancellation path and lifecycle owner (e.g. `errgroup.WithContext`) so goroutines never leak.
+- Protect shared mutable state with `sync.Mutex` or channels and verify with `go test -race ./...`.
+
+## Error Handling
+
+- Check and handle every returned error—never silently discard errors with `_` unless explicitly justified.
+- Wrap errors with context using `fmt.Errorf("action description: %w", err)` and match sentinel/typed errors with `errors.Is` / `errors.As`.
+- Never use `panic` for expected runtime errors; reserve it strictly for unrecoverable programmer bugs at startup.
+
+## Verification
+
+- Write table-driven tests (`[]struct{ name string; ... }`) with `t.Run(...)` covering edge cases and error branches.
+- Run `go vet ./...` and `go test -race ./...` before claiming done.

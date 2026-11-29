@@ -3,9 +3,15 @@ import path from "node:path";
 
 const requiredPaths = [
   "AGENTS.md",
+  "CLAUDE.md",
   "CURSOR.md",
   ".cursor/rules",
   ".cursor/skills",
+  ".cursor/commands",
+  ".cursor/agents",
+  ".github/copilot-instructions.md",
+  ".windsurf/rules",
+  "presets",
   "agents",
   "workflows",
   "memory",

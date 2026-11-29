@@ -1,33 +1,17 @@
 {
   "version": 1,
   "hooks": {
-    "sessionStart": [
+    "beforeShellExecution": [
       {
-        "command": "./session-start.sh",
-        "timeoutSec": 10
-      }
-    ],
-    "sessionEnd": [
-      {
-        "command": "./session-end.sh",
-        "timeoutSec": 10
+        "command": "node .cursor/hooks/pre-tool-guard.mjs",
+        "timeout": 10
       }
     ],
     "preToolUse": [
       {
-        "command": "./pre-tool-validate.sh",
-        "matcher": "Shell"
-      }
-    ],
-    "postToolUse": [
-      {
-        "command": "./post-tool-audit.sh"
-      }
-    ],
-    "stop": [
-      {
-        "command": "./stop-session.sh",
-        "timeoutSec": 5
+        "command": "node .cursor/hooks/pre-tool-guard.mjs",
+        "matcher": "Shell",
+        "timeout": 10
       }
     ]
   }

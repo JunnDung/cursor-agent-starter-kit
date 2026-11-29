@@ -1,3 +1,8 @@
+---
+name: write-tests
+description: Write focused unit, integration, or regression tests covering normal, edge, and failure cases using the project's existing test framework. Use when adding tests or verifying fixes.
+---
+
 # Write Tests Skill
 
 ## Purpose

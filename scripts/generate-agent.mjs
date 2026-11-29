@@ -36,10 +36,10 @@ async function main() {
     name = await ask("Agent name (kebab-case, e.g. my-agent): ");
   }
 
-  const purpose = await ask("Purpose (one sentence): ");
+  let purpose = await ask("Purpose (one sentence): ");
   while (!purpose || purpose.length < 10) {
     console.log("Purpose must be at least 10 characters.");
-    name = await ask("Purpose (one sentence): ");
+    purpose = await ask("Purpose (one sentence): ");
   }
 
   let whenToUse = await ask("When to use (e.g. 'implement a feature'): ");
@@ -113,7 +113,12 @@ Use agents/${name}.md to...
     if (!fs.existsSync(skillDir)) {
       fs.mkdirSync(skillDir, { recursive: true });
 
-      const skillMd = `# ${name.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())}
+      const skillMd = `---
+name: ${name}
+description: ${purpose}
+---
+
+# ${name.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())}
 
 ## Purpose
 

@@ -2,18 +2,26 @@ name: Validate Skills and Rules
 on:
   push:
     paths:
-      - '.cursor/rules/**'
-      - '.cursor/skills/**'
-      - 'scripts/validate-skills.mjs'
+      - '.cursor/**'
+      - 'presets/**'
+      - 'bin/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/copilot-instructions.md'
+      - '.windsurf/**'
   pull_request:
     paths:
-      - '.cursor/rules/**'
-      - '.cursor/skills/**'
-      - 'scripts/validate-skills.mjs'
+      - '.cursor/**'
+      - 'presets/**'
+      - 'bin/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/copilot-instructions.md'
+      - '.windsurf/**'
 
 jobs:
-  validate-skills:
-    name: Validate skill & rule structure
+  validate-and-test:
+    name: Validate structure & run tests
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -24,11 +32,11 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install dependencies
-        run: npm install
+      - name: Validate rules, skills, commands, subagents & presets
+        run: npm run validate:all
 
-      - name: Run skill validator
-        run: npm run validate
+      - name: Run automated test suite
+        run: npm test
 
   lint-context:
     name: Lint AI context files

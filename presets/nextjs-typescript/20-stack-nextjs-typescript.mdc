@@ -1,0 +1,38 @@
+---
+description: Modern Next.js App Router, React, TypeScript strict, and Tailwind conventions.
+globs: "**/*.ts, **/*.tsx, next.config.*"
+alwaysApply: false
+priority: high
+tags: [stack, nextjs, react, typescript, tailwind]
+---
+
+# Next.js + TypeScript Stack Rules
+
+## Rendering & Components
+
+- Default to **React Server Components (RSC)**; add `"use client"` only for hooks, browser APIs, or interactive event handlers, keeping client boundaries small and pushed toward leaf components.
+- Fetch server data directly in Server Components or Route Handlers rather than bouncing through `useEffect`.
+- Keep components focused and composable; avoid prop drilling deeper than 2–3 levels without clear state ownership.
+
+## TypeScript Discipline
+
+- Never introduce `any`; use `unknown` + type narrowing or Zod schemas at trust boundaries (API responses, form inputs, `searchParams`).
+- Prefer explicit return types on exported utilities, server actions, and route handlers.
+- Derive UI prop types from domain types instead of duplicating interfaces.
+
+## Data, Forms & Security
+
+- Validate and authorize **every** Server Action and Route Handler on the server—never rely on client-side validation alone.
+- Never expose server secrets with `NEXT_PUBLIC_*` prefixes.
+- Handle loading (`loading.tsx`), error (`error.tsx`), and empty states explicitly.
+- Revalidate affected paths/tags cleanly after mutations (`revalidatePath` / `revalidateTag`).
+
+## Styling & Performance
+
+- Use Tailwind utility classes consistently and match existing design tokens.
+- Prefer `next/image` and `next/link` for optimized media and client transitions.
+- Avoid unnecessary `"use client"` wrappers around static layout sections.
+
+## Verification
+
+Before claiming done, run the project's typecheck (`tsc --noEmit`), lint, and build/test commands.
