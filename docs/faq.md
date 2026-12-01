@@ -1,213 +1,85 @@
 # FAQ & Glossary
 
-Answers to common questions and explanations of terms used in this starter kit.
+Clear answers to common questions and plain-English definitions of every concept used in **Cursor Agent Starter Kit**.
 
-## FAQ
+---
 
-### What is this project?
+## Frequently Asked Questions
 
-It's a **template/kit** you copy into your own project. It gives your AI coding assistant (Cursor, Claude Code, Codex) rules, skills, workflows, and memory so it works more predictably out of the box.
+### 1. What is Cursor Agent Starter Kit?
+It is a **zero-dependency workspace kit and CLI** that gives AI coding agents — **Cursor, Claude Code, OpenAI Codex, GitHub Copilot, and Windsurf** — structured rules, 9 native slash commands, 6 isolated subagents, 10 Open-Standard skills, auto-detected stack presets, project memory, and a cross-platform safety hook in one command.
 
-### Do I need to install anything?
-
-No runtime dependencies. You just need:
-- Node.js 18+ (for the helper scripts like `npm run validate`)
-- Cursor IDE (or any AI coding agent that reads `AGENTS.md`)
-
-The kit itself is pure markdown + shell scripts.
-
-### Is this a framework?
-
-No. It's a **starting workspace**. You copy it into your project, then customize the rules, skills, and memory to fit your needs.
-
-### Does it work with Claude Code / Codex / Gemini CLI?
-
-Yes. It includes both:
-- `AGENTS.md` — read by Cursor, Codex, Aider, Factory
-- `CLAUDE.md` — read by Claude Code
-
-For Windsurf, Cline, Continue, etc., you can run `npx @whitehatd/crag compile --target all` (see `docs/crag-integration.md`).
-
-### Will this slow down Cursor?
-
-No. Rules and skills are loaded on-demand. Most of the time only the 4 always-on rules are in context. Skills load only when triggered.
-
-### Can I use this with my existing project?
-
-Yes. Three options:
+### 2. How do I install it into an existing project safely?
+Run one command in your project root (works on Windows, macOS, and Linux):
 
 ```bash
-# Option A: Copy whole folder
-cp -r cursor-agent-starter-kit/. my-project/
-
-# Option B: Cherry-pick what you need
-cp -r cursor-agent-starter-kit/.cursor my-project/
-cp -r cursor-agent-starter-kit/AGENTS.md my-project/
-cp -r cursor-agent-starter-kit/CLAUDE.md my-project/
-
-# Option C: Use as-is in a sub-folder (e.g. for a docs sub-project)
+npx cursor-agent-starter-kit init
 ```
 
-### How do I remove this if I don't like it?
+- **Non-destructive by default**: existing files (such as your custom `AGENTS.md`, `CLAUDE.md`, or `.gitignore`) are **skipped** unless you explicitly pass `--force`.
+- Want to preview first? Run `npx cursor-agent-starter-kit init --yes --dry-run`.
+- Want a lightweight footprint? Run `npx cursor-agent-starter-kit init --yes --minimal`.
+
+### 3. Does it work on Windows, macOS, and Linux?
+Yes. Both the CLI (`bin/cli.mjs`) and the default pre-tool safety guard (`.cursor/hooks/pre-tool-guard.mjs`) are written in standard zero-dependency Node.js ESM (`>= 18`) and enforced with LF line endings via `.gitattributes`.
+
+### 4. Which AI coding tools are supported natively?
+Five tools out of the box — no third-party compiler required:
+- **Cursor**: `AGENTS.md`, `.cursor/rules/*.mdc`, `.cursor/commands/`, `.cursor/agents/`, `.cursor/skills/`, `.cursor/hooks.json`
+- **Claude Code**: `CLAUDE.md` + portable Open-Standard `SKILL.md` skills
+- **OpenAI Codex**: `AGENTS.md` + portable Open-Standard `SKILL.md` skills
+- **GitHub Copilot**: `.github/copilot-instructions.md`
+- **Windsurf**: `.windsurf/rules/core.md`
+
+See [docs/multi-tool-guide.md](multi-tool-guide.md) for hybrid team workflows.
+
+### 5. Will this bloat my context window or slow down Cursor?
+No. The kit uses **4-layer progressive disclosure**:
+- Only **4 lean always-on rules** load every turn (~**1,088 tokens total**, compared to ~8,000–12,000 tokens in monolithic `.cursorrules` files).
+- **Stack presets** only load when editing files matching their `globs:` pattern.
+- **Skills** load only metadata (`name` + `description`) at startup and pull in `SKILL.md` / `GUIDE.md` on demand.
+- **Subagents** execute heavy reviews or research in isolated context windows.
+
+Run `npx cursor-agent-starter-kit doctor` anytime to inspect your exact token budget.
+
+### 6. Is there an interactive website or visual guide?
+Yes — open **[junndung.github.io/cursor-agent-starter-kit](https://junndung.github.io/cursor-agent-starter-kit/)**. It includes an interactive CLI command builder, a keyboard-navigable Slash Command Explorer, a live Safety Guard Playground, Light/Dark modes, and English/Vietnamese toggles.
+
+### 7. What if my repository already has `.cursor/rules/`?
+Cursor merges all `.mdc` files in `.cursor/rules/`. The kit uses numbered prefixes (`00-` to `11-` for core rules, `20-stack-` for presets) and never overwrites your existing rules unless you pass `--force`.
+
+### 8. How do I uninstall it cleanly if I change my mind?
+Because the kit installs zero npm dependencies and creates no global background services, uninstalling is simply removing the files you copied:
 
 ```bash
-rm -rf .cursor/ .github/workflows/validate.yml .github/workflows/agent-workflow.yml
-rm AGENTS.md CLAUDE.md
-# Optionally also: rm -rf agents/ workflows/ memory/ scripts/
+rm -rf .cursor/ .windsurf/ .github/copilot-instructions.md AGENTS.md CLAUDE.md
+# If you installed standard (non-minimal) folders too:
+rm -rf workflows/ memory/ agents/ tasks/ templates/
 ```
 
-The kit is intentionally self-contained — no global state, no daemon, no hooks into your system beyond the `.cursor/hooks.json` you explicitly opt into.
-
-### What's the difference between rules, skills, and agents?
-
-| Concept | Lives in | Purpose | Loaded |
-|---|---|---|---|
-| **Rule** | `.cursor/rules/*.mdc` | Persistent behavior (always or by trigger) | Always, or by context |
-| **Skill** | `.cursor/skills/*/SKILL.md` | Reusable task procedure | On-demand, by trigger phrase |
-| **Agent** | `agents/*.md` | A role definition (persona + boundaries) | On-demand, by prompt |
-| **Workflow** | `workflows/*.md` | Step-by-step procedure for a goal | On-demand, by prompt |
-| **Memory** | `memory/*.md` | Decisions and learnings to remember | On-demand |
-
-### When do I create a new rule vs. a new skill?
-
-- **Rule** = "This should always be true / should happen every time"
-- **Skill** = "This is a procedure to do X"
-
-Example:
-- "Always use TypeScript" → rule (`alwaysApply: true`)
-- "How to create a new agent" → skill
-
-### How do I know which skill will trigger?
-
-Check `.cursor/skills/routing.yaml`. It maps trigger phrases to skills. If you say "review code", Cursor looks for skills matching that phrase and loads the `code-review` skill.
-
-### What if my project already has rules?
-
-That's fine. Cursor loads all `.mdc` files in `.cursor/rules/`. Yours + the kit's. If there's a conflict, the more specific rule wins.
-
-### How do I update this kit later?
-
-If you copied it as a folder, you can `git pull` the original repo. But:
-- **Don't blindly merge** — the kit's rules may conflict with your customizations
-- **Use git subtree** or selective file updates
-- **Or**: keep the kit as a git submodule in `kit/` and symlink the folders you want
-
-### Does this work offline?
-
-Yes. The kit itself is offline-first. External integrations like crag, agentmemory, and MCP servers need internet for their first install, but they all run locally after that.
-
-### Is there a video / visual tutorial?
-
-Not yet. The closest is the copy-paste quick start in `README.md`. See also `docs/tutorial.md` for a step-by-step walkthrough.
+### 9. Does it work offline?
+Yes. After `npx` caches the package (or if cloned via git), all rules, slash commands, skills, subagents, `doctor`, `validate`, tests, and `pre-tool-guard.mjs` run 100% locally offline. Only external MCP servers (like Context7 or GitHub) require internet access.
 
 ---
 
 ## Glossary
 
-### Always-on rule
-A rule with `alwaysApply: true` in frontmatter. Loaded into every conversation.
-
-### AGENTS.md
-A plain markdown file in the project root that all major AI coding agents (Cursor, Claude Code, Codex, Aider, Factory) auto-read on session start. Used for high-level project instructions.
-
-### AAR (After-Action Review)
-A skill (`.cursor/skills/aar/`) that runs at the end of a session to extract learnings, update memory files, and surface follow-ups.
-
-### CLI
-Command-line interface. In this kit: `npm run init`, `npm run validate`, `npm run generate:skill`, `npm run generate:agent`, `npm run crag:analyze`, `npm run crag:compile`.
-
-### CLAUDE.md
-A plain markdown file in the project root, read by Claude Code. Mirror of `AGENTS.md` for cross-tool compatibility. Newer agents read both.
-
-### crag
-A cross-tool rule compiler (`@whitehatd/crag`). Reads your project's CI, configs, and patterns, then writes rules for 13+ AI tools (Cursor, Claude, Codex, Copilot, Gemini, etc.). See `docs/crag-integration.md`.
-
-### Frontmatter
-YAML metadata at the top of `.mdc` files. Controls when the rule loads:
-
-```yaml
----
-description: One-line purpose.
-alwaysApply: false
-priority: high
-tags: [security, shell]
----
-```
-
-### GUIDE.md
-The second layer of a skill. Contains deep patterns, examples, edge cases. Loaded only when needed, keeping SKILL.md fast.
-
-### Hook
-A shell script in `.cursor/hooks/` that fires at lifecycle events (session start, pre-tool, post-tool, stop). Configured in `.cursor/hooks.json`. See `docs/hooks-guide.md`.
-
-### MCP
-Model Context Protocol. A standard for connecting AI agents to external tools (databases, APIs, file systems). Configured per-server in `~/.cursor/mcp.json` or `.cursor/mcp.json`. See `docs/mcp-setup.md`.
-
-### Memory
-Files in `memory/` that persist decisions, preferences, and learnings across sessions. Read by AI agents when relevant.
-
-### MDC
-Cursor rule file format. Markdown + frontmatter, with `.mdc` extension. Cursor ignores `.md` in `.cursor/rules/`.
-
-### Routing
-The mechanism by which Cursor picks the right skill. Trigger phrases in SKILL.md + `routing.yaml` act as keywords. The agent scans them, picks the best match.
-
-### Rule
-A `.mdc` file in `.cursor/rules/`. Provides persistent behavior. Can be always-on or context-triggered.
-
-### SKILL.md
-The first layer of a skill. Contains purpose, when-to-use, quick steps. Should be < 120 lines.
-
-### Surgical change
-A code change that touches the minimum number of files needed. Rule `03-surgical-changes.mdc` enforces this.
-
-### Trigger phrase
-A short phrase that causes a skill to load. Configured in `routing.yaml` and in the skill's "When to use" section.
-
-### Workflow
-A step-by-step procedure in `workflows/`. Each workflow has a goal, steps, output format, and success criteria. Examples: `plan.md`, `implement.md`, `debug.md`, `reflect.md`.
-
----
-
-## Common Tasks Cheat Sheet
-
-```bash
-# I want to...
-npm run init                    # ...set up the workspace
-npm run validate                # ...check rules/skills structure
-npm run generate:skill          # ...scaffold a new skill
-npm run generate:agent          # ...scaffold a new agent
-npm run crag:analyze            # ...generate governance.md
-npm run crag:compile            # ...compile to all agent formats
-git diff                        # ...see what changed
-npm run validate && npm run check  # ...validate everything
-```
-
-## Common Prompts Cheat Sheet
-
-```
-# I want to...
-...understand this project
-  → Read AGENTS.md and workflows/onboard.md. Summarize this project.
-
-...plan a feature
-  → Use workflows/plan.md to plan [feature]. Do not edit files yet.
-
-...implement a feature
-  → Use agents/implementer.md to implement the approved plan.
-
-...review my code
-  → Use .cursor/skills/code-review/SKILL.md to review the latest changes.
-
-...debug a bug
-  → Use .cursor/skills/debug-bug/SKILL.md to find and fix this bug.
-
-...reflect on this session
-  → Use .cursor/skills/aar/SKILL.md to run an after-action review.
-
-...create a new skill
-  → Run npm run generate:skill
-
-...create a new agent
-  → Run npm run generate:agent
-```
+| Term | Plain-English Definition |
+|---|---|
+| **AAR (After-Action Review)** | End-of-session reflection (`/reflect` / `.cursor/skills/aar/`) that distills durable lessons, decisions, and preferences into `memory/`. |
+| **AGENTS.md** | Open universal project instruction file at the repository root read by Cursor, OpenAI Codex, Claude Code, and other modern coding agents. |
+| **Always-On Rule** | A `.cursor/rules/*.mdc` file with `alwaysApply: true`. Loaded on every turn, so it should stay short and broadly useful. |
+| **CLAUDE.md** | Root instruction bridge automatically read by Claude Code (kept aligned with `AGENTS.md`). |
+| **Frontmatter** | YAML metadata block delimited by `---` at the top of `.mdc` rules, `SKILL.md` skills, and `.cursor/agents/*.md` subagents. |
+| **`globs`** | File-matching pattern in rule frontmatter (e.g. `**/*.py`) that limits a rule or stack preset to matching files only. |
+| **`GUIDE.md`** | Layer 2 of a two-layer Agent Skill — holds deep patterns, checklists, and edge cases loaded only when needed. |
+| **Hook** | Lifecycle script configured in `.cursor/hooks.json` (e.g. `pre-tool-guard.mjs`) that intercepts shell commands or tool calls before execution. |
+| **MCP (Model Context Protocol)** | Open protocol connecting AI agents to external tools such as Context7 docs, GitHub APIs, Playwright browsers, or databases. |
+| **Open Agent Skills** | Portable skill format (`.cursor/skills/<name>/SKILL.md`) with YAML `name` and `description` frontmatter for automatic discovery across tools. |
+| **Progressive Disclosure** | Loading small summaries/metadata first (~1k always-on tokens) and pulling in detailed rules, guides, or subagents only when triggered. |
+| **Slash Command** | A Markdown prompt shortcut in `.cursor/commands/<name>.md` invoked directly in Cursor chat via `/<name>` (e.g. `/plan`, `/fix`, `/review`). |
+| **Stack Preset** | A curated, `globs`-scoped `.mdc` rule file tailored for a specific framework (`nextjs-typescript`, `python-fastapi`, `node-typescript`, `fullstack-saas`, `go-backend`). |
+| **Subagent** | An isolated specialist persona in `.cursor/agents/<name>.md` (with optional `readonly: true`) that runs deep audits or research in a separate context window. |
+| **Surgical Change** | Editing only the minimum lines and files required for the stated task — avoiding unrelated refactors or formatting churn. |
+| **Token Budget** | Total estimated tokens consumed by always-on instruction files. Monitored automatically by `npx cursor-agent-starter-kit doctor`. |
+| **Workspace Doctor** | Built-in CLI diagnostic (`npx cursor-agent-starter-kit doctor`) that checks frontmatter, bridges, hooks, `.gitignore`, and token budgets, returning a `0–100` Health Score. |

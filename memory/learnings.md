@@ -76,3 +76,20 @@ Progressive loading: metadata at startup, instructions on activation, resources 
 cursor2claude syncs .cursor/rules to CLAUDE.md automatically.
 RuleSync helps migrate between CLAUDE.md, .cursorrules, copilot-instructions.md.
 Best practice: write in AGENTS.md format (richest), generate others.
+
+## Engineering learnings from v1.0.0 release (2026-11-30)
+
+### Enforce LF on CLI binaries and hooks via `.gitattributes`
+Developing on Windows causes Git to check out files with CRLF (`\r\n`), which breaks `#!/usr/bin/env node` on macOS/Linux when published to npm. Always commit `.gitattributes` with `*.mjs text eol=lf` and `*.sh text eol=lf`, and run `npm publish --dry-run` before releasing.
+
+### Never use `\b` word-boundary anchors after non-word characters in regexes
+In `pre-tool-guard.mjs`, `\b` after `/` or `~` or `*` fails to match end-of-string or spaces because those characters are not `\w`. Match explicit boundary lookaheads/groups like `(\s|$|["';&|])` and cover every dangerous pattern with `node:test` unit + subprocess tests.
+
+### Normalize `package.json` `bin` paths for npm 12+
+npm 12 warns during `npm publish` if `bin` uses leading `./` (e.g. `./bin/cli.mjs`) or `repository.url` omits `git+`. Run `npm pkg fix` and `npm publish --dry-run` before tagging releases.
+
+### Keep always-on context lean via progressive disclosure
+Measured by `scripts/doctor.mjs`: keeping 4 core rules always-on totals ~1,088 tokens while `globs`-scoped stack presets, `SKILL.md`/`GUIDE.md` skills, and isolated subagents load strictly on demand.
+
+### Visually inspect both desktop and mobile viewports before deploying UI
+Checking rendered screenshots at `1280px` and `390px` caught subtle wrapping inside fixed-height terminal headers on mobile before pushing to GitHub Pages.

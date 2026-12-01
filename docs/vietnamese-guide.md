@@ -131,8 +131,11 @@ npm run generate:agent # Tạo nhanh agent role mới
 
 ---
 
-## Bước tiếp theo
+## Lộ trình đọc tài liệu chi tiết
 
-- Thử chạy `npx cursor-agent-starter-kit init --dry-run` để xem trước file sẽ cài
-- Xem `docs/tutorial.md` để thực hành xây dựng 1 feature hoàn chỉnh bằng `/plan` → `/fix` → `/review` → `/pr`
+Toàn bộ tài liệu đã được sắp xếp theo từng cấp độ tại **[docs/README.md](README.md)**:
+
+- **Mới bắt đầu**: [Quy trình làm việc hàng ngày](cursor-workflow.md) (`/onboard` → `/plan` → `/fix` → `/review` → `/pr`) · [Tutorial 15 phút](tutorial.md) · [Ví dụ thực chiến](examples-cookbook.md)
+- **Hiểu rõ kiến trúc**: [Sơ đồ quyết định dùng gì khi nào](decision-trees.md) · [Hỏi đáp & Thuật ngữ (FAQ)](faq.md) · [Hướng dẫn dùng đa công cụ (Cursor + Claude + Codex + Copilot + Windsurf)](multi-tool-guide.md)
+- **Tùy biến nâng cao**: [Hướng dẫn Stack Presets](stack-presets-guide.md) · [Tham chiếu CLI & Doctor](cli-reference.md) · [Safety Hooks](hooks-guide.md) · [Cài đặt MCP](mcp-setup.md) · [Tạo Skill mới](creating-skills.md) · [Tạo Subagent mới](creating-agents.md) · [Xử lý lỗi (Troubleshooting)](troubleshooting.md)
 - Nếu kit hữu ích, hãy tặng repo 1 ⭐ Star trên GitHub để nhiều coder Việt Nam biết đến hơn!

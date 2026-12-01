@@ -1,25 +1,100 @@
 # MCP Server Setup Guide
 
-This guide covers how to configure MCP (Model Context Protocol) servers in Cursor IDE and Cursor CLI.
+MCP (Model Context Protocol) connects your AI coding agent to live external context — up-to-date library documentation, GitHub issues/PRs, real browser testing, databases, and persistent memory.
 
-## Overview
+---
 
-MCP servers extend Cursor's capabilities by connecting to external tools and data sources. You can configure them for:
-- Project-specific tools (database, APIs, file system)
-- Cloud services (Supabase, GitHub, Vercel)
-- Custom MCP servers built for your stack
+## 1. Quick Start (Copy Our Curated Template)
 
-## Cursor Settings (GUI)
+This kit includes a ready-to-use `.cursor/mcp.json.example` featuring the 4 highest-leverage MCP servers for everyday development:
 
-1. Go to **Cursor Settings > Features > MCP**.
-2. Click **Add New MCP Server**.
-3. Set the transport type (**stdio** or **HTTP**).
-4. Enter a name and configuration.
-5. Save and reload Cursor.
+```bash
+cp .cursor/mcp.json.example .cursor/mcp.json
+```
 
-## `.cursor/mcp.json` (Project-Level Config)
+Contents of `.cursor/mcp.json.example`:
 
-Create `.cursor/mcp.json` in your project root:
+```json
+{
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"]
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${env:GITHUB_PERSONAL_ACCESS_TOKEN}"
+      }
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"]
+    },
+    "memory": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory"]
+    }
+  }
+}
+```
+
+### Why These 4 Servers?
+
+| Server | What It Solves | Needs API Key? |
+|---|---|---|
+| **Context7** (`@upstash/context7-mcp`) | Pulls **current version-accurate docs** for Next.js, FastAPI, Tailwind, Prisma, React, etc. so the AI stops hallucinating deprecated APIs | No |
+| **GitHub** (`@modelcontextprotocol/server-github`) | Reads issues, PR diffs, comments, and CI status directly inside chat | Yes (`GITHUB_PERSONAL_ACCESS_TOKEN`) |
+| **Playwright** (`@playwright/mcp`) | Drives a real browser to test flows, inspect DOM/console errors, and validate UI screenshots | No |
+| **Memory** (`@modelcontextprotocol/server-memory`) | Lightweight knowledge-graph memory persisted across sessions | No |
+
+---
+
+## 2. Project vs. Global Configuration
+
+| Scope | File Location | When to Use |
+|---|---|---|
+| **Project-level** | `.cursor/mcp.json` | Team-shared servers specific to one repository (commit only when using `${env:...}` placeholders, never raw tokens!) |
+| **Global (macOS / Linux)** | `~/.cursor/mcp.json` | Personal servers you want across every project (e.g. Context7, GitHub) |
+| **Global (Windows)** | `%USERPROFILE%\.cursor\mcp.json` | Personal servers across all Windows workspaces |
+
+> **Security rule:** Never hardcode real tokens or database passwords in `.cursor/mcp.json`. Always reference OS environment variables (`"${env:GITHUB_PERSONAL_ACCESS_TOKEN}"`) or add `.cursor/mcp.json` to `.gitignore` if it holds local credentials.
+
+---
+
+## 3. Additional Popular MCP Servers
+
+### PostgreSQL (Read-Only Recommended)
+
+```json
+{
+  "mcpServers": {
+    "postgres": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres", "${env:DATABASE_READONLY_URL}"]
+    }
+  }
+}
+```
+
+### Supabase
+
+```json
+{
+  "mcpServers": {
+    "supabase": {
+      "command": "npx",
+      "args": ["-y", "@supabase/mcp-server-supabase"],
+      "env": {
+        "SUPABASE_ACCESS_TOKEN": "${env:SUPABASE_ACCESS_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+### Filesystem (Scoped Directory)
 
 ```json
 {
@@ -32,187 +107,33 @@ Create `.cursor/mcp.json` in your project root:
 }
 ```
 
-**Commit this file** to share MCP setup with your team. Add to `.gitignore` only for project-specific secrets.
+---
 
-## `~/.cursor/mcp.json` (Global Config)
+## 4. Managing MCP in Cursor GUI & CLI
 
-On macOS: `~/.cursor/mcp.json`
-On Windows: `%USERPROFILE%\.cursor\mcp.json`
+- **Cursor GUI**: Open **Cursor Settings → Tools & MCP** to inspect status lights, toggle individual servers, or view exposed tools.
+- **Keep tool count lean**: Each enabled MCP server adds tool schemas to context. Enable only the 2–4 servers you actively use in a workspace so responses stay fast.
+- **Cursor CLI**:
+  ```bash
+  cursor agent mcp list
+  cursor agent mcp list-tools context7
+  ```
 
-Global servers apply to all Cursor projects.
+---
 
-## MCP Server Types
+## 5. Troubleshooting MCP Servers
 
-### stdio (Local Command)
+| Symptom | Cause | Fix |
+|---|---|---|
+| Server shows red / disconnected | Command failed or `npx` blocked | Run the exact `command` + `args` directly in your terminal to see stderr |
+| New server doesn't appear | Window hasn't reloaded config | Run **Cmd/Ctrl+Shift+P → Reload Window** |
+| Auth / 401 errors | Environment variable not exported | Verify `$env:GITHUB_PERSONAL_ACCESS_TOKEN` (PowerShell) or `echo $GITHUB_PERSONAL_ACCESS_TOKEN` (Unix) |
+| Slow chat / context warnings | Too many MCP servers enabled at once | Disable unused servers in Settings → Tools & MCP |
 
-```json
-{
-  "mcpServers": {
-    "server-name": {
-      "command": "npx",
-      "args": ["-y", "@some/mcp-server"],
-      "env": {
-        "API_KEY": "your-key"
-      }
-    }
-  }
-}
-```
+---
 
-### HTTP (Remote Server)
+## See Also
 
-```json
-{
-  "mcpServers": {
-    "remote-server": {
-      "url": "https://mcp.example.com/"
-    }
-  }
-}
-```
-
-## Common MCP Servers
-
-### Supabase
-
-```json
-{
-  "mcpServers": {
-    "supabase-mcp": {
-      "command": "npx",
-      "args": ["-y", "@supabase/mcp-server-supabase"],
-      "env": {
-        "SUPABASE_ACCESS_TOKEN": "your-token"
-      }
-    }
-  }
-}
-```
-
-### GitHub
-
-```json
-{
-  "mcpServers": {
-    "github-mcp": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"],
-      "env": {
-        "GITHUB_PERSONAL_ACCESS_TOKEN": "your-token"
-      }
-    }
-  }
-}
-```
-
-### Filesystem (allowed paths)
-
-```json
-{
-  "mcpServers": {
-    "filesystem": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/allowed/path"],
-      "env": {
-        "LOG_LEVEL": "debug"
-      }
-    }
-  }
-}
-```
-
-## Smithery.ai Integration
-
-Smithery.ai distributes MCP servers via npm. Add via Smithery CLI:
-
-```json
-{
-  "mcpServers": {
-    "server-name": {
-      "command": "npx",
-      "args": [
-        "-y", "@smithery/cli@latest", "run",
-        "server-package-name",
-        "--config", "{\"key\":\"value\"}"
-      ]
-    }
-  }
-}
-```
-
-Replace `server-package-name` with the Smithery identifier and include required API keys in the config.
-
-## Cursor CLI
-
-Check available MCP servers:
-
-```bash
-cursor agent mcp list
-```
-
-List tools from a specific server:
-
-```bash
-cursor agent mcp list-tools <server-name>
-```
-
-Add MCP server via CLI:
-
-```bash
-cursor agent mcp add <server-name> -- <command> [args...]
-```
-
-## Inspector Debugging
-
-To debug MCP server issues:
-
-1. Check server logs in Cursor console (View > Toggle Developer Tools).
-2. Verify the command is runnable standalone: run the command directly in terminal.
-3. For network servers, verify the URL is reachable.
-4. For auth issues, confirm environment variables are set correctly.
-
-## Troubleshooting
-
-| Problem | Solution |
-|---------|----------|
-| Server not loading | Reload Cursor window (Cmd/Ctrl+Shift+P > "Reload Window") |
-| Auth errors | Check environment variables in `env` block |
-| Permission denied | Verify the command is executable and in PATH |
-| Timeout | Increase timeout in server config if needed |
-| Stale tools | Restart the MCP server |
-
-## Custom MCP Server Development
-
-To build a custom MCP server:
-
-1. Use the [MCP SDK](https://modelcontextprotocol.io/) (TypeScript or Python).
-2. Follow the MCP specification for tool/schema definitions.
-3. Test locally with `node dist/index.js` before adding to `mcp.json`.
-4. Consider deploying to Smithery.ai for distribution.
-
-## Environment Variables
-
-Never commit real secrets. Use placeholder patterns:
-
-```json
-{
-  "mcpServers": {
-    "my-server": {
-      "command": "npx",
-      "args": ["-y", "@my/mcp-server"],
-      "env": {
-        "API_KEY": "${API_KEY}"
-      }
-    }
-  }
-}
-```
-
-Document required env vars in your project's `docs/mcp-setup.md`.
-
-## See also
-
-- [Cursor MCP Docs](https://cursor.com/docs/cli/mcp)
-- [MCP Specification](https://modelcontextprotocol.io/)
-- [Smithery.ai](https://smithery.ai/) - MCP server marketplace
-- [Awesome MCP Servers](https://mcpservers.org/)
+- [Model Context Protocol Specification](https://modelcontextprotocol.io/)
+- [Cursor MCP Documentation](https://docs.cursor.com/context/model-context-protocol)
+- [Creating Custom Tools Skill](../.cursor/skills/create-tool/SKILL.md)

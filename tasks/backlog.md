@@ -4,25 +4,17 @@ Ordered by priority (highest first):
 
 ## High Priority
 
-- [ ] GitHub issue triage agent
-  - Parse issue body, classify severity, suggest assignee
-  - Based on CLAUDE.md + AGENTS.md context
-- [ ] Multi-agent skeleton (per-agent CLAUDE.md + MEMORY.md)
-  - 3 starter roles: implementer, reviewer, debugger
-  - Per-agent memory isolation
-- [ ] Docs website (GitHub Pages)
-  - Generated from skill definitions
-  - Hosted on GitHub Pages
+- [ ] Additional community Stack Presets: `rust-axum`, `vue-nuxt`, `laravel-php`, `flutter-dart`, `java-spring`
+- [ ] Non-interactive flags for `generate-skill.mjs` and `generate-agent.mjs` (for CI/scripted scaffolding + integration tests)
+- [ ] `cursor-agent-kit upgrade` command to safely diff and update installed rules/commands without clobbering user customizations
 
 ## Medium Priority
 
-- [ ] Cross-tool template installer
-  - `npx create-agent-kit` command
-  - Interactive setup wizard
-  - Selective component installation (only rules, only skills, etc.)
+- [ ] GitHub Issue Triage subagent + optional workflow (parse issue, label severity, map relevant files)
+- [ ] Additional optional hook templates (`afterFileEdit` auto-formatter for Prettier / Ruff / gofmt)
+- [ ] Video / GIF walkthroughs demonstrating `/plan` -> `/fix` -> `/review` -> `/pr` and `doctor`
 
 ## Lower Priority
 
-- [ ] Integration tests for CLI generators
-- [ ] Video walkthrough for YouTube
-- [ ] Community skill pack (curated .cursor/skills/ shareable repo)
+- [ ] Multi-language documentation translations (Japanese, Spanish, Korean)
+- [ ] Publish `v1.1.0` to npm after new stack presets and CLI `upgrade` land
