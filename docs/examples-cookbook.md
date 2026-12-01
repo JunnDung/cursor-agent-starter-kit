@@ -20,9 +20,9 @@ Real-world examples with copy-paste prompts and expected outputs.
 Project type: AI agent workspace configured with Cursor Agent Starter Kit v1.0.0
 Main folders:
   - .cursor/rules/    (12 Cursor rules — 4 always-on + 8 task-specific + stack presets)
-  - .cursor/commands/ (9 native slash commands: /onboard, /plan, /fix, /review, /test, /pr, ...)
-  - .cursor/skills/   (10 Open-Standard skills with SKILL.md + GUIDE.md)
-  - .cursor/agents/   (6 isolated native subagents)
+  - .cursor/commands/ (12 native slash commands: /onboard, /plan, /ui, /clean, /fix, /review, /test, /verify, /pr, ...)
+  - .cursor/skills/   (14 Open-Standard skills with SKILL.md + GUIDE.md)
+  - .cursor/agents/   (7 isolated native subagents)
   - .cursor/hooks/    (cross-platform pre-tool-guard.mjs safety hook)
   - workflows/ & memory/ (9 workflows + 4 persistent memory files)
 

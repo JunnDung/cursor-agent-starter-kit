@@ -17,6 +17,6 @@ This project uses the **Cursor Agent Starter Kit** cross-tool architecture. Read
 ## Workspace Map
 
 - `AGENTS.md` — canonical project instructions & commands
-- `.cursor/skills/*/SKILL.md` — reusable task playbooks (`spec-driven-dev`, `debug-bug`, `code-review`, `security-audit`, `pr-prepare`, `write-tests`, `aar`)
+- `.cursor/skills/*/SKILL.md` — reusable task playbooks (`spec-driven-dev`, `frontend-design`, `clean-code`, `debug-bug`, `tdd-workflow`, `verify-before-done`, `code-review`, `security-audit`, `pr-prepare`, `write-tests`, `aar`)
 - `workflows/` — step-by-step procedures (`plan.md`, `implement.md`, `review.md`, `debug.md`, `reflect.md`)
 - `memory/` — durable decisions, preferences, and learnings

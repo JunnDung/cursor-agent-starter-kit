@@ -7,7 +7,7 @@ A practical, repeatable day-to-day rhythm for shipping features and bug fixes cl
 ## The End-to-End Feature Loop
 
 ```txt
-/onboard  ->  /plan (approve)  ->  Implement  ->  /test  ->  /review  ->  /pr  ->  /reflect
+/onboard  ->  /plan (approve)  ->  Implement (/ui · /clean)  ->  /test  ->  /verify  ->  /review  ->  /pr  ->  /reflect
 ```
 
 ### Step 1 — Orient (`/onboard`)
@@ -31,12 +31,15 @@ Once you approve the plan, reply:
 Approved — implement the plan cleanly and verify every acceptance criterion.
 ```
 Always-on rules (`01-karpathy-behavior.mdc`, `03-surgical-changes.mdc`, `05-security.mdc`) plus any matching **Stack Preset** (`globs:`) keep edits small, idiomatic, and secure, while `pre-tool-guard.mjs` automatically blocks destructive shell commands.
+- Building UI? Run **`/ui`** (invokes `frontend-design` + `ui-critic`) to commit to a clear aesthetic direction, design tokens, WCAG AA contrast, and mobile/desktop checks instead of generic AI slop.
+- Polishing messy logic? Run **`/clean`** (invokes `clean-code`) to flatten nesting with guard clauses, make errors explicit, and remove async waterfalls or N+1 queries.
 
-### Step 4 — Focused Tests (`/test`)
+### Step 4 — Focused Tests & Evidence Gate (`/test`, `/verify`)
 ```txt
 /test
+/verify
 ```
-Detects your test runner and adds normal, boundary, and failure-path tests — then runs them and prints exact pass/fail output.
+`/test` detects your test runner (or runs strict Red-Green-Refactor via `tdd-workflow`) and covers normal, boundary, and failure paths. `/verify` enforces the evidence-before-completion gate (`verify-before-done`): it re-runs fresh test, typecheck, lint, and build commands *after* your final edit before claiming done.
 
 ### Step 5 — Independent Review & Security Check (`/review`, `/security-audit`)
 Before opening a PR, run a read-only check:
@@ -72,11 +75,10 @@ For focused bugs, skip heavy planning and go straight to:
 /fix Login fails with 500 when email contains uppercase letters
 ```
 
-1. Reproduces or traces exact failing `file:line`.
-2. Explains root cause before editing.
-3. Applies minimal surgical fix (no unrelated refactors).
-4. Adds a regression test proving the fix works.
-5. Runs tests and summarizes verification output.
+1. **Phase 1 — Reproduce**: captures exact failing behavior, stack trace, or reproduction command.
+2. **Phase 2 — Root-Cause Trace**: traces backward to the true source (`file:line`) instead of patching downstream symptoms.
+3. **Phase 3 — Single Hypothesis**: tests one focused hypothesis; triggers the **3-Strike Stop Rule** if 3 fixes fail (steps back to question architecture).
+4. **Phase 4 — Minimal Fix + Regression Test**: writes a failing regression test first (RED → GREEN), applies a minimal surgical fix, and runs fresh post-edit verification.
 
 ---
 

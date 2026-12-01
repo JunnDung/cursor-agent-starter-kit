@@ -15,9 +15,10 @@ This kit supports two complementary ways to define specialized AI personas:
 |---|---|---|
 | `code-reviewer` | `true` | Senior diff review ranked by `critical`/`high`/`medium`/`low` severity |
 | `security-auditor` | `true` | OWASP Top 10, IDOR/authz, secrets, injection & dependency audit |
+| `ui-critic` | `true` | Anti-AI-slop visual critique, typography, responsive overflow & WCAG AA audit |
 | `codebase-researcher` | `true` | Fast codebase mapping returning dense `path:line` summaries |
 | `architect-planner` | `true` | Turns feature requests into concise specs, file plans & trade-offs |
-| `bug-hunter` | `false` | Root-cause tracing, minimal surgical fix & regression test |
+| `bug-hunter` | `false` | 4-phase root-cause tracing, minimal surgical fix & regression test |
 | `test-engineer` | `false` | Writes normal, boundary & failure tests using the project's test runner |
 
 Setting **`readonly: true`** guarantees audit/planning subagents cannot accidentally modify code while exploring.

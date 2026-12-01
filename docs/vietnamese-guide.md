@@ -1,6 +1,6 @@
 # Hướng dẫn tiếng Việt — Cursor Agent Starter Kit v1.0
 
-> **Một lệnh duy nhất** để trang bị cho **Cursor, Claude Code, OpenAI Codex, GitHub Copilot & Windsurf** bộ rules, 9 slash commands, 6 subagents độc lập, 10 skills chuẩn mở, stack presets và safety hooks chạy trên cả Windows, macOS & Linux.
+> **Một lệnh duy nhất** để trang bị cho **Cursor, Claude Code, OpenAI Codex, GitHub Copilot & Windsurf** bộ rules, 12 slash commands, 7 subagents độc lập, 14 skills chuẩn mở (gồm thiết kế UI chống AI slop, Clean Code, TDD, Debug 4 bước, Verify trước khi xong), stack presets và safety hooks chạy trên cả Windows, macOS & Linux.
 
 [Website tương tác](https://junndung.github.io/cursor-agent-starter-kit/) · [English README](../README.md) · [Tutorial 15 phút](tutorial.md) · [Examples Cookbook](examples-cookbook.md)
 
@@ -33,9 +33,12 @@ Không cần nhớ hay copy-paste prompt dài — chỉ cần gõ thẳng lệnh
 |---|---|
 | `/onboard` | Đọc cấu trúc dự án, stack, memory và gợi ý bước tiếp theo (chỉ đọc) |
 | `/plan` | Lập spec + kế hoạch chi tiết & dừng chờ bạn duyệt trước khi sửa code |
-| `/fix` | Tìm đúng root cause, sửa tối thiểu (surgical diff) và thêm regression test |
+| `/ui` | Thiết kế & code giao diện đẹp, chống "AI slop", chuẩn WCAG AA & responsive |
+| `/clean` | Tối ưu code sạch, guard clauses, xử lý lỗi rõ ràng & bỏ async waterfall |
+| `/fix` | Debug hệ thống 4 bước tìm đúng root cause (luật 3 lần thử) + regression test |
 | `/review` | Review code như senior, phân loại lỗi theo mức độ `critical/high/medium/low` |
-| `/test` | Viết unit/integration test cho happy path, edge cases & lỗi, rồi chạy kiểm tra |
+| `/test` | Viết unit/integration test (hoặc TDD Red-Green-Refactor) rồi chạy kiểm tra |
+| `/verify` | Cổng xác minh bằng chứng thực tế sau lần sửa cuối trước khi báo xong |
 | `/pr` | Tự kiểm tra diff, chạy test và tạo Conventional Commit + mô tả PR sẵn dùng |
 | `/security-audit` | Quét lỗ hổng OWASP Top 10, lộ secret `.env`, IDOR, XSS, SQLi |
 | `/refactor` | Tái cấu trúc code an toàn, giữ nguyên hành vi và test |
@@ -102,9 +105,9 @@ npx cursor-agent-starter-kit doctor
 bin/cli.mjs                  CLI cài đặt, doctor, add preset, list (0 deps)
 .cursor/
   rules/                     12 Cursor rules (.mdc) — 4 always-on (~1k tokens) + 8 theo ngữ cảnh
-  commands/                  9 Slash Commands (/onboard, /plan, /fix, /review, /test, /pr, ...)
-  skills/                    10 Agent Skills chuẩn mở (YAML frontmatter + SKILL.md & GUIDE.md)
-  agents/                    6 Subagents độc lập (code-reviewer, security-auditor, bug-hunter, ...)
+  commands/                  12 Slash Commands (/onboard, /plan, /ui, /clean, /fix, /verify, /review, /pr, ...)
+  skills/                    14 Agent Skills chuẩn mở (YAML frontmatter + SKILL.md & GUIDE.md)
+  agents/                    7 Subagents độc lập (code-reviewer, ui-critic, security-auditor, bug-hunter, ...)
   hooks/                     pre-tool-guard.mjs (Win/Mac/Linux) + bash hooks
   mcp.json.example           Mẫu MCP sẵn dùng: Context7, GitHub, Playwright, Memory
 presets/                     5 Stack Presets (Next.js, Node TS, Python FastAPI, SaaS, Go)

@@ -18,9 +18,9 @@ npx cursor-agent-starter-kit init --yes
 
 - `AGENTS.md` — primary project instruction file
 - `.cursor/rules/*.mdc` — 12 project rules (4 always-on + 8 task-specific) + any installed stack preset
-- `.cursor/commands/*.md` — 9 native slash commands (`/onboard`, `/plan`, `/fix`, `/review`, `/test`, `/pr`, `/security-audit`, `/refactor`, `/reflect`)
-- `.cursor/skills/*/SKILL.md` — 10 progressive-disclosure Agent Skills (with `name` + `description` frontmatter)
-- `.cursor/agents/*.md` — 6 isolated specialist subagents
+- `.cursor/commands/*.md` — 12 native slash commands (`/onboard`, `/plan`, `/ui`, `/clean`, `/fix`, `/review`, `/test`, `/verify`, `/pr`, `/security-audit`, `/refactor`, `/reflect`)
+- `.cursor/skills/*/SKILL.md` — 14 progressive-disclosure Agent Skills (with `name` + `description` frontmatter)
+- `.cursor/agents/*.md` — 7 isolated specialist subagents (including `ui-critic`, `security-auditor`, `code-reviewer`)
 - `.cursor/hooks.json` + `.cursor/hooks/pre-tool-guard.mjs` — cross-platform pre-tool safety hook
 
 ## Daily Workflow in Cursor

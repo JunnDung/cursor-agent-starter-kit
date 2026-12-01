@@ -7,7 +7,7 @@ Clear answers to common questions and plain-English definitions of every concept
 ## Frequently Asked Questions
 
 ### 1. What is Cursor Agent Starter Kit?
-It is a **zero-dependency workspace kit and CLI** that gives AI coding agents — **Cursor, Claude Code, OpenAI Codex, GitHub Copilot, and Windsurf** — structured rules, 9 native slash commands, 6 isolated subagents, 10 Open-Standard skills, auto-detected stack presets, project memory, and a cross-platform safety hook in one command.
+It is a **zero-dependency workspace kit and CLI** that gives AI coding agents — **Cursor, Claude Code, OpenAI Codex, GitHub Copilot, and Windsurf** — structured rules, 12 native slash commands, 7 isolated subagents, 14 Open-Standard skills (including anti-AI-slop UI design, Clean Code, TDD, 4-phase systematic debugging, and evidence-before-done verification), auto-detected stack presets, project memory, and a cross-platform safety hook in one command.
 
 ### 2. How do I install it into an existing project safely?
 Run one command in your project root (works on Windows, macOS, and Linux):

@@ -11,7 +11,7 @@ Welcome to the **Cursor Agent Starter Kit** knowledge base. Every guide below is
 ### Track 1 — New User (5–15 minutes)
 Start here if you just installed the kit and want immediate results:
 1. **[Quick Start](../README.md#quick-start)** — Install with `npx cursor-agent-starter-kit init` and run `/onboard`.
-2. **[Daily Cursor Workflow](cursor-workflow.md)** — Complete day-to-day feature & bugfix loop (`/plan` → Implement → `/test` → `/review` → `/pr` → `/reflect`).
+2. **[Daily Cursor Workflow](cursor-workflow.md)** — Complete day-to-day feature & bugfix loop (`/plan` → `/ui` / `/clean` → `/test` → `/verify` → `/review` → `/pr` → `/reflect`).
 3. **[15-Minute Hands-On Tutorial](tutorial.md)** — Build a complete feature step by step from scratch.
 4. **[Examples Cookbook](examples-cookbook.md)** — 10 real-world prompts and expected outputs you can copy immediately.
 
@@ -45,8 +45,8 @@ Start here when tailoring the kit to your team's stack, security policies, and t
 |---|---|---|---|
 | **Core Rules** | `.cursor/rules/*.mdc` | Always (`4` files, ~1,088 tokens) or by task context | Non-negotiable engineering behavior & safety constraints |
 | **Stack Presets** | `presets/` → `.cursor/rules/20-stack-*.mdc` | Only when editing files matching `globs:` | Framework conventions (Next.js, FastAPI, Node TS, SaaS, Go) |
-| **Slash Commands** | `.cursor/commands/*.md` | Explicitly when you type `/command` in chat | Repeatable daily actions (`/plan`, `/fix`, `/review`, `/test`, `/pr`) |
-| **Agent Skills** | `.cursor/skills/<name>/SKILL.md` | Auto-discovered via YAML `name` + `description` | Portable multi-step playbooks (`SKILL.md` + deep `GUIDE.md`) |
-| **Subagents** | `.cursor/agents/*.md` | Delegated into an isolated context window | Read-only reviews, security audits, codebase research |
+| **Slash Commands** | `.cursor/commands/*.md` | Explicitly when you type `/command` in chat | Repeatable daily actions (`/plan`, `/ui`, `/clean`, `/fix`, `/test`, `/verify`, `/review`, `/pr`) |
+| **Agent Skills** | `.cursor/skills/<name>/SKILL.md` | Auto-discovered via YAML `name` + `description` | Portable multi-step playbooks (`SKILL.md` + deep `GUIDE.md` — 14 built-in skills) |
+| **Subagents** | `.cursor/agents/*.md` | Delegated into an isolated context window | Read-only reviews, UI critiques, security audits, codebase research (7 roles) |
 | **Memory** | `memory/*.md` | Read on onboard / updated via `/reflect` | Durable project decisions, preferences & lessons learned |
 | **Safety Hooks** | `.cursor/hooks/pre-tool-guard.mjs` | Automatically before shell tool execution | Blocking `rm -rf /`, `git push --force`, `DROP TABLE`, `.env` reads |

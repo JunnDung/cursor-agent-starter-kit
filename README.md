@@ -20,7 +20,7 @@
 
 <p>
   <strong>Structured context for Cursor, Claude Code, OpenAI Codex, GitHub Copilot, and Windsurf.</strong><br />
-  Lean always-on rules, 9 native slash commands, 6 isolated subagents, 10 Open-Standard skills, auto-detected stack presets, and a cross-platform safety hook — installed in one zero-dependency command.
+  Lean always-on rules, 12 native slash commands, 7 isolated subagents, 14 Open-Standard skills (including anti-AI-slop UI design, clean code, TDD, 4-phase debugging &amp; verification gating), auto-detected stack presets, and a cross-platform safety hook — installed in one zero-dependency command.
 </p>
 
 <p>
@@ -136,9 +136,12 @@ Ready-to-use commands in `.cursor/commands/` — no giant prompt copy-pasting re
 |---|---|---|
 | `/onboard` | Read-only | Maps repo stack, key commands, active memory & recommended next step |
 | `/plan` | Approval gate | Produces spec, non-goals, exact file plan & acceptance criteria before editing |
-| `/fix` | Edit + verify | Traces root cause, applies minimal surgical fix & adds a regression test |
+| `/ui` | Design + verify | Intentional non-AI-slop UI design, domain tokens, WCAG AA & responsive checks |
+| `/clean` | Edit + verify | Clean code, guard clauses, explicit errors & async performance optimization |
+| `/fix` | Edit + verify | 4-phase systematic root-cause debugging (3-strike rule) + failing regression test |
 | `/review` | Read-only | Senior review of current diff with `critical` / `high` / `medium` / `low` findings |
-| `/test` | Edit + verify | Writes happy-path, boundary & error-path tests using your test framework |
+| `/test` | Edit + verify | Writes happy-path, boundary & error-path tests (or TDD Red-Green-Refactor) |
+| `/verify` | Completion gate | Runs fresh test/lint/typecheck/diff verification after final edit before claiming done |
 | `/pr` | Read-only | Audits diff for secrets/debug leftovers, drafts Conventional Commit & PR notes |
 | `/security-audit` | Read-only | Checks OWASP Top 10, IDOR/authz, injection, XSS, SSRF & secret leaks |
 | `/refactor` | Edit + verify | Locks invariants first, cleans structure mechanically & proves tests stay green |
@@ -178,8 +181,8 @@ Instead of stuffing ~9,500 tokens into one monolithic `.cursorrules` file, instr
 flowchart LR
   U[Prompt or /command] --> L1[L1 · 4 Core Rules<br/>~1,088 always-on tokens]
   U --> L2[L2 · Stack Presets<br/>Loaded on file glob match]
-  U --> L3[L3 · 10 Agent Skills<br/>SKILL.md -> GUIDE.md]
-  U --> L4[L4 · 6 Subagents<br/>Isolated context windows]
+  U --> L3[L3 · 14 Agent Skills<br/>SKILL.md -> GUIDE.md]
+  U --> L4[L4 · 7 Subagents<br/>Isolated context windows]
   L1 & L2 & L3 & L4 --> G[Pre-Tool Safety Guard<br/>pre-tool-guard.mjs]
   G --> V[Verify & /reflect -> memory/]
 ```
@@ -216,9 +219,9 @@ npx cursor-agent-starter-kit list                   # List presets, commands, sk
 |---|---|---|
 | CLI & Doctor | `bin/cli.mjs`, `scripts/doctor.mjs` | Zero-dependency `init`, `doctor`, `add`, `list`, `validate` |
 | Cursor Rules | `.cursor/rules/*.mdc` | 12 rules (4 always-on + 8 task-specific) |
-| Slash Commands | `.cursor/commands/*.md` | 9 native workflow shortcuts |
-| Agent Skills | `.cursor/skills/*/SKILL.md` | 10 Open-Standard skills (`SKILL.md` + `GUIDE.md`) |
-| Native Subagents | `.cursor/agents/*.md` | 6 isolated roles (`code-reviewer`, `security-auditor`, `bug-hunter`, `test-engineer`, `codebase-researcher`, `architect-planner`) |
+| Slash Commands | `.cursor/commands/*.md` | 12 native workflow shortcuts (`/ui`, `/clean`, `/plan`, `/fix`, `/verify`, `/pr`...) |
+| Agent Skills | `.cursor/skills/*/SKILL.md` | 14 Open-Standard skills (`SKILL.md` + `GUIDE.md`) |
+| Native Subagents | `.cursor/agents/*.md` | 7 isolated roles (`code-reviewer`, `security-auditor`, `ui-critic`, `bug-hunter`, `test-engineer`, `codebase-researcher`, `architect-planner`) |
 | Stack Presets | `presets/*/*.mdc` | 5 curated framework rule packs |
 | Safety Hooks | `.cursor/hooks/` | Cross-platform `pre-tool-guard.mjs` + optional shell hooks |
 | MCP Config | `.cursor/mcp.json.example` | Ready-to-copy templates for Context7, GitHub, Playwright & Memory |

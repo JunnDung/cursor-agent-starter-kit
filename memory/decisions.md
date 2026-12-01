@@ -115,3 +115,10 @@ Replaced bash-only default hooks in `.cursor/hooks.json` with `.cursor/hooks/pre
 ## Decision 19: Swiss-Editorial GitHub Pages site & adaptive README banners (v1.0.0, 2026-11-30)
 
 Added static interactive site in `site/` (deployed via `.github/workflows/pages.yml`) featuring an IDE workspace inspector, CLI command builder, keyboard-navigable slash command palette, live safety guard simulator, Light/Dark themes, and EN/VI toggle. Matched README banners (`assets/banner-light.svg`, `assets/banner-dark.svg`) via `<picture>` `prefers-color-scheme`.
+
+## Decision 20: Pro-grade UI, Clean Code, TDD, Systematic Debugging & Verification Pack (v1.1, 2026-12-01)
+
+Distilled battle-tested patterns from leading open-source skill packs (`anthropics/skills/frontend-design`, `vercel-labs/agent-skills`, and `obra/superpowers`) into our lean two-layer (`SKILL.md` < 120 lines + `GUIDE.md`) architecture:
+- Added 4 Open-Standard skills: `frontend-design` (anti-AI-slop UI craft, domain tokens, WCAG AA, responsive verification), `clean-code` (guard clauses, explicit errors, Rule of Three, async waterfall & N+1 elimination), `tdd-workflow` (strict Red-Green-Refactor iron law + anti-mock-testing guardrails), and `verify-before-done` (fresh post-edit evidence gate).
+- Upgraded `debug-bug` and `.cursor/commands/fix.md` to 4-phase systematic root-cause debugging with a **3-Strike Stop Rule** (stop and question architecture after 3 failed hypotheses instead of stacking blind patches).
+- Added 3 native slash commands (`/ui`, `/clean`, `/verify`) and 1 isolated read-only subagent (`ui-critic`) while keeping the always-on rule budget untouched at ~1,088 tokens.

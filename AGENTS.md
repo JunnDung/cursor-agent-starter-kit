@@ -4,9 +4,9 @@ This repository is a cross-tool AI coding agent starter kit for **Cursor, Claude
 
 It provides:
 - 12 Cursor rules (`.cursor/rules/*.mdc`) — 4 lean always-on + 8 task-specific
-- 10 Open-Standard Agent Skills (`.cursor/skills/*/SKILL.md` + `GUIDE.md`)
-- 9 native Slash Commands (`.cursor/commands/*.md`)
-- 6 isolated native Subagents (`.cursor/agents/*.md`)
+- 14 Open-Standard Agent Skills (`.cursor/skills/*/SKILL.md` + `GUIDE.md`)
+- 12 native Slash Commands (`.cursor/commands/*.md`)
+- 7 isolated native Subagents (`.cursor/agents/*.md`)
 - 5 curated Stack Presets (`presets/`) with `globs` scoping
 - Cross-platform Node.js pre-tool safety hook (`.cursor/hooks/pre-tool-guard.mjs`)
 - Zero-dependency installer & `doctor` CLI (`bin/cli.mjs`)
@@ -35,9 +35,12 @@ npx cursor-agent-starter-kit init
 |---|---|
 | `/onboard` | Orient on repo stack, conventions & next step (read-only) |
 | `/plan` | Spec-driven plan & approval gate before editing |
-| `/fix` | Root-cause bug fix + regression test |
+| `/ui` | Design & build intentional, non-AI-slop, accessible UI |
+| `/clean` | Idiomatic clean code, guard clauses & async performance pass |
+| `/fix` | 4-phase systematic root-cause bug fix + regression test |
 | `/review` | Senior read-only code review of current diff |
 | `/test` | Write & run focused unit/regression tests |
+| `/verify` | Fresh evidence-before-completion verification gate |
 | `/pr` | Diff self-review, Conventional Commit & PR description |
 | `/security-audit` | OWASP, authz, injection & secret leak audit |
 | `/refactor` | Safe mechanical refactoring preserving behavior |
