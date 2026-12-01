@@ -254,13 +254,16 @@ Local npm scripts when cloned:
 
 ## Documentation
 
+Start with the **[Documentation Hub](docs/README.md)** for guided learning tracks (5-min Quick Start, Architecture Deep Dive, Power User & Extending):
+
 - **Interactive Website**: [junndung.github.io/cursor-agent-starter-kit](https://junndung.github.io/cursor-agent-starter-kit/)
-- **Vietnamese Guide**: [docs/vietnamese-guide.md](docs/vietnamese-guide.md)
-- **Step-by-Step Tutorial**: [docs/tutorial.md](docs/tutorial.md)
-- **Decision Trees & Visual Workflows**: [docs/decision-trees.md](docs/decision-trees.md) · [docs/workflows-visual.md](docs/workflows-visual.md)
-- **Examples Cookbook**: [docs/examples-cookbook.md](docs/examples-cookbook.md)
-- **MCP & Hooks Setup**: [docs/mcp-setup.md](docs/mcp-setup.md) · [docs/hooks-guide.md](docs/hooks-guide.md)
-- **FAQ, Troubleshooting & Changelog**: [docs/faq.md](docs/faq.md) · [docs/troubleshooting.md](docs/troubleshooting.md) · [CHANGELOG.md](CHANGELOG.md)
+- **Daily Workflow Playbook**: [docs/cursor-workflow.md](docs/cursor-workflow.md) · **15-Minute Tutorial**: [docs/tutorial.md](docs/tutorial.md)
+- **Decision Trees (When to Use What)**: [docs/decision-trees.md](docs/decision-trees.md) · **Visual Workflows**: [docs/workflows-visual.md](docs/workflows-visual.md)
+- **Stack Presets Guide**: [docs/stack-presets-guide.md](docs/stack-presets-guide.md) · **Multi-Tool Team Guide**: [docs/multi-tool-guide.md](docs/multi-tool-guide.md)
+- **CLI & Slash Commands Reference**: [docs/cli-reference.md](docs/cli-reference.md) · **Examples Cookbook**: [docs/examples-cookbook.md](docs/examples-cookbook.md)
+- **Hooks & Safety Guard**: [docs/hooks-guide.md](docs/hooks-guide.md) · **MCP Server Setup**: [docs/mcp-setup.md](docs/mcp-setup.md)
+- **Creating Skills & Subagents**: [docs/creating-skills.md](docs/creating-skills.md) · [docs/creating-agents.md](docs/creating-agents.md)
+- **FAQ, Troubleshooting & Vietnamese Guide**: [docs/faq.md](docs/faq.md) · [docs/troubleshooting.md](docs/troubleshooting.md) · [docs/vietnamese-guide.md](docs/vietnamese-guide.md) · [CHANGELOG.md](CHANGELOG.md)
 
 ---
 

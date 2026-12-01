@@ -88,3 +88,30 @@ Added `scripts/generate-skill.mjs` for interactive CLI skill creation.
 
 Added `docs/troubleshooting.md` for common issues and solutions.
 Added `docs/cli-reference.md` for complete npm script and agent prompt reference.
+
+## Decision 14: Zero-dependency npm CLI & Workspace Doctor (v1.0.0, 2026-11-30)
+
+Shipped `bin/cli.mjs` (`npx cursor-agent-starter-kit init|doctor|add|list|validate`) and `scripts/doctor.mjs` using only Node.js >= 18 built-ins (0 runtime dependencies):
+- Auto-detects target project stack (`nextjs-typescript`, `node-typescript`, `python-fastapi`, `fullstack-saas`, `go-backend`).
+- Non-destructive by default (skips existing files unless `--force`; supports `--dry-run`, `--minimal`, `--tools`, `--preset`).
+- `doctor` audits frontmatter schemas, bridges, hooks, `.gitignore`, and always-on token budgets with a `0–100` Health Score (`--json`, `--strict`).
+
+## Decision 15: Open Agent Skills YAML frontmatter + 3 daily skills (v1.0.0, 2026-11-30)
+
+Upgraded all `.cursor/skills/*/SKILL.md` files to include Open Agent Skills YAML frontmatter (`name` matching folder, `description`) for native progressive discovery across Cursor, Claude Code, and OpenAI Codex. Added `spec-driven-dev`, `pr-prepare`, and `security-audit` (10 skills total).
+
+## Decision 16: Native Slash Commands & Isolated Subagents (v1.0.0, 2026-11-30)
+
+Added 9 native slash commands in `.cursor/commands/` (`/onboard`, `/plan`, `/fix`, `/review`, `/test`, `/pr`, `/security-audit`, `/refactor`, `/reflect`) and 6 isolated subagents in `.cursor/agents/` (`readonly: true` on auditors/researchers/planners) to replace verbose prompt copy-pasting and prevent context pollution.
+
+## Decision 17: File-scoped Stack Presets & 5-Tool Native Bridges (v1.0.0, 2026-11-30)
+
+Added 5 `globs`-scoped stack presets under `presets/` (`alwaysApply: false` so always-on context stays ~1,088 tokens) and native bridges for GitHub Copilot (`.github/copilot-instructions.md`) and Windsurf (`.windsurf/rules/core.md`) alongside `AGENTS.md` and `CLAUDE.md`.
+
+## Decision 18: Cross-platform Node.js pre-tool safety guard + LF enforcement (v1.0.0, 2026-11-30)
+
+Replaced bash-only default hooks in `.cursor/hooks.json` with `.cursor/hooks/pre-tool-guard.mjs` so safety blocking (`rm -rf /`, `git push --force`, `DROP TABLE`, `cat .env`, `curl | bash`) works identically on Windows, macOS, and Linux. Added `.gitattributes` enforcing LF on `*.mjs` and `*.sh` so published npm CLI binaries never fail with CRLF shebang errors on Unix.
+
+## Decision 19: Swiss-Editorial GitHub Pages site & adaptive README banners (v1.0.0, 2026-11-30)
+
+Added static interactive site in `site/` (deployed via `.github/workflows/pages.yml`) featuring an IDE workspace inspector, CLI command builder, keyboard-navigable slash command palette, live safety guard simulator, Light/Dark themes, and EN/VI toggle. Matched README banners (`assets/banner-light.svg`, `assets/banner-dark.svg`) via `<picture>` `prefers-color-scheme`.

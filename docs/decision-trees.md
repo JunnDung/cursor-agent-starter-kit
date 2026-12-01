@@ -1,301 +1,150 @@
 # Decision Trees: When to Use What
 
-Quick visual guides for choosing the right tool, skill, or workflow.
+Clear decision charts for picking the right primitive — **Slash Command, Rule, Stack Preset, Skill, Subagent, Workflow, or Memory** — every time.
 
-## "What should I do?" — Master Decision Tree
+---
 
-```
-User gives you a task
+## 1. The 6 Primitives at a Glance
+
+| Question you are asking | Use this primitive | Lives in |
+|---|---|---|
+| *"I want to trigger a daily action quickly in chat"* | **Slash Command** | `.cursor/commands/*.md` |
+| *"The AI must always follow this constraint everywhere"* | **Core Rule** (`alwaysApply: true`) | `.cursor/rules/*.mdc` |
+| *"This rule only applies to `.tsx` / `.py` / `.go` files"* | **Stack Preset** (`globs:`) | `.cursor/rules/20-stack-*.mdc` |
+| *"Here is a repeatable multi-step playbook with edge cases"* | **Agent Skill** (`SKILL.md` + `GUIDE.md`) | `.cursor/skills/<name>/` |
+| *"Run a deep audit or research without polluting main chat"* | **Isolated Subagent** (`readonly: true`) | `.cursor/agents/*.md` |
+| *"Remember this architectural choice or preference next week"* | **Project Memory** | `memory/*.md` |
+
+---
+
+## 2. "What should I run right now?" — Daily Master Tree
+
+```txt
+You have a coding task
   │
-  ├─► "What is this project?" / "Summarize the code"
-  │     └─► Use workflows/onboard.md
+  ├─► First time opening a repo / starting a fresh session
+  │     └─► Type /onboard   (read-only orientation)
   │
-  ├─► "Add a new feature"
-  │     └─► Use workflows/plan.md (always plan first)
-  │         └─► After approval: use workflows/implement.md
+  ├─► Building a new feature or multi-file change
+  │     └─► Type /plan      (spec + non-goals + file plan + approval gate)
+  │         └─► Approve plan -> implement cleanly (03-surgical-changes.mdc)
+  │             └─► Type /test -> /review -> /pr
   │
-  ├─► "Fix this bug"
-  │     └─► Use .cursor/skills/debug-bug/SKILL.md
-  │         └─► Read workflows/debug.md
+  ├─► Fixing a bug or failing test
+  │     └─► Type /fix       (reproduce -> root cause -> minimal fix + regression test)
   │
-  ├─► "Review my code"
-  │     └─► Use .cursor/skills/code-review/SKILL.md
-  │         └─► Read workflows/review.md
+  ├─► Checking your diff before pushing
+  │     ├─► Logic & maintainability   -> Type /review  (or code-reviewer subagent)
+  │     ├─► Auth, SQL, secrets, OWASP -> Type /security-audit  (or security-auditor subagent)
+  │     └─► Commit & PR description   -> Type /pr
   │
-  ├─► "Refactor this code"
-  │     └─► Use .cursor/skills/refactor-safely/SKILL.md
+  ├─► Writing missing tests
+  │     └─► Type /test      (or test-engineer subagent)
   │
-  ├─► "Write tests"
-  │     └─► Use .cursor/skills/write-tests/SKILL.md
+  ├─► Cleaning up messy code without changing behavior
+  │     └─► Type /refactor  (locks invariants first, mechanical steps)
   │
-  ├─► "Create a new agent role"
-  │     └─► Use .cursor/skills/create-agent/SKILL.md
-  │         └─► Or run: npm run generate:agent
+  ├─► Ending a big session / after repeated AI corrections
+  │     └─► Type /reflect   (After-Action Review -> updates memory/)
   │
-  ├─► "Create a new skill"
-  │     └─► Use .cursor/skills/create-skill/SKILL.md
-  │         └─► Or run: npm run generate:skill
-  │
-  ├─► "Reflect on this session" / "What did we learn?"
-  │     └─► Use .cursor/skills/aar/SKILL.md
-  │         └─► Read workflows/reflect.md
-  │
-  ├─► "Wait for my approval" / "Check before proceeding"
-  │     └─► Use workflows/human-gate.md
-  │
-  └─► "Evaluate quality" / "Is this done?"
-        └─► Use workflows/evaluator-optimizer.md
+  └─► Auditing your AI config health or token budget
+        └─► Run: npx cursor-agent-starter-kit doctor
 ```
 
 ---
 
-## "Should I create a Rule or a Skill?" — Decision Tree
+## 3. "Rule vs. Stack Preset vs. Skill vs. Subagent?"
 
-```
-I have a new pattern to capture
+```txt
+You want to teach your AI agent something reusable
   │
-  ├─► Is it BEHAVIOR (always or by context)?
-  │     Examples:
-  │     - "Always use TypeScript strict mode"
-  │     - "Never commit secrets"
-  │     - "Match existing code style"
-  │     │
-  │     └─► YES → Create a RULE (.cursor/rules/*.mdc)
-  │         │
-  │         ├─► Applies to every task?
-  │         │     └─► alwaysApply: true
-  │         │
-  │         └─► Applies only to specific contexts?
-  │               └─► alwaysApply: false, add tags
+  ├─► Is it a UNIVERSAL constraint that should always hold?
+  │     Examples: "Never expose secrets", "Minimal surgical diffs"
+  │     └─► YES -> Always-on Rule (.cursor/rules/*.mdc, alwaysApply: true)
+  │                Keep under 150 lines; watch total always-on token budget (< 3,000 tok)
   │
-  └─► Is it a PROCEDURE (step-by-step task)?
-        Examples:
-        - "How to create a new agent"
-        - "How to review code"
-        - "How to debug a bug"
-        │
-        └─► YES → Create a SKILL (.cursor/skills/*/SKILL.md)
-            │
-            ├─► Used often, by many tasks?
-            │     └─► Add to routing.yaml
-            │
-            └─► Has deep edge cases?
-                  └─► Add GUIDE.md
+  ├─► Does it only apply to SPECIFIC FILE TYPES or frameworks?
+  │     Examples: "Next.js RSC boundaries", "FastAPI async hygiene", "Go %w wrapping"
+  │     └─► YES -> Stack Preset Rule (.cursor/rules/20-stack-*.mdc, alwaysApply: false + globs)
+  │
+  ├─► Is it a MULTI-STEP PROCEDURE reusable across Cursor, Claude Code & Codex?
+  │     Examples: "How to prepare a PR", "How to audit security", "How to run spec-driven dev"
+  │     └─► YES -> Open-Standard Skill (.cursor/skills/<name>/SKILL.md + GUIDE.md)
+  │                Keep SKILL.md < 120 lines with YAML name + description frontmatter
+  │
+  ├─► Should it run in a FRESH ISOLATED CONTEXT (and optionally read-only)?
+  │     Examples: "Read-only code reviewer", "Security auditor", "Codebase researcher"
+  │     └─► YES -> Native Subagent (.cursor/agents/<name>.md with readonly: true/false)
+  │
+  └─► Do you want a 1-word shortcut you manually fire in chat?
+        Examples: "/plan", "/fix", "/pr"
+        └─► YES -> Slash Command (.cursor/commands/<name>.md)
+                   Tip: Point the command to an existing Skill so logic is never duplicated!
 ```
-
-**Rule of thumb:**
-- Rule = "This should always be true"
-- Skill = "This is how to do X"
 
 ---
 
-## "Should I create an Agent or a Skill?" — Decision Tree
+## 4. "Which Memory File Should I Update?"
 
-```
-I want to give the AI a specialized capability
+```txt
+Did something genuinely reusable happen this session?
   │
-  ├─► Does it need a PERSONA (voice, style, identity)?
-  │     Examples:
-  │     - "Code reviewer who is strict and thorough"
-  │     - "Bug fixer who is methodical and minimal"
-  │     │
-  │     └─► YES → Create an AGENT (agents/*.md)
-  │         Agent = role + boundaries + output format
+  ├─► Permanent architectural / tooling decision?
+  │     Examples: "Use Zod at API boundaries", "Enforce LF in .gitattributes"
+  │     └─► memory/decisions.md
   │
-  └─► Is it a PROCEDURE (steps, not persona)?
-        Examples:
-        - "Save a note"
-        - "Generate a skill"
-        - "List memory entries"
-        │
-        └─► YES → Create a SKILL (.cursor/skills/*/SKILL.md)
-            Skill = procedure + steps
+  ├─► Mistake or gotcha we should never repeat?
+  │     Examples: "Regex \\b fails after '/'", "Never parse Stripe body before HMAC verify"
+  │     └─► memory/learnings.md
+  │
+  ├─► Lasting user or team preference?
+  │     Examples: "Prefer node:test zero deps", "Short Conventional Commit messages"
+  │     └─► memory/preferences.md
+  │
+  └─► Project mission, target users, or scope changed?
+        └─► memory/project.md
 ```
 
-**Rule of thumb:**
-- Agent = who (role/persona)
-- Skill = how (procedure)
-
-**You can combine:** An agent can use multiple skills. Example: a "Code Reviewer" agent uses the `code-review` skill + the `write-tests` skill.
+**Never store in `memory/`:** API keys, secrets, `.env` values, one-off temporary notes, or unverified guesses.
 
 ---
 
-## "Should I update Memory?" — Decision Tree
+## 5. "Is This Branch Ready to Push / Open a PR?"
 
-```
-Did something REUSABLE happen this session?
+```txt
+Work looks complete
   │
-  ├─► Did we make a permanent DECISION?
-  │     Examples:
-  │     - "We're using PostgreSQL, not MySQL"
-  │     - "We chose DDD architecture"
-  │     │
-  │     └─► YES → Update memory/decisions.md
+  ├─► Run tests & validation (npm test && npm run validate:all)
+  │     └─► FAIL -> Fix first
+  │     └─► PASS ↓
   │
-  ├─► Did we learn a lesson that should NOT be repeated?
-  │     Examples:
-  │     - "Don't run migrations in production"
-  │     - "Always validate input before save"
-  │     │
-  │     └─► YES → Update memory/learnings.md
-  │
-  ├─► Did the USER express a lasting preference?
-  │     Examples:
-  │     - "I prefer minimal comments"
-  │     - "Use snake_case for DB columns"
-  │     │
-  │     └─► YES → Update memory/preferences.md
-  │
-  └─► Did the PROJECT's goal change?
-        Examples:
-        - "We're now targeting enterprise"
-        - "MVP scope is now X, not Y"
-        │
-        └─► YES → Update memory/project.md
-```
-
-**Don't store:**
-- secrets
-- temporary context
-- one-off decisions
-- unverified assumptions
-
----
-
-## "Is this ready to commit?" — Decision Tree
-
-```
-I finished a piece of work
-  │
-  ├─► Did the change work as intended?
-  │     └─► NO → Debug or revert
-  │     └─► YES ↓
-  │
-  ├─► Did you run validation?
-  │     └─► NO → Run npm run validate
-  │     └─► YES ↓
-  │
-  ├─► Are tests passing? (or no tests needed?)
-  │     └─► NO → Fix or write tests
-  │     └─► YES ↓
-  │
-  ├─► Did you review the diff?
-  │     └─► NO → Use .cursor/skills/code-review/SKILL.md
-  │     └─► YES ↓
-  │
-  ├─► Are there any secrets / hardcoded values?
-  │     └─► YES → Remove them, use .env
+  ├─► Inspect git status & git diff --stat — any unrelated edits or stray files?
+  │     └─► YES -> Revert unrelated churn
   │     └─► NO ↓
   │
-  ├─► Is the change MINIMAL (no unrelated edits)?
-  │     └─► NO → Revert unrelated changes
-  │     └─► YES ↓
+  ├─► Run /review (and /security-audit for auth, API, DB, or hook changes)
+  │     └─► Blocking findings -> Fix and re-test
+  │     └─► Clean ↓
   │
-  ├─► Did you update memory if needed?
-  │     └─► MAYBE → Run AAR skill
-  │     └─► YES ↓
+  ├─► Run /pr to generate Conventional Commit + PR description
   │
-  └─► READY TO COMMIT ✓
-        Use conventional format:
-        git commit -m "feat: ..."
+  └─► READY TO COMMIT & OPEN PR
+        (After merge, run /reflect if durable lessons emerged.)
 ```
 
 ---
 
-## "Which Rule should I check?" — Quick Reference
+## 6. All 10 Built-In Skills Quick Lookup
 
-```
-Working on...
-  │
-  ├─► Anything
-  │     └─► 00-core.mdc (always)
-  │     └─► 01-karpathy-behavior.mdc (always)
-  │     └─► 03-surgical-changes.mdc (always)
-  │     └─► 05-security.mdc (always)
-  │
-  ├─► Multi-step task with workflows
-  │     └─► 02-agent-workflow.mdc
-  │
-  ├─► Architecture / file structure
-  │     └─► 04-architecture.mdc
-  │
-  ├─► Tests or verification
-  │     └─► 06-testing.mdc
-  │
-  ├─► Documentation / README
-  │     └─► 07-docs.mdc
-  │
-  ├─► Memory / decisions / learnings
-  │     └─► 08-memory.mdc
-  │
-  ├─► Big change, want approval first
-  │     └─► 09-approval-workflow.mdc
-  │
-  ├─► Long session, context is heavy
-  │     └─► 10-context-optimization.mdc
-  │
-  └─► Writing or modifying rules
-        └─► 11-rule-testing.mdc
-```
-
----
-
-## "What Skill triggers for this phrase?" — Quick Reference
-
-```
-You say (or similar)...
-  │
-  ├─► "debug", "find the bug", "fix this bug"
-  │     └─► .cursor/skills/debug-bug/
-  │
-  ├─► "review code", "review this", "check my changes"
-  │     └─► .cursor/skills/code-review/
-  │
-  ├─► "refactor", "improve structure", "clean up"
-  │     └─► .cursor/skills/refactor-safely/
-  │
-  ├─► "write tests", "add tests", "test this"
-  │     └─► .cursor/skills/write-tests/
-  │
-  ├─► "create agent", "new agent role", "build agent"
-  │     └─► .cursor/skills/create-agent/
-  │
-  ├─► "create tool", "new tool", "add MCP tool"
-  │     └─► .cursor/skills/create-tool/
-  │
-  ├─► "reflect", "after-action review", "session summary"
-  │     └─► .cursor/skills/aar/
-  │
-  ├─► "evaluate", "check quality", "ensure quality"
-  │     └─► workflows/evaluator-optimizer.md
-  │
-  └─► "wait for approval", "ask user", "gate"
-        └─► workflows/human-gate.md
-```
-
-**Note:** The exact trigger phrase matters less than the intent. Just say what you want clearly — Cursor will match.
-
----
-
-## "When should I use crag / agentmemory / hooks?" — Optional Features
-
-```
-Want to...
-  │
-  ├─► Sync rules to multiple AI tools (Claude, Codex, Copilot, etc.)
-  │     └─► crag — see docs/crag-integration.md
-  │
-  ├─► Persist memory across sessions and tools
-  │     └─► agentmemory — see docs/agentmemory-setup.md
-  │
-  ├─► Block dangerous commands automatically
-  │     └─► Hooks — see docs/hooks-guide.md
-  │
-  ├─► Connect external tools (DB, GitHub, etc.)
-  │     └─► MCP — see docs/mcp-setup.md
-  │
-  └─► Just use the kit as-is
-        └─► Already works without any of the above
-```
-
-All four are optional. The kit is useful on its own.
+| Skill (`.cursor/skills/`) | Trigger Intent | Paired Slash Command |
+|---|---|---|
+| `spec-driven-dev` | Plan & build multi-file features with acceptance criteria | `/plan` |
+| `debug-bug` | Reproduce, find root cause & apply minimal surgical fix | `/fix` |
+| `code-review` | Review diff/PR for bugs, edge cases, security & tests | `/review` |
+| `write-tests` | Write focused normal, boundary & failure tests | `/test` |
+| `pr-prepare` | Self-review diff, Conventional Commit & PR description | `/pr` |
+| `security-audit` | OWASP Top 10, IDOR, XSS, SQLi, SSRF & secret scan | `/security-audit` |
+| `refactor-safely` | Mechanical structure improvement preserving invariants | `/refactor` |
+| `aar` | Session reflection & memory persistence | `/reflect` |
+| `create-agent` | Scaffold a new agent persona or subagent | `npm run generate:agent` |
+| `create-tool` | Design a safe typed tool or MCP handler | — |

@@ -2,20 +2,25 @@
 
 ## Project name
 
-Cursor Agent Starter Kit
+Cursor Agent Starter Kit (`cursor-agent-starter-kit`)
 
 ## Purpose
 
-A Cursor-first workspace template for building AI agents with rules, skills, memory, workflows, and safer coding behavior.
+A zero-dependency CLI and cross-tool workspace starter kit for **Cursor, Claude Code, OpenAI Codex, GitHub Copilot, and Windsurf** providing lean rules, 9 native slash commands, 6 isolated subagents, 10 Open-Standard skills, 5 `globs`-scoped stack presets, project memory, workspace `doctor`, and a cross-platform pre-tool safety hook.
+
+## Distribution
+
+- **npm**: `npx cursor-agent-starter-kit init` (`https://www.npmjs.com/package/cursor-agent-starter-kit`)
+- **GitHub**: `https://github.com/JunnDung/cursor-agent-starter-kit`
+- **Interactive Docs & CLI Builder**: `https://junndung.github.io/cursor-agent-starter-kit/`
 
 ## Target users
 
-- Cursor users
-- AI agent builders
-- developers using coding assistants
-- students learning AI-assisted development
-- open-source maintainers
+- Individual developers and teams using Cursor, Claude Code, Codex, Copilot, or Windsurf
+- Full-stack engineers adopting spec-driven AI workflows without context bloat
+- Open-source maintainers establishing safe, verifiable AI coding guardrails
+- Vietnamese and international developers learning structured agentic engineering
 
 ## Main promise
 
-Open this repo in Cursor and get a structured AI coding assistant workspace immediately.
+Run one zero-dependency command (`npx cursor-agent-starter-kit init`) and get a structured, safe, token-efficient AI coding workspace immediately.

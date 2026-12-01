@@ -1,248 +1,121 @@
-# CLI Reference
+# CLI & Slash Commands Reference
 
-All available commands for this project.
+Complete command reference for the `cursor-agent-starter-kit` CLI (`bin/cli.mjs`), local npm scripts, and native Cursor slash commands.
 
-## Setup Commands
+---
 
-### Install dependencies
+## 1. Global / `npx` CLI (`cursor-agent-starter-kit`)
 
-```bash
-npm install
-```
+Runs on **Windows, macOS, and Linux** with **Node.js >= 18** and **zero runtime dependencies**.
+Both `cursor-agent-starter-kit` and the shorter alias `cursor-agent-kit` invoke `bin/cli.mjs`.
 
-Installs no runtime dependencies (pure Markdown project). Only used for running scripts.
-
-### Initialize workspace
+### `init [targetDir]` — Install into a project
 
 ```bash
-npm run init
+npx cursor-agent-starter-kit init [targetDir] [options]
 ```
 
-Checks workspace health and creates necessary directories if missing.
+| Option | Description | Example |
+|---|---|---|
+| `-y`, `--yes` | Non-interactive mode accepting auto-detected defaults | `npx cursor-agent-starter-kit init --yes` |
+| `--tools <list\|all>` | Comma-separated AI tools: `cursor,claude,codex,copilot,windsurf` or `all` | `--tools cursor,claude` |
+| `--preset <ids\|auto\|none>` | Stack presets (`nextjs-typescript`, `node-typescript`, `python-fastapi`, `fullstack-saas`, `go-backend`) | `--preset nextjs-typescript,fullstack-saas` |
+| `--stack <ids>` | Alias for `--preset` | `--stack go-backend` |
+| `--minimal` | Install only core rules, slash commands, skills & tool bridges (skips `workflows/`, `memory/`, `agents/`, `tasks/`, `templates/`) | `--yes --minimal` |
+| `--no-hooks` | Skip installing `.cursor/hooks.json` and `.cursor/hooks/` | `--yes --no-hooks` |
+| `--dry-run` | Preview files that would be created without writing anything | `--yes --dry-run` |
+| `-f`, `--force` | Overwrite existing files (default safely skips existing files) | `--yes --force` |
+| `--target <dir>` | Explicitly specify target project directory | `--target ./apps/web` |
 
-### Check workspace health
+### `doctor [targetDir]` — Audit workspace health & token budget
 
 ```bash
-npm run check
+npx cursor-agent-starter-kit doctor [targetDir] [options]
 ```
 
-Runs a quick health check of the workspace structure.
+Checks:
+1. Core instruction files & cross-tool bridges (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, `.windsurf/rules/core.md`) + token budget estimates.
+2. `.cursor/rules/*.mdc` frontmatter validity, line count (< 150), and total always-on token budget (< 3,000 tokens).
+3. `.cursor/skills/*/SKILL.md` Open Agent Skills YAML frontmatter (`name` matches directory name, `description` present).
+4. `.cursor/commands/*.md` and `.cursor/agents/*.md` subagent frontmatter (`name`, `description`).
+5. `.cursor/hooks.json` JSON validity and `.gitignore` hygiene (`.env` and `.cursor/hooks/audit.log`).
+6. Outputs a **0–100 Health Score**.
 
-### Validate skills and rules
-
-```bash
-npm run validate
-```
-
-Runs `scripts/validate-skills.mjs` which checks:
-- All `.cursor/rules/*.mdc` files have valid frontmatter
-- All `.cursor/skills/*/SKILL.md` files have required sections
-- No SKILL.md exceeds 120 lines (warning)
-- No rule exceeds 150 lines (warning)
-
-## GitHub Actions (CI)
-
-Validation runs automatically on push and PR to paths:
-- `.cursor/rules/**`
-- `.cursor/skills/**`
-- `scripts/validate-skills.mjs`
-- `AGENTS.md`
-- `CLAUDE.md`
-
-See `.github/workflows/validate.yml`.
-
-## Skill Generator
-
-### Generate a new skill
-
-```bash
-node scripts/generate-skill.mjs
-```
-
-Interactive CLI that:
-1. Prompts for skill name (kebab-case)
-2. Prompts for purpose (one sentence)
-3. Prompts for trigger phrases
-4. Creates `.cursor/skills/<name>/SKILL.md`
-5. Creates `.cursor/skills/<name>/GUIDE.md`
-6. Updates `.cursor/skills/routing.yaml`
-
-### Generate a new skill (non-interactive)
-
-```bash
-SKILL_NAME=my-skill PURPOSE="One sentence." TRIGGERS="do X, handle Y" node scripts/generate-skill.mjs
-```
-
-## Agent Invocation Prompts
-
-### Onboard
-
-```
-Read AGENTS.md and workflows/onboard.md.
-Summarize this project and recommend the next step.
-```
-
-### Plan a feature
-
-```
-Use workflows/plan.md to plan a new [feature name].
-Do not edit files yet.
-```
-
-### Implement a feature
-
-```
-Use agents/implementer.md to implement the approved plan.
-Follow .cursor/rules/03-surgical-changes.mdc.
-```
-
-### Review code
-
-```
-Use agents/code-reviewer.md and .cursor/skills/code-review/SKILL.md to review the latest changes.
-```
-
-### Debug a bug
-
-```
-Use agents/bug-fixer.md and .cursor/skills/debug-bug/SKILL.md to find and fix this bug with minimal changes.
-```
-
-### Reflect (After-Action Review)
-
-```
-Use workflows/reflect.md to extract reusable learnings and update memory files.
-```
-
-### Evaluate quality
-
-```
-Use workflows/evaluator-optimizer.md to evaluate and refine before claiming done.
-```
-
-### Get approval before changes
-
-```
-Use .cursor/rules/09-approval-workflow.mdc before implementing significant changes.
-```
-
-### Create a new agent
-
-```
-Use .cursor/skills/create-agent/SKILL.md to create a new agent role.
-```
-
-### Create a new skill
-
-```
-Use .cursor/skills/create-skill/SKILL.md to create a new skill.
-```
-
-### After-Action Review
-
-```
-Use .cursor/skills/aar/SKILL.md to run an after-action review of this session.
-```
-
-### Evaluate quality
-
-```
-Use .cursor/rules/10-context-optimization.mdc to optimize context before claiming done.
-```
-
-## Cursor-Specific Commands
-
-### List available skills
-
-```
-What skills are available in .cursor/skills/?
-```
-
-### Check skill structure
-
-```
-Run npm run validate and summarize the results.
-```
-
-### Update routing
-
-```
-Check .cursor/skills/routing.yaml and update entries for any new skills.
-```
-
-### Sync AGENTS.md and CLAUDE.md
-
-```
-Sync changes from AGENTS.md to CLAUDE.md and vice versa.
-```
-
-## Git Commands
-
-### Commit changes
-
-Use the commit skill (see `.cursor/skills/commit/SKILL.md`):
-
-```
-Use the commit skill to create a commit with conventional format.
-```
-
-### Create a branch
-
-Use the create-branch skill:
-
-```
-Use the create-branch skill to create a new branch.
-```
-
-## Troubleshooting Commands
-
-### Validate everything
-
-```bash
-npm run validate && npm run check
-```
-
-### Check for broken skill references
-
-```bash
-node scripts/validate-skills.mjs
-```
-
-### List all rules and skills
-
-```bash
-find .cursor/rules -name "*.mdc" -exec basename {} \;
-find .cursor/skills -name "SKILL.md" -exec dirname {} \;
-```
-
-## Workflow Files Reference
-
-| File | Purpose |
+| Option | Description |
 |---|---|
-| `workflows/onboard.md` | First-time setup and project overview |
-| `workflows/plan.md` | Feature planning procedure |
-| `workflows/implement.md` | Feature implementation procedure |
-| `workflows/review.md` | Code review procedure |
-| `workflows/debug.md` | Bug fixing procedure |
-| `workflows/reflect.md` | After-Action Review (AAR) |
-| `workflows/evaluator-optimizer.md` | Quality assurance loop |
-| `workflows/human-gate.md` | Approval gate workflow |
-| `workflows/release.md` | Release preparation |
+| `--json` | Emit machine-readable JSON output for CI scripts |
+| `--strict` | Exit with code `1` on warnings as well as errors |
 
-## Rule Files Reference
+### `add` — Install presets or scaffold skills & agents
 
-Always-on rules (loaded for every task):
-- `00-core.mdc` — core expectations
-- `01-karpathy-behavior.mdc` — reduce AI mistakes
-- `03-surgical-changes.mdc` — minimal edit discipline
-- `05-security.mdc` — security rules
+```bash
+# Add a stack-specific .mdc rule into .cursor/rules/20-stack-<id>.mdc
+npx cursor-agent-starter-kit add preset <preset-id> [--target <dir>] [--force]
 
-Task-specific rules (loaded by context):
-- `02-agent-workflow.mdc` — when to use which workflow
-- `04-architecture.mdc` — architecture conventions
-- `06-testing.mdc` — testing and verification
-- `07-docs.mdc` — documentation standards
-- `08-memory.mdc` — memory file updates
-- `09-approval-workflow.mdc` — approval gates
-- `10-context-optimization.mdc` — token efficiency
-- `11-rule-testing.mdc` — rule validation
+# Interactively scaffold a new Open-Standard Agent Skill (SKILL.md + GUIDE.md + routing.yaml)
+npx cursor-agent-starter-kit add skill
+
+# Interactively scaffold a new agent role (agents/<name>.md + optional skill)
+npx cursor-agent-starter-kit add agent
+```
+
+### `list` & `validate`
+
+```bash
+npx cursor-agent-starter-kit list       # Display all presets, slash commands, skills, subagents & tools
+npx cursor-agent-starter-kit validate   # Run strict schema validation across rules, skills, commands, subagents, presets & JSON
+npx cursor-agent-starter-kit --version  # Print installed CLI version
+npx cursor-agent-starter-kit --help     # Show CLI help
+```
+
+---
+
+## 2. Local npm Scripts (When Working Inside This Repo)
+
+| Command | Script | What It Does |
+|---|---|---|
+| `npm run validate:all` | `validate && check && doctor` | Full verification suite: rules, skills, commands, subagents, presets, JSON, paths & health score |
+| `npm run validate` | `scripts/validate-skills.mjs` | Strict frontmatter, structure, line-limit & JSON config validator |
+| `npm run doctor` | `scripts/doctor.mjs` | Workspace health score & always-on token budget report |
+| `npm test` | `node --test tests/*.test.mjs` | Zero-dependency automated test suite (CLI, auto-detection, presets, doctor, hooks) |
+| `npm run check` | `scripts/init-workspace.mjs --check` | Verifies all required starter-kit directories and root files exist |
+| `npm run init` | `scripts/init-workspace.mjs` | Creates any missing starter-kit directories |
+| `npm run list` | `bin/cli.mjs list` | Lists presets, slash commands, skills, subagents & supported tools |
+| `npm run generate:skill` | `scripts/generate-skill.mjs` | Interactive Open-Standard skill generator (`SKILL.md` + `GUIDE.md` + `routing.yaml`) |
+| `npm run generate:agent` | `scripts/generate-agent.mjs` | Interactive agent role generator (`agents/<name>.md`) |
+| `npm run crag:analyze` | `npx @whitehatd/crag analyze` | Optional: analyze repo for `crag` governance |
+| `npm run crag:compile` | `npx @whitehatd/crag compile --target all` | Optional: compile rules to 13+ AI tool formats |
+
+---
+
+## 3. Native Cursor Slash Commands (`.cursor/commands/`)
+
+Type these directly in Cursor Agent chat:
+
+| Command | Mode | Underlying Skill / Workflow | Purpose |
+|---|---|---|---|
+| `/onboard` | Read-only | `AGENTS.md` + `memory/project.md` | Orient on repo stack, scripts, rules & next step |
+| `/plan` | Approval gate | `spec-driven-dev` + `workflows/plan.md` | Draft spec, non-goals, file plan & wait for approval |
+| `/fix` | Edit + verify | `debug-bug` + `03-surgical-changes.mdc` | Trace root cause, minimal fix & regression test |
+| `/review` | Read-only | `code-review` | Senior code review of git diff with severity ranking |
+| `/test` | Edit + verify | `write-tests` + `06-testing.mdc` | Write & run normal, edge & failure test cases |
+| `/pr` | Read-only | `pr-prepare` | Diff hygiene check, Conventional Commit & PR description |
+| `/security-audit` | Read-only | `security-audit` + `05-security.mdc` | OWASP Top 10, IDOR/authz, injection & secret audit |
+| `/refactor` | Edit + verify | `refactor-safely` | Mechanical refactor strictly preserving invariants & tests |
+| `/reflect` | Memory | `aar` + `workflows/reflect.md` | Distill lasting decisions/learnings into `memory/` |
+
+---
+
+## 4. CI Integration (GitHub Actions)
+
+Validation and tests run automatically via:
+- `.github/workflows/validate.yml` — runs `npm run validate:all`, `npm test`, `ai-context-linter`, and `cc-audit`
+- `.github/workflows/agent-workflow.yml` — runs workspace quality gates and posts AAR reminders on PRs
+- `.github/workflows/pages.yml` — builds and deploys `site/` to GitHub Pages
+
+To add `doctor` as a strict CI gate in your own project:
+
+```yaml
+- name: Audit AI agent workspace
+  run: npx --yes cursor-agent-starter-kit doctor --strict
+```
