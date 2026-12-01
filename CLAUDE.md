@@ -21,12 +21,12 @@ npm run doctor         # Check workspace health score & token budgets
 
 ## Reusable Capabilities
 
-- **Agent Skills** (`.cursor/skills/*/SKILL.md`, Open Agent Skills YAML frontmatter):
-  `spec-driven-dev`, `pr-prepare`, `security-audit`, `code-review`, `debug-bug`, `write-tests`, `refactor-safely`, `aar`, `create-agent`, `create-tool`
-- **Slash Commands** (`.cursor/commands/`):
-  `/onboard`, `/plan`, `/fix`, `/review`, `/test`, `/pr`, `/security-audit`, `/refactor`, `/reflect`
-- **Isolated Subagents** (`.cursor/agents/`):
-  `code-reviewer`, `security-auditor`, `bug-hunter`, `test-engineer`, `codebase-researcher`, `architect-planner`
+- **Agent Skills** (`.cursor/skills/*/SKILL.md`, Open Agent Skills YAML frontmatter — 14 skills):
+  `frontend-design`, `clean-code`, `tdd-workflow`, `verify-before-done`, `debug-bug` (4-phase systematic), `spec-driven-dev`, `pr-prepare`, `security-audit`, `code-review`, `write-tests`, `refactor-safely`, `aar`, `create-agent`, `create-tool`
+- **Slash Commands** (`.cursor/commands/` — 12 commands):
+  `/onboard`, `/plan`, `/ui`, `/clean`, `/fix`, `/review`, `/test`, `/verify`, `/pr`, `/security-audit`, `/refactor`, `/reflect`
+- **Isolated Subagents** (`.cursor/agents/` — 7 subagents):
+  `code-reviewer`, `security-auditor`, `ui-critic`, `bug-hunter`, `test-engineer`, `codebase-researcher`, `architect-planner`
 - **Stack Presets** (`presets/`):
   `nextjs-typescript`, `node-typescript`, `python-fastapi`, `fullstack-saas`, `go-backend`
 - **Workflows** (`workflows/`):

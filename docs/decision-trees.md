@@ -134,12 +134,16 @@ Work looks complete
 
 ---
 
-## 6. All 10 Built-In Skills Quick Lookup
+## 6. All 14 Built-In Skills Quick Lookup
 
 | Skill (`.cursor/skills/`) | Trigger Intent | Paired Slash Command |
 |---|---|---|
+| `frontend-design` | Intentional non-AI-slop UI design, tokens, typography & WCAG AA checks | `/ui` |
+| `clean-code` | Small cohesive functions, guard clauses, explicit errors & async performance | `/clean` |
+| `tdd-workflow` | Strict Red-Green-Refactor test-driven implementation | `/test` |
+| `verify-before-done` | Fresh evidence-before-claims test/lint/build/diff completion gate | `/verify` |
+| `debug-bug` | 4-phase systematic root-cause debugging + 3-strike stop + regression test | `/fix` |
 | `spec-driven-dev` | Plan & build multi-file features with acceptance criteria | `/plan` |
-| `debug-bug` | Reproduce, find root cause & apply minimal surgical fix | `/fix` |
 | `code-review` | Review diff/PR for bugs, edge cases, security & tests | `/review` |
 | `write-tests` | Write focused normal, boundary & failure tests | `/test` |
 | `pr-prepare` | Self-review diff, Conventional Commit & PR description | `/pr` |

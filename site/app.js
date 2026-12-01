@@ -11,13 +11,13 @@
   - <span class="c-hi">nextjs-typescript</span> <span class="c-dim">(Found next in package.json)</span>
   - <span class="c-hi">fullstack-saas</span> <span class="c-dim">(Found Prisma / Auth / Stripe)</span>
 
-<span class="c-ok">Done!</span> Created <span class="c-hi">64</span> files <span class="c-dim">(0 existing files overwritten)</span>.
+<span class="c-ok">Done!</span> Created <span class="c-hi">76</span> files <span class="c-dim">(0 existing files overwritten)</span>.
 <span class="c-dim">Presets applied:</span> nextjs-typescript, fullstack-saas
 <span class="c-dim">Tools configured:</span> cursor, claude, codex, copilot, windsurf
 
 <span class="c-hi">Next Steps:</span>
   1. Type <span class="c-accent">/onboard</span> in Cursor chat to orient your agent.
-  2. Use <span class="c-accent">/plan</span>, <span class="c-accent">/fix</span>, <span class="c-accent">/review</span>, <span class="c-accent">/test</span>, or <span class="c-accent">/pr</span> daily.`
+  2. Use <span class="c-accent">/plan</span>, <span class="c-accent">/ui</span>, <span class="c-accent">/clean</span>, <span class="c-accent">/fix</span>, <span class="c-accent">/verify</span>, or <span class="c-accent">/pr</span> daily.`
     },
     doctor: {
       crumb: "cli · doctor",
@@ -25,14 +25,14 @@
 
 <span class="c-hi">Cursor Agent Starter Kit — Workspace Doctor</span>
 
-  <span class="c-ok">✓</span> AGENTS.md (Cursor / Codex) <span class="c-dim">(~1,061 tokens)</span>
-  <span class="c-ok">✓</span> CLAUDE.md (Claude Code) <span class="c-dim">(~636 tokens)</span>
-  <span class="c-ok">✓</span> .github/copilot-instructions.md <span class="c-dim">(~337 tokens)</span>
-  <span class="c-ok">✓</span> .windsurf/rules/core.md <span class="c-dim">(~291 tokens)</span>
+  <span class="c-ok">✓</span> AGENTS.md (Cursor / Codex) <span class="c-dim">(~1,135 tokens)</span>
+  <span class="c-ok">✓</span> CLAUDE.md (Claude Code) <span class="c-dim">(~692 tokens)</span>
+  <span class="c-ok">✓</span> .github/copilot-instructions.md <span class="c-dim">(~344 tokens)</span>
+  <span class="c-ok">✓</span> .windsurf/rules/core.md <span class="c-dim">(~296 tokens)</span>
   <span class="c-ok">✓</span> 12 Cursor rules <span class="c-dim">(4 always-on, ~1,088 always-on tokens)</span>
-  <span class="c-ok">✓</span> 10 Open-Standard Agent Skills in .cursor/skills/
-  <span class="c-ok">✓</span> 9 Slash Commands in .cursor/commands/
-  <span class="c-ok">✓</span> 6 Isolated Subagents in .cursor/agents/
+  <span class="c-ok">✓</span> 14 Open-Standard Agent Skills in .cursor/skills/
+  <span class="c-ok">✓</span> 12 Slash Commands in .cursor/commands/
+  <span class="c-ok">✓</span> 7 Isolated Subagents in .cursor/agents/
   <span class="c-ok">✓</span> Cross-platform Safety Hooks active
 
 <span class="c-hi">Health Score:</span> <span class="c-ok">100/100</span> <span class="c-dim">· 0 errors · 0 warnings</span>`
@@ -48,11 +48,11 @@
   <span class="c-ok">fullstack-saas</span>      Auth/RBAC, multi-tenant, webhooks
   <span class="c-ok">go-backend</span>          Idiomatic Go, context, -race tests
 
-<span class="c-hi">Slash Commands</span>
-  <span class="c-accent">/onboard  /plan  /fix  /review  /test  /pr  /security-audit  /refactor  /reflect</span>
+<span class="c-hi">Slash Commands (12)</span>
+  <span class="c-accent">/onboard  /plan  /ui  /clean  /fix  /review  /test  /verify  /pr  /security-audit  /refactor  /reflect</span>
 
-<span class="c-hi">Isolated Subagents</span>
-  <span class="c-key">architect-planner  bug-hunter  code-reviewer  codebase-researcher  security-auditor  test-engineer</span>`
+<span class="c-hi">Isolated Subagents (7)</span>
+  <span class="c-key">architect-planner  bug-hunter  code-reviewer  codebase-researcher  security-auditor  test-engineer  ui-critic</span>`
     },
     "file-rules": {
       crumb: ".cursor/rules/03-surgical-changes.mdc",
@@ -172,17 +172,42 @@ Next step: Run /plan before building the billing webhook handler.`
 Status: Waiting for explicit approval before editing files.`
     },
     {
-      name: "/fix",
+      name: "/ui",
+      mode: "UI Craft",
+      badgeClass: "tag-accent",
+      en: "Designs and builds distinctive, anti-AI-slop interfaces with domain tokens, real states, WCAG AA contrast, and desktop/mobile checks.",
+      vi: "Thiết kế & code giao diện đẹp, chống \"AI slop\", định nghĩa design tokens chuẩn, đủ trạng thái, tương phản WCAG AA & kiểm tra desktop/mobile.",
+      file: ".cursor/commands/ui.md",
+      sample: `Direction: Swiss-editorial light surface (#F7F6F2), vermilion accent (#D94E28), tabular nums
+Tokens: --surface, --ink, --line, --accent (Light + Dark verified)
+States: loading skeleton, empty state, inline error, keyboard focus-visible
+Checks: WCAG AA contrast >= 4.5:1 · 1280px & 390px zero horizontal overflow`
+    },
+    {
+      name: "/clean",
       mode: "Edit + Verify",
       badgeClass: "tag-accent",
-      en: "Traces the root cause first, applies the smallest surgical diff, adds a regression test, and runs verification.",
-      vi: "Truy tìm đúng root cause trước, sửa tối thiểu (surgical diff), thêm regression test và chạy kiểm tra.",
+      en: "Eliminates deep nesting, silent catches, magic numbers, async waterfalls, and N+1 queries while preserving external contracts.",
+      vi: "Làm sạch code: bỏ lồng nhau sâu, silent catch, magic numbers, async waterfall và N+1 query nhưng vẫn giữ nguyên hành vi cũ.",
+      file: ".cursor/commands/clean.md",
+      sample: `Improvements (src/orders/checkout.ts):
+- Flattened 4-level nesting with guard clauses (-28 lines)
+- Replaced sequential awaits with Promise.all() (3x faster)
+- Converted empty catch {} into explicit CheckoutError
+Verification: npm run typecheck && npm test -> 36/36 passed`
+    },
+    {
+      name: "/fix",
+      mode: "4-Phase Debug",
+      badgeClass: "tag-accent",
+      en: "Runs 4-phase systematic debugging (reproduce -> trace root cause -> single hypothesis -> minimal fix + regression test) with a 3-strike stop rule.",
+      vi: "Debug hệ thống 4 bước (tái hiện -> truy root cause -> 1 giả thuyết -> sửa tối thiểu + regression test) kèm luật dừng 3 lần thử.",
       file: ".cursor/commands/fix.md",
-      sample: `Bug: Checkout fails when coupon discount exceeds subtotal
-Root cause: src/billing/calc.ts:42 permitted negative integer cents
-Fix: Clamped total with Math.max(0, subtotal - discount)
-Regression test: tests/billing/calc.test.ts (added)
-Verification: npm test -> 18/18 passed`
+      sample: `Phase 1 Repro: checkout fails when coupon discount exceeds subtotal
+Phase 2 Root cause: src/billing/calc.ts:42 permitted negative integer cents
+Phase 3 Hypothesis: clamping subtotal - discount to >= 0 restores invariant
+Phase 4 Fix + Regression test: tests/billing/calc.test.ts (RED -> GREEN)
+Verification: npm test -> 18/18 passed (fresh post-edit run)`
     },
     {
       name: "/review",
@@ -203,10 +228,10 @@ Missing tests:
     },
     {
       name: "/test",
-      mode: "Edit + Verify",
+      mode: "TDD / Verify",
       badgeClass: "tag-accent",
-      en: "Detects your existing test runner and writes readable tests covering normal paths, boundary cases, and expected errors.",
-      vi: "Tự nhận diện test runner của dự án và viết test cho happy path, edge cases và các trường hợp lỗi.",
+      en: "Writes readable tests (or strict Red-Green-Refactor via tdd-workflow) covering normal paths, boundaries, and failure modes.",
+      vi: "Viết test rõ ràng (hoặc chạy TDD Red-Green-Refactor) bao phủ luồng chuẩn, giá trị biên và các trường hợp lỗi.",
       file: ".cursor/commands/test.md",
       sample: `Tests added: tests/kit.test.mjs
 Coverage:
@@ -214,6 +239,19 @@ Coverage:
 - Edge: --dry-run writes 0 files; skips existing AGENTS.md without --force
 - Safety: blocks rm -rf /, git push --force, cat .env
 Verification: npm test -> 7/7 passed`
+    },
+    {
+      name: "/verify",
+      mode: "Evidence Gate",
+      badgeClass: "tag-warn",
+      en: "Enforces evidence before completion: re-runs fresh test, typecheck, lint, and build commands after the final edit before claiming done.",
+      vi: "Cổng xác minh bằng chứng thực tế: chạy mới toàn bộ test, typecheck, lint, build sau lần sửa cuối trước khi được phép báo xong.",
+      file: ".cursor/commands/verify.md",
+      sample: `Verification Gate (fresh post-edit run):
+- npm run validate:all -> PASS (Health Score 100/100, 0 warnings)
+- npm test             -> PASS (7/7 passed, 0 skipped)
+- git status --short   -> 0 unintended files
+Verdict: READY`
     },
     {
       name: "/pr",
@@ -346,7 +384,7 @@ Verification: npm test -> 42/42 passed`
       heroKicker: "Open Source · Zero Dependencies · MIT",
       heroTitlePre: "Structured context for",
       heroTitleEm: "every AI coding agent.",
-      heroLead: "One zero-dependency CLI installs lean always-on rules, 9 native slash commands, 6 isolated subagents, Open-Standard skills, stack presets, and a cross-platform shell guard across Cursor, Claude Code, Codex, Copilot, and Windsurf.",
+      heroLead: "One zero-dependency CLI installs lean always-on rules, 12 native slash commands, 7 isolated subagents, 14 Open-Standard skills, stack presets, and a cross-platform shell guard across Cursor, Claude Code, Codex, Copilot, and Windsurf.",
       viDocsLink: "Docs (VI)",
       specRules: "Cursor rules",
       specCommands: "Slash commands",
@@ -366,7 +404,7 @@ Verification: npm test -> 42/42 passed`
       lblOptsHint: "optional",
       filesPreview: "Install manifest",
       idx02: "Commands",
-      cmdsTitle: "Nine slash commands for daily engineering",
+      cmdsTitle: "Twelve slash commands for daily engineering",
       cmdsDesc: "Invoke repeatable workflows directly in Cursor chat instead of re-typing process instructions. Use arrow keys or click any command to inspect its output contract.",
       idx03: "Presets",
       presetsTitle: "File-scoped stack rules with zero idle overhead",
@@ -395,7 +433,7 @@ Verification: npm test -> 42/42 passed`
       docHubTitle: "Documentation Hub",
       docHubDesc: "Guided tracks (New User, Architecture, Power User, Troubleshooting) plus a 30-second mental model table.",
       docFlowTitle: "Daily Workflow Playbook",
-      docFlowDesc: "Step-by-step feature and bugfix loop: /onboard → /plan → implement → /test → /review → /pr → /reflect.",
+      docFlowDesc: "Step-by-step feature and bugfix loop: /onboard → /plan → /ui & /clean → /test → /verify → /review → /pr.",
       docTreeTitle: "Decision Trees",
       docTreeDesc: "Exact charts for choosing between Core Rules, Stack Presets, Skills, Slash Commands, Subagents, and Memory.",
       docMultiTitle: "Multi-Tool Team Guide",
@@ -419,7 +457,7 @@ Verification: npm test -> 42/42 passed`
       heroKicker: "Mã nguồn mở · 0 Dependencies · MIT",
       heroTitlePre: "Ngữ cảnh có cấu trúc cho",
       heroTitleEm: "mọi AI coding agent.",
-      heroLead: "Một lệnh CLI không dependency giúp cài đặt bộ rules gọn nhẹ, 9 slash commands, 6 subagents độc lập, 10 skills chuẩn mở, stack presets và lớp chặn lệnh shell đa nền tảng cho Cursor, Claude Code, Codex, Copilot và Windsurf.",
+      heroLead: "Một lệnh CLI không dependency giúp cài đặt bộ rules gọn nhẹ, 12 slash commands, 7 subagents độc lập, 14 skills chuẩn mở (UI đẹp, Clean Code, TDD, Debug 4 bước, Verify), stack presets và lớp chặn lệnh shell đa nền tảng.",
       viDocsLink: "Tiếng Việt",
       specRules: "Cursor rules",
       specCommands: "Slash commands",
@@ -439,7 +477,7 @@ Verification: npm test -> 42/42 passed`
       lblOptsHint: "tùy chọn",
       filesPreview: "Danh sách file sẽ cài",
       idx02: "Lệnh tắt",
-      cmdsTitle: "9 slash commands dùng hàng ngày",
+      cmdsTitle: "12 slash commands dùng hàng ngày",
       cmdsDesc: "Gọi thẳng quy trình chuẩn trong khung chat Cursor thay vì gõ lại prompt dài. Dùng phím mũi tên hoặc bấm vào từng lệnh để xem mẫu kết quả.",
       idx03: "Presets",
       presetsTitle: "Rule theo stack chỉ nạp khi mở đúng loại file",
@@ -468,7 +506,7 @@ Verification: npm test -> 42/42 passed`
       docHubTitle: "Trung tâm Tài liệu (Docs Hub)",
       docHubDesc: "4 lộ trình đọc rõ ràng (Người mới, Kiến trúc, Tùy biến, Xử lý lỗi) kèm bảng tóm tắt mô hình trong 30 giây.",
       docFlowTitle: "Quy trình làm việc hàng ngày",
-      docFlowDesc: "Luồng làm feature & sửa bug thực chiến: /onboard → /plan → code → /test → /review → /pr → /reflect.",
+      docFlowDesc: "Luồng làm feature & sửa bug thực chiến: /onboard → /plan → /ui & /clean → /test → /verify → /review → /pr.",
       docTreeTitle: "Sơ đồ quyết định (Decision Trees)",
       docTreeDesc: "Biết chính xác khi nào nên tạo Core Rule, Stack Preset, Skill, Slash Command, Subagent hay lưu Memory.",
       docMultiTitle: "Dùng đa công cụ cho cả team",
@@ -596,13 +634,13 @@ Verification: npm test -> 42/42 passed`
     if (builderState.tools.has("windsurf")) files.push(".windsurf/rules/core.md");
     if (builderState.tools.has("cursor")) {
       files.push(".cursor/rules/*.mdc (12)");
-      files.push(".cursor/commands/*.md (9)");
-      files.push(".cursor/agents/*.md (6)");
-      files.push(".cursor/skills/*/SKILL.md (10)");
+      files.push(".cursor/commands/*.md (12)");
+      files.push(".cursor/agents/*.md (7)");
+      files.push(".cursor/skills/*/SKILL.md (14)");
       files.push(".cursor/mcp.json.example");
       if (!builderState.noHooks) files.push(".cursor/hooks/pre-tool-guard.mjs");
     } else {
-      files.push(".cursor/skills/*/SKILL.md (10)");
+      files.push(".cursor/skills/*/SKILL.md (14)");
     }
     if (!builderState.minimal) {
       files.push("workflows/*.md (9)");

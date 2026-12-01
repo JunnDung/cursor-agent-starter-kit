@@ -1,20 +1,24 @@
 # Skill Routing
 
-This file provides lightweight routing hints for skills. Each skill's `SKILL.md` also includes Open Agent Skills YAML frontmatter (`name` and `description`) for automatic discovery in Cursor, Claude Code, and Codex.
+This file provides lightweight routing hints for skills. Every skill's `SKILL.md` also includes Open Agent Skills YAML frontmatter (`name` and `description`) for automatic discovery in Cursor, Claude Code, and Codex.
 
 ## Routing Table
 
 | Skill | Trigger Phrases | Extended File |
 |---|---|---|
 | `aar` | "reflect", "after-action review", "what did we learn", "session summary", "lessons learned" | `aar/GUIDE.md` |
+| `clean-code` | "clean code", "code smells", "idiomatic", "async waterfall", "readability", "performance" | `clean-code/GUIDE.md` |
 | `code-review` | "review code", "review this", "check my changes", "review PR" | `code-review/GUIDE.md` |
 | `create-agent` | "create agent", "new agent role", "build agent" | `create-agent/GUIDE.md` |
 | `create-tool` | "create tool", "new tool", "add MCP tool" | `create-tool/GUIDE.md` |
-| `debug-bug` | "debug", "find the bug", "fix this bug", "root cause" | `debug-bug/GUIDE.md` |
+| `debug-bug` | "debug", "find the bug", "fix this bug", "root cause", "failing test", "stack trace" | `debug-bug/GUIDE.md` |
+| `frontend-design` | "build UI", "design landing page", "avoid AI slop", "polish UI", "redesign frontend", "a11y" | `frontend-design/GUIDE.md` |
 | `pr-prepare` | "prepare PR", "write commit message", "ship branch", "PR description" | `pr-prepare/GUIDE.md` |
 | `refactor-safely` | "refactor", "improve structure", "clean up code" | `refactor-safely/GUIDE.md` |
 | `security-audit` | "security audit", "check vulnerabilities", "OWASP", "secret scan" | `security-audit/GUIDE.md` |
 | `spec-driven-dev` | "spec", "spec-driven", "design feature", "plan and build" | `spec-driven-dev/GUIDE.md` |
+| `tdd-workflow` | "TDD", "test-driven", "red green refactor", "write failing test first" | `tdd-workflow/GUIDE.md` |
+| `verify-before-done` | "verify", "check before done", "prove it works", "completion gate" | `verify-before-done/GUIDE.md` |
 | `write-tests` | "write tests", "add tests", "test this feature", "regression test" | `write-tests/GUIDE.md` |
 
 ## Two-Layer Pattern
@@ -22,7 +26,7 @@ This file provides lightweight routing hints for skills. Each skill's `SKILL.md`
 Each skill follows the two-layer progressive disclosure pattern:
 
 1. **Always Read (`SKILL.md`)** — YAML frontmatter (`name`, `description`) + purpose, triggers, quick steps (< 120 lines).
-2. **On Demand (`GUIDE.md`)** — Deeper patterns, stack checklists, examples, and edge cases. Load only when needed.
+2. **On Demand (`GUIDE.md`)** — Deeper patterns, stack checklists, before/after examples, and edge cases. Load only when needed.
 
 ## Self-Maintenance Signals
 

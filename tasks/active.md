@@ -1,11 +1,15 @@
 # Active Tasks
 
-## Current Focus (v1.1 Knowledge & Ecosystem Polish)
+## Current Focus (v1.1 Pro Skills & Knowledge Base)
 
+- [x] Distill pro-grade skills from `anthropics/skills`, `vercel-labs/agent-skills`, and `obra/superpowers`: `frontend-design`, `clean-code`, `tdd-workflow`, `verify-before-done` (14 Open-Standard skills total)
+- [x] Upgrade `debug-bug` and `/fix` to 4-phase systematic root-cause debugging + 3-strike stop rule
+- [x] Add `/ui`, `/clean`, `/verify` slash commands (12 total) and read-only `ui-critic` subagent (7 total)
+- [x] Sync `routing.yaml`, `.cursor-plugin/plugin.json`, tool bridges, banners, docs, `memory/`, tests, and GitHub Pages (`site/`)
 - [x] Build central Documentation Hub (`docs/README.md`) with guided learning tracks
 - [x] Add `docs/stack-presets-guide.md` and `docs/multi-tool-guide.md`
-- [x] Upgrade `cli-reference.md`, `decision-trees.md`, `faq.md`, `hooks-guide.md`, `mcp-setup.md`, `troubleshooting.md`, `creating-skills.md`, `creating-agents.md`, `cursor-workflow.md` to v1.0.0 accuracy
-- [x] Sync `memory/` and `tasks/` with v1.0.0 decisions and release learnings
+- [x] Upgrade `cli-reference.md`, `decision-trees.md`, `faq.md`, `hooks-guide.md`, `mcp-setup.md`, `troubleshooting.md`, `creating-skills.md`, `creating-agents.md`, `cursor-workflow.md` to v1.0.0+ accuracy
+- [x] Sync `memory/` and `tasks/` with decisions and release learnings
 - [x] Add Knowledge Base section (`07 / DOCS`) to GitHub Pages (`site/`)
 
 ## Completed in v1.0.0 (2026-11-30)

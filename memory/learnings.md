@@ -93,3 +93,19 @@ Measured by `scripts/doctor.mjs`: keeping 4 core rules always-on totals ~1,088 t
 
 ### Visually inspect both desktop and mobile viewports before deploying UI
 Checking rendered screenshots at `1280px` and `390px` caught subtle wrapping inside fixed-height terminal headers on mobile before pushing to GitHub Pages.
+
+## Research & distillation from top open-source skill packs (2026-12-01)
+
+### Anti-"AI slop" UI craft (`anthropics/skills/frontend-design` & `vercel-labs/web-design-guidelines`)
+- Commit to one explicit domain aesthetic direction and semantic CSS tokens *before* writing JSX/CSS.
+- Ban cliché purple/indigo gradients on white, gratuitous glassmorphism, unmotivated emoji icons, and placeholder copy.
+- Always implement all 5 UI states (empty, loading, error, interactive, dense) and check WCAG AA contrast (`>= 4.5:1`), keyboard focus rings, `prefers-reduced-motion`, and desktop + mobile viewports.
+
+### Clean Code & async performance (`vercel-labs/react-best-practices`)
+- Prefer early-return guard clauses (max 2–3 nesting levels), explicit typed errors (never empty `catch {}`), and the Rule of Three (avoid premature abstractions for one-off code).
+- Eliminate sequential `await` waterfalls with `Promise.all()` / `Promise.allSettled()`, fix N+1 DB queries with batching/joins, and hoist pure static helpers outside render loops.
+
+### Systematic debugging, TDD & fresh verification (`obra/superpowers`)
+- **4-Phase Debugging + 3-Strike Stop Rule**: never edit before reproducing and tracing backward to the true root cause; if 3 fix attempts fail, stop patching and question the underlying architecture.
+- **TDD Iron Law**: no production code without first observing a failing test (RED → verify failure → minimal GREEN → refactor); never test mock internals instead of real behavior.
+- **Evidence Before Completion**: never claim "done", "fixed", or "passing" based on memory or pre-edit runs — execute fresh verification commands *after* the final edit and read full output.

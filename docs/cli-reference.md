@@ -96,9 +96,12 @@ Type these directly in Cursor Agent chat:
 |---|---|---|---|
 | `/onboard` | Read-only | `AGENTS.md` + `memory/project.md` | Orient on repo stack, scripts, rules & next step |
 | `/plan` | Approval gate | `spec-driven-dev` + `workflows/plan.md` | Draft spec, non-goals, file plan & wait for approval |
-| `/fix` | Edit + verify | `debug-bug` + `03-surgical-changes.mdc` | Trace root cause, minimal fix & regression test |
+| `/ui` | Design + verify | `frontend-design` | Intentional non-AI-slop UI design, tokens & WCAG AA checks |
+| `/clean` | Edit + verify | `clean-code` + `03-surgical-changes.mdc` | Guard clauses, explicit errors, clean boundaries & async perf |
+| `/fix` | Edit + verify | `debug-bug` (4-phase) + `03-surgical-changes.mdc` | Systematic root-cause trace, failing test & minimal fix |
 | `/review` | Read-only | `code-review` | Senior code review of git diff with severity ranking |
-| `/test` | Edit + verify | `write-tests` + `06-testing.mdc` | Write & run normal, edge & failure test cases |
+| `/test` | Edit + verify | `write-tests` / `tdd-workflow` + `06-testing.mdc` | Write & run normal, edge & failure test cases |
+| `/verify` | Completion gate | `verify-before-done` | Fresh evidence-before-claims test/lint/diff gate |
 | `/pr` | Read-only | `pr-prepare` | Diff hygiene check, Conventional Commit & PR description |
 | `/security-audit` | Read-only | `security-audit` + `05-security.mdc` | OWASP Top 10, IDOR/authz, injection & secret audit |
 | `/refactor` | Edit + verify | `refactor-safely` | Mechanical refactor strictly preserving invariants & tests |

@@ -13,7 +13,7 @@ Read `AGENTS.md` first for project commands, workflows, and conventions.
 
 ## Reusable Capabilities in This Repo
 
-- **Skills** (`.cursor/skills/*/SKILL.md`): `spec-driven-dev`, `code-review`, `debug-bug`, `write-tests`, `pr-prepare`, `security-audit`, `refactor-safely`, `aar`
+- **Skills** (`.cursor/skills/*/SKILL.md`): `spec-driven-dev`, `frontend-design`, `clean-code`, `debug-bug`, `tdd-workflow`, `write-tests`, `verify-before-done`, `code-review`, `security-audit`, `refactor-safely`, `pr-prepare`, `aar`
 - **Workflows** (`workflows/`): `plan.md`, `implement.md`, `review.md`, `debug.md`, `reflect.md`
 - **Project Memory** (`memory/`): `project.md`, `decisions.md`, `preferences.md`, `learnings.md`
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>cursor-agent-starter-kit — Structured Context for AI Coding Agents</title>
-  <meta name="description" content="Zero-dependency CLI that installs lean rules, 9 native slash commands, 6 isolated subagents, 10 Open-Standard skills, stack presets, doctor CLI, and cross-platform safety hooks for Cursor, Claude Code, Codex, Copilot, and Windsurf." />
+  <meta name="description" content="Zero-dependency CLI that installs lean rules, 12 native slash commands, 7 isolated subagents, 14 Open-Standard skills, stack presets, doctor CLI, and cross-platform safety hooks for Cursor, Claude Code, Codex, Copilot, and Windsurf." />
   <meta property="og:title" content="cursor-agent-starter-kit" />
   <meta property="og:description" content="Structured rules, slash commands, isolated subagents, stack presets, and cross-platform safety hooks in one zero-dependency command." />
   <meta property="og:type" content="website" />
@@ -68,7 +68,7 @@
           </h1>
 
           <p class="hero-lead" data-i18n="heroLead">
-            One zero-dependency CLI installs lean always-on rules, 9 native slash commands, 6 isolated subagents, Open-Standard skills, stack presets, and a cross-platform shell guard across Cursor, Claude Code, Codex, Copilot, and Windsurf.
+            One zero-dependency CLI installs lean always-on rules, 12 native slash commands, 7 isolated subagents, 14 Open-Standard skills, stack presets, and a cross-platform shell guard across Cursor, Claude Code, Codex, Copilot, and Windsurf.
           </p>
 
           <div class="install-strip">
@@ -106,15 +106,15 @@
           </div>
           <div class="ledger-row">
             <span data-i18n="specCommands">Slash commands</span>
-            <strong>9 native (/plan … /pr)</strong>
+            <strong>12 native (/plan … /verify)</strong>
           </div>
           <div class="ledger-row">
             <span data-i18n="specSkills">Open-Standard skills</span>
-            <strong>10 (SKILL.md + GUIDE.md)</strong>
+            <strong>14 (SKILL.md + GUIDE.md)</strong>
           </div>
           <div class="ledger-row">
             <span data-i18n="specAgents">Isolated subagents</span>
-            <strong>6 specialist roles</strong>
+            <strong>7 specialist roles</strong>
           </div>
           <div class="ledger-row">
             <span data-i18n="specBudget">Always-on budget</span>
@@ -148,13 +148,13 @@
               <span>.cursor/rules/</span><span class="tree-count">12</span>
             </button>
             <button type="button" class="tree-item" data-wb="file-commands">
-              <span>.cursor/commands/</span><span class="tree-count">9</span>
+              <span>.cursor/commands/</span><span class="tree-count">12</span>
             </button>
             <button type="button" class="tree-item" data-wb="file-agents">
-              <span>.cursor/agents/</span><span class="tree-count">6</span>
+              <span>.cursor/agents/</span><span class="tree-count">7</span>
             </button>
             <button type="button" class="tree-item" data-wb="file-skills">
-              <span>.cursor/skills/</span><span class="tree-count">10</span>
+              <span>.cursor/skills/</span><span class="tree-count">14</span>
             </button>
             <button type="button" class="tree-item" data-wb="file-guard">
               <span>pre-tool-guard.mjs</span><span class="tree-count">hook</span>
@@ -276,7 +276,7 @@
       <div class="sec-header">
         <div class="sec-index"><em>02</em><span data-i18n="idx02">Commands</span></div>
         <div>
-          <h2 data-i18n="cmdsTitle">Nine slash commands for daily engineering</h2>
+          <h2 data-i18n="cmdsTitle">Twelve slash commands for daily engineering</h2>
           <p class="sec-copy" data-i18n="cmdsDesc">
             Invoke repeatable workflows directly in Cursor chat instead of re-typing process instructions. Use arrow keys or click any command to inspect its output contract.
           </p>
@@ -504,7 +504,7 @@
             </div>
             <div class="layer-row">
               <div><span class="layer-num">L4</span><strong>Isolated Subagents</strong></div>
-              <span class="layer-meta">6 fresh-context roles</span>
+              <span class="layer-meta">7 fresh-context roles</span>
             </div>
           </div>
         </div>
@@ -551,6 +551,16 @@
               <td>Native files for Cursor, Claude Code, Codex, Copilot, and Windsurf</td>
             </tr>
             <tr>
+              <td><strong>Generic "AI slop" UI</strong></td>
+              <td>Cliché gradients, weak hierarchy, broken mobile &amp; contrast</td>
+              <td>Domain tokens, WCAG AA &amp; visual audits via <code>/ui</code> + <code>ui-critic</code></td>
+            </tr>
+            <tr>
+              <td><strong>Unverified "done" claims</strong></td>
+              <td>Declares a bug fixed from memory without re-running checks</td>
+              <td>Fresh post-edit evidence required by <code>/verify</code> &amp; <code>tdd-workflow</code></td>
+            </tr>
+            <tr>
               <td><strong>MCP boilerplate</strong></td>
               <td>Manual wiring of common developer MCP servers</td>
               <td>Ready-to-copy <code>mcp.json.example</code> (Context7, GitHub, Playwright, Memory)</td>
@@ -590,7 +600,7 @@
               <h3 data-i18n="docFlowTitle">Daily Workflow Playbook</h3>
               <span class="glob-pill">5 MIN</span>
             </div>
-            <p style="margin-top: 10px;" data-i18n="docFlowDesc">Step-by-step feature and bugfix loop: /onboard → /plan → implement → /test → /review → /pr → /reflect.</p>
+            <p style="margin-top: 10px;" data-i18n="docFlowDesc">Step-by-step feature and bugfix loop: /onboard → /plan → /ui &amp; /clean → /test → /verify → /review → /pr.</p>
           </div>
           <span class="pal-path" style="margin-top: 0;">docs/cursor-workflow.md ↗</span>
         </a>

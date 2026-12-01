@@ -39,9 +39,9 @@ test("repository passes strict validation and doctor health check", () => {
   assert.equal(report.errors.length, 0, `Doctor errors: ${report.errors.join("; ")}`);
   assert.ok(report.score >= 95, `Expected score >= 95, got ${report.score}`);
   assert.ok(report.stats.rules >= 12);
-  assert.ok(report.stats.skills >= 10);
-  assert.ok(report.stats.commands >= 9);
-  assert.ok(report.stats.subagents >= 6);
+  assert.ok(report.stats.skills >= 14);
+  assert.ok(report.stats.commands >= 12);
+  assert.ok(report.stats.subagents >= 7);
   assert.ok(report.stats.bridges.length >= 4);
 });
 

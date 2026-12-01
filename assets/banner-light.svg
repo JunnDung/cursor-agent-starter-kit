@@ -29,7 +29,7 @@
   <text x="64" y="164" fill="#141413" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="-1.6">Starter Kit<tspan fill="#D94E28">.</tspan></text>
 
   <!-- Concise 2-line Subhead -->
-  <text x="64" y="198" fill="#52504B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="400">Structured rules, 9 slash commands, 6 subagents &amp; safety hooks</text>
+  <text x="64" y="198" fill="#52504B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="400">Structured rules, 12 slash commands, 7 subagents &amp; safety hooks</text>
   <text x="64" y="220" fill="#52504B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="400">for Cursor, Claude Code, Codex, GitHub Copilot, and Windsurf.</text>
 
   <!-- Matte Ink CLI Bar -->
@@ -65,15 +65,15 @@
     <text x="862" y="108" fill="#71717A">(4 always-on · ~1.1k tok)</text>
 
     <text x="710" y="134" fill="#4ADE80">✓</text>
-    <text x="729" y="134" fill="#E4E4E7">10 Open-Standard skills</text>
+    <text x="729" y="134" fill="#E4E4E7">14 Open-Standard skills</text>
     <text x="918" y="134" fill="#71717A">(SKILL.md)</text>
 
     <text x="710" y="160" fill="#4ADE80">✓</text>
-    <text x="729" y="160" fill="#E4E4E7">9 Slash commands</text>
-    <text x="870" y="160" fill="#71717A">(/plan /fix /pr ...)</text>
+    <text x="729" y="160" fill="#E4E4E7">12 Slash commands</text>
+    <text x="878" y="160" fill="#71717A">(/plan /ui /fix ...)</text>
 
     <text x="710" y="186" fill="#4ADE80">✓</text>
-    <text x="729" y="186" fill="#E4E4E7">6 Subagents · 5 Stack presets</text>
+    <text x="729" y="186" fill="#E4E4E7">7 Subagents · 5 Stack presets</text>
 
     <text x="710" y="212" fill="#4ADE80">✓</text>
     <text x="729" y="212" fill="#E4E4E7">Pre-tool safety guard</text>

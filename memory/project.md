@@ -6,7 +6,7 @@ Cursor Agent Starter Kit (`cursor-agent-starter-kit`)
 
 ## Purpose
 
-A zero-dependency CLI and cross-tool workspace starter kit for **Cursor, Claude Code, OpenAI Codex, GitHub Copilot, and Windsurf** providing lean rules, 9 native slash commands, 6 isolated subagents, 10 Open-Standard skills, 5 `globs`-scoped stack presets, project memory, workspace `doctor`, and a cross-platform pre-tool safety hook.
+A zero-dependency CLI and cross-tool workspace starter kit for **Cursor, Claude Code, OpenAI Codex, GitHub Copilot, and Windsurf** providing lean rules, 12 native slash commands, 7 isolated subagents, 14 Open-Standard skills (including anti-AI-slop UI design, Clean Code, TDD, 4-phase systematic debugging, and evidence-before-done verification), 5 `globs`-scoped stack presets, project memory, workspace `doctor`, and a cross-platform pre-tool safety hook.
 
 ## Distribution
 

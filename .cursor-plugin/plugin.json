@@ -10,15 +10,15 @@
     "url": "https://github.com/JunnDung/cursor-agent-starter-kit.git"
   },
   "rules": {
-    "description": "12 always-on and task-specific Cursor .mdc rules plus stack presets"
+    "description": "12 always-on and task-specific Cursor .mdc rules plus 5 globs-scoped stack presets"
   },
   "skills": {
-    "description": "10 two-layer Agent Skills with Open Agent Skills YAML frontmatter"
+    "description": "14 two-layer Agent Skills (frontend-design, clean-code, tdd-workflow, verify-before-done, 4-phase debug-bug, spec-driven-dev, security-audit, pr-prepare, ...)"
   },
   "agents": {
-    "description": "6 isolated native Cursor subagents and reusable agent role definitions"
+    "description": "7 isolated native Cursor subagents (including ui-critic, security-auditor, code-reviewer, bug-hunter, test-engineer)"
   },
   "commands": {
-    "description": "9 native slash commands (/onboard, /plan, /fix, /review, /test, /pr, /security-audit, /refactor, /reflect)"
+    "description": "12 native slash commands (/onboard, /plan, /ui, /clean, /fix, /review, /test, /verify, /pr, /security-audit, /refactor, /reflect)"
   }
 }
