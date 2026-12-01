@@ -2,6 +2,26 @@
 
 All notable changes to **Cursor Agent Starter Kit** are documented here.
 
+## [1.1.0] - 2026-12-01
+
+### Added
+- **4 Pro-Grade Open-Standard Agent Skills** (`10` → `14`, two-layer `SKILL.md` < 120 lines + deep `GUIDE.md`, distilled from `anthropics/skills`, `vercel-labs/agent-skills`, and `obra/superpowers`):
+  - `frontend-design` — Anti-"AI slop" UI craft: explicit domain aesthetic direction, semantic Light/Dark tokens, all 5 interactive states, WCAG AA contrast, keyboard & reduced-motion checks, and desktop/mobile viewport verification.
+  - `clean-code` — Guard clauses & flat control flow, explicit error boundaries (no silent `catch {}`), Rule of Three, and async waterfall (`Promise.all`) / N+1 elimination.
+  - `tdd-workflow` — Strict Red-Green-Refactor iron law and anti-mock-testing guardrails.
+  - `verify-before-done` — Fresh post-edit evidence gate preventing premature "done" or "fixed" claims from stale runs.
+- **3 New Native Slash Commands** (`9` → `12`): `/ui`, `/clean`, and `/verify`.
+- **1 New Isolated Read-Only Subagent** (`6` → `7`): `ui-critic` (`readonly: true`) for independent visual hierarchy, design token, accessibility, and responsive layout audits.
+- **Interactive GitHub Pages Site (`site/`) & `.github/workflows/pages.yml`**: Swiss-Editorial interactive workspace inspector, CLI command builder, keyboard-navigable 12-command palette, live `pre-tool-guard.mjs` simulator, Light/Dark themes, EN/VI toggle, and `1280×640` OpenGraph social preview card (`assets/social-preview.png`).
+- **Adaptive Light/Dark README Banners**: `assets/banner-light.svg` and `assets/banner-dark.svg` using GitHub `<picture>` `prefers-color-scheme`.
+- **Comprehensive Knowledge Base (`docs/`)**: Central `docs/README.md` with 4 guided learning tracks, `docs/stack-presets-guide.md`, `docs/multi-tool-guide.md`, and fully refreshed guides (`cli-reference`, `decision-trees`, `faq`, `cursor-workflow`, `hooks-guide`, `mcp-setup`, `troubleshooting`, `creating-skills`, `creating-agents`, `vietnamese-guide`).
+- **Community Health Files**: `CODE_OF_CONDUCT.md` (Contributor Covenant v2.1), `.github/ISSUE_TEMPLATE/new_skill.md`, and `.github/ISSUE_TEMPLATE/config.yml`.
+
+### Changed
+- **Upgraded `debug-bug` & `/fix`** to 4-phase systematic root-cause debugging with a **3-Strike Stop Rule** (reproduce → trace backward → single hypothesis → failing regression test + minimal fix).
+- `KIT_VERSION` in `scripts/lib/kit-metadata.mjs` now reads directly from `package.json` so CLI version output never drifts.
+- Always-on rule token budget remains lean at **~1,088 tokens** (100/100 Workspace Doctor score).
+
 ## [1.0.0] - 2026-11-30
 
 ### Added

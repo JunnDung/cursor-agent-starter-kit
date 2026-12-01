@@ -22,7 +22,7 @@
 
   <!-- Kicker -->
   <rect x="64" y="46" width="8" height="8" fill="#D94E28"/>
-  <text x="82" y="54" fill="#6E6B64" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1.1">OPEN SOURCE · ZERO DEPENDENCIES · v1.0.0</text>
+  <text x="82" y="54" fill="#6E6B64" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1.1">OPEN SOURCE · ZERO DEPENDENCIES · v1.1.0</text>
 
   <!-- Editorial Headline -->
   <text x="64" y="114" fill="#141413" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="-1.6">Cursor Agent</text>

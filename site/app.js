@@ -4,7 +4,7 @@
       crumb: "cli · init --yes",
       html: `<span class="c-accent">$</span> <span class="c-hi">npx cursor-agent-starter-kit init --yes</span>
 
-<span class="c-hi">Cursor Agent Starter Kit v1.0.0</span>
+<span class="c-hi">Cursor Agent Starter Kit v1.1.0</span>
 <span class="c-dim">Target workspace: /workspace/my-saas-app</span>
 
 <span class="c-ok">Auto-detected stack:</span>

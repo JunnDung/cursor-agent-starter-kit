@@ -1,7 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 
-export const KIT_VERSION = "1.0.0";
+const pkgJson = JSON.parse(
+  fs.readFileSync(new URL("../../package.json", import.meta.url), "utf-8")
+);
+export const KIT_VERSION = pkgJson.version;
 
 export const SUPPORTED_TOOLS = [
   {

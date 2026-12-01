@@ -10,7 +10,8 @@
 
 <br />
 
-[![npm version](https://img.shields.io/npm/v/cursor-agent-starter-kit?style=flat-square&label=npm&color=141413&labelColor=d94e28)](https://www.npmjs.com/package/cursor-agent-starter-kit)
+[![GitHub Release](https://img.shields.io/github/v/release/JunnDung/cursor-agent-starter-kit?style=flat-square&label=release&color=141413&labelColor=d94e28)](https://github.com/JunnDung/cursor-agent-starter-kit/releases)
+[![npm version](https://img.shields.io/npm/v/cursor-agent-starter-kit?style=flat-square&label=npm&color=141413&labelColor=52504b)](https://www.npmjs.com/package/cursor-agent-starter-kit)
 [![npm downloads](https://img.shields.io/npm/dm/cursor-agent-starter-kit?style=flat-square&label=downloads&color=141413&labelColor=52504b)](https://www.npmjs.com/package/cursor-agent-starter-kit)
 [![Interactive Docs](https://img.shields.io/badge/docs-live%20site-141413?style=flat-square&labelColor=d94e28)](https://junndung.github.io/cursor-agent-starter-kit/)
 [![CI](https://img.shields.io/github/actions/workflow/status/JunnDung/cursor-agent-starter-kit/validate.yml?style=flat-square&label=CI&labelColor=52504b)](.github/workflows/validate.yml)
@@ -29,6 +30,8 @@
   <a href="#quick-start">Quick Start</a>
   &nbsp;&middot;&nbsp;
   <a href="#slash-commands">Slash Commands</a>
+  &nbsp;&middot;&nbsp;
+  <a href="#open-standard-agent-skills">Agent Skills</a>
   &nbsp;&middot;&nbsp;
   <a href="#stack-presets">Stack Presets</a>
   &nbsp;&middot;&nbsp;
@@ -69,9 +72,12 @@ Open the project in **Cursor**, **Claude Code**, **Codex**, **Copilot**, or **Wi
 
 ```txt
 /plan     -> Spec, non-goals, file plan & approval gate before coding
-/fix      -> Root-cause diagnosis, surgical diff & regression test
+/ui       -> Intentional anti-AI-slop UI design, tokens, WCAG AA & mobile checks
+/clean    -> Guard clauses, explicit errors & async waterfall / N+1 optimization
+/fix      -> 4-phase root-cause debugging (3-strike rule) + failing regression test
+/test     -> Focused unit/edge-case tests (or strict TDD Red-Green-Refactor)
+/verify   -> Fresh post-edit test/typecheck/lint evidence gate before claiming done
 /review   -> Read-only senior code review with severity-ranked findings
-/test     -> Focused unit/edge-case tests using your existing runner
 /pr       -> Diff hygiene check, Conventional Commit & PR summary
 ```
 
@@ -81,14 +87,14 @@ Open the project in **Cursor**, **Claude Code**, **Codex**, **Copilot**, or **Wi
 ```txt
 $ npx cursor-agent-starter-kit init --yes
 
-Cursor Agent Starter Kit v1.0.0
+Cursor Agent Starter Kit v1.1.0
 Target workspace: /workspace/my-saas-app
 
 Auto-detected stack:
   • nextjs-typescript (Found `next` in package.json)
   • fullstack-saas (Found database/auth/billing packages)
 
-Done! Created 64 files.
+Done! Created 76 files.
 Presets applied: nextjs-typescript, fullstack-saas
 Tools configured: cursor, claude, codex, copilot, windsurf
 ```
@@ -146,6 +152,20 @@ Ready-to-use commands in `.cursor/commands/` — no giant prompt copy-pasting re
 | `/security-audit` | Read-only | Checks OWASP Top 10, IDOR/authz, injection, XSS, SSRF & secret leaks |
 | `/refactor` | Edit + verify | Locks invariants first, cleans structure mechanically & proves tests stay green |
 | `/reflect` | Memory | Runs After-Action Review (AAR) and saves lasting decisions into `memory/` |
+
+---
+
+## Open-Standard Agent Skills
+
+14 portable two-layer skills (`.cursor/skills/<name>/SKILL.md` < 120 lines + deep `GUIDE.md`) auto-discovered natively across **Cursor, Claude Code, and OpenAI Codex**, distilling proven patterns from `anthropics/skills`, `vercel-labs/agent-skills`, and `obra/superpowers`:
+
+| Category | Skills | Core Discipline |
+|---|---|---|
+| **UI & Code Craft** | `frontend-design`, `clean-code`, `refactor-safely` | Domain aesthetic tokens, WCAG AA & anti-AI-slop UI; guard clauses, explicit errors, zero async waterfalls / N+1; invariant-safe refactoring |
+| **Debugging, TDD & Verification** | `debug-bug`, `tdd-workflow`, `write-tests`, `verify-before-done` | 4-phase root-cause trace + 3-Strike Stop Rule; strict Red-Green-Refactor iron law; fresh post-edit verification evidence before claiming done |
+| **Architecture, Security & Delivery** | `spec-driven-dev`, `code-review`, `security-audit`, `pr-prepare`, `aar`, `create-agent`, `create-tool` | Spec-first planning gate, severity-ranked reviews, OWASP/IDOR/secret audits, clean PRs, session memory capture & scaffolding |
+
+> Want to propose or contribute a skill? [Open a Skill Proposal](.github/ISSUE_TEMPLATE/new_skill.md) or run `npm run generate:skill`.
 
 ---
 
@@ -249,6 +269,8 @@ Local npm scripts when cloned:
 |---|---|---|
 | **Scope creep** | Rewrites unrelated modules while fixing a localized bug | Minimal diffs enforced via `03-surgical-changes.mdc` + `/fix` |
 | **Hidden assumptions** | Edits files immediately on ambiguous requirements | Spec, non-goals & file plan gated via `/plan` |
+| **Generic "AI slop" UI** | Cliché gradients, weak hierarchy, broken mobile & contrast | Domain tokens, WCAG AA & layout checks via `/ui` + `ui-critic` |
+| **Unverified "done" claims** | Claims a bug is fixed from memory without re-running tests | Fresh post-edit evidence required by `/verify` & `tdd-workflow` |
 | **Destructive shell ops** | Runs `git push --force`, `rm -rf`, or prints `.env` | Intercepted pre-execution by `pre-tool-guard.mjs` |
 | **Context bloat** | Giant `.cursorrules` burns ~9,500 tokens every turn | ~1,088 always-on tokens + `doctor` token budget audit |
 | **Mixed team tooling** | Rules locked to one IDE | Shared native configs for Cursor, Claude Code, Codex, Copilot & Windsurf |
@@ -273,6 +295,6 @@ Start with the **[Documentation Hub](docs/README.md)** for guided learning track
 ## Contributing & License
 
 Contributions are welcome — especially new **Stack Presets**, **Skills**, **Slash Commands**, and translations.
-Run `npm run validate:all && npm test` before opening a Pull Request. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+Run `npm run validate:all && npm test` before opening a Pull Request. See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [SECURITY.md](SECURITY.md), or join [GitHub Discussions](https://github.com/JunnDung/cursor-agent-starter-kit/discussions).
 
 Released under the [MIT License](LICENSE). If this kit saved you time, consider starring the repository.

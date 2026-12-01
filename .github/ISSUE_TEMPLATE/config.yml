@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Interactive Docs & CLI Builder
+    url: https://junndung.github.io/cursor-agent-starter-kit/
+    about: Visually build your install command, explore all 12 slash commands, and test the Safety Guard.
+  - name: Documentation Hub (English & Vietnamese)
+    url: https://github.com/JunnDung/cursor-agent-starter-kit/blob/main/docs/README.md
+    about: Follow guided reading tracks, decision trees, FAQ, and troubleshooting guides.
+  - name: GitHub Discussions (Q&A & Show and Tell)
+    url: https://github.com/JunnDung/cursor-agent-starter-kit/discussions
+    about: Ask questions, share your custom presets/skills, or discuss workflow ideas.
