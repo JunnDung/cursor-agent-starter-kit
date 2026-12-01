@@ -1,4 +1,4 @@
-# Hướng dẫn tiếng Việt — Cursor Agent Starter Kit v1.0
+# Hướng dẫn tiếng Việt — Cursor Agent Starter Kit v1.1
 
 > **Một lệnh duy nhất** để trang bị cho **Cursor, Claude Code, OpenAI Codex, GitHub Copilot & Windsurf** bộ rules, 12 slash commands, 7 subagents độc lập, 14 skills chuẩn mở (gồm thiết kế UI chống AI slop, Clean Code, TDD, Debug 4 bước, Verify trước khi xong), stack presets và safety hooks chạy trên cả Windows, macOS & Linux.
 
@@ -99,7 +99,7 @@ npx cursor-agent-starter-kit doctor
 
 ---
 
-## 📦 Cấu trúc kit (v1.0)
+## 📦 Cấu trúc kit (v1.1)
 
 ```txt
 bin/cli.mjs                  CLI cài đặt, doctor, add preset, list (0 deps)

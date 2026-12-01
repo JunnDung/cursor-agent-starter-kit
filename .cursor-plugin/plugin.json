@@ -1,7 +1,7 @@
 {
   "manifestVersion": "1.0.0",
   "name": "cursor-agent-starter-kit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "One-command AI coding agent starter kit with rules, slash commands, subagents, skills, stack presets, doctor CLI, and safety hooks.",
   "author": "JunnDung",
   "license": "MIT",

@@ -1,7 +1,7 @@
 {
   "name": "cursor-agent-starter-kit",
-  "version": "1.0.0",
-  "description": "One-command AI coding agent starter kit for Cursor, Claude Code, Codex, GitHub Copilot & Windsurf — with rules, slash commands, subagents, skills, stack presets, doctor CLI, and safety hooks.",
+  "version": "1.1.0",
+  "description": "One-command AI coding agent starter kit for Cursor, Claude Code, Codex, GitHub Copilot & Windsurf — rules, 12 slash commands, 14 skills (anti-AI-slop UI, clean code, TDD, 4-phase debug, verify), 7 subagents, stack presets, doctor CLI & safety hooks.",
   "type": "module",
   "engines": {
     "node": ">=18.0.0"
@@ -69,7 +69,12 @@
     "agentic-coding",
     "mcp",
     "starter-kit",
-    "ai-coding"
+    "ai-coding",
+    "agent-skills",
+    "frontend-design",
+    "clean-code",
+    "tdd",
+    "systematic-debugging"
   ],
   "license": "MIT"
 }

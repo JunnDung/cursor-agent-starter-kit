@@ -17,7 +17,7 @@ Real-world examples with copy-paste prompts and expected outputs.
 **Expected output (abbreviated):**
 
 ```txt
-Project type: AI agent workspace configured with Cursor Agent Starter Kit v1.0.0
+Project type: AI agent workspace configured with Cursor Agent Starter Kit v1.1.0
 Main folders:
   - .cursor/rules/    (12 Cursor rules — 4 always-on + 8 task-specific + stack presets)
   - .cursor/commands/ (12 native slash commands: /onboard, /plan, /ui, /clean, /fix, /review, /test, /verify, /pr, ...)
